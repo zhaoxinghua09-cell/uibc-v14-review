@@ -26,7 +26,7 @@
 
 `ADMISSION=REFUSE`, `EXTERNAL=REFUSE`, `can_stake_new=False`.
 
-The `uibc-core` registry is `DRIFT`: repository 0.5.0 versus registered 0.2.1. No new IP standing is asserted until that is resolved.
+The `uibc-core` registry is `DRIFT`: repository 0.5.5 versus registered 0.4.2. No new IP standing is asserted until that is resolved.
 
 ## Portability evidence
 

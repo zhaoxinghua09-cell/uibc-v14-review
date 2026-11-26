@@ -86,7 +86,7 @@ The packet's own `packet/README.md` records the state at snapshot time, includin
 - The RFC3161 TSA binds `anchor_target.txt` to an external time; `verify_tsa.py` checks imprint, CMS signature, and direct issuer chain. OTS calendars returned 404, so no OTS/Bitcoin proof is claimed.
 - The competitor matrix records vendor-published claims, not independently benchmarked performance. There is no overall score and no “beats every platform” claim.
 - No production trace, no paid tenant, no independent benchmark, no expert signature, and no international-organization submission are included.
-- The `uibc-core` registry remains `DRIFT` (repo 0.5.0 / registered 0.2.1), so no new IP standing is asserted.
+- The `uibc-core` registry remains `DRIFT` (latest check: repo 0.5.5 / registered 0.4.2), so no new IP standing is asserted.
 
 ## Citation
 
