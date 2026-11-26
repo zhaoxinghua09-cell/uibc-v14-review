@@ -17,7 +17,7 @@
 | E2 — independent outsider fresh clone | **FAIL** | This public repository is cloneable and includes a receipt writer | No outsider has returned a receipt; state is `SENT_AWAITING_RECEIPT` / receipt count 0 |
 | E3 — citation links reachable | **PASS** | 61/61 URLs in the markdown + JSON corpus returned 2xx on 2026-11-26 after retries | Network-dependent; a later probe may differ |
 | E4 — visual self-contained | **PASS** | `history.html` and the review board both report `svg=1`, external loadable resources `=0`; PDF is 6 pages | None at the visual layer |
-| E5 — GitHub external reality | **N/A for this artifact** | The v1.4 packet itself is not a GitHub contribution; the wider program read 254 repositories, structural 254/254, executable 61/61, about 36 qualified | A strictly unknown third-party runner remains an empty seat |
+| E5 — GitHub external reality | **FAIL for this artifact; wider program incomplete** | The v1.4 packet is now a public repo (`uibc-v14-review`), but the author controls it and no non-collaborator has returned a clone receipt; the wider program read 254 repositories, structural 254/254, executable 61/61, about 36 qualified | A strictly unknown third-party runner remains an empty seat |
 | E6 — external execution scope | **PASS (wording)** | The text review is labelled text-only; no “validated / certified / endorsed by” claim is made | External execution itself is still absent |
 | X — expert sign-off | **REFUSE** | No expert signature exists | Six-step `signed_at` by the expert, in person |
 | IO — international-organization submission | **N/A** | This is not an ITU / W3C / IETF submission package | A separate IO0–IO7 package would be required |
