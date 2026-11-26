@@ -1,0 +1,27 @@
+{
+  "schema": "uibc-best-practice-adoption/1",
+  "as_of": "2026-11-26",
+  "note": "Maps competitor best practices to UIBC status. ADOPTED means implemented and tested; PARTIAL means a weaker analogue exists; NOT_ADOPTED means explicitly not built.",
+  "items": [
+    {"id": "BP01", "practice": "side-by-side experiment comparison", "source": "LangSmith, Braintrust", "status": "ADOPTED", "where": "7 comparison types + per-dimension verdict", "gap": "no UI experiment matrix"},
+    {"id": "BP02", "practice": "CI threshold gate", "source": "Braintrust, Langfuse, Promptfoo", "status": "ADOPTED", "where": "uibc_gate.py exit 0/1/2 + ci_gate_example.yml; 6/6 selftest", "gap": "sample workflow, not installed in a repo"},
+    {"id": "BP03", "practice": "binary pass/fail over 1-5 scores", "source": "Langfuse guidance", "status": "ADOPTED", "where": "current status and policy checks are pass/fail", "gap": "counts still retained as 42/42"},
+    {"id": "BP04", "practice": "OpenTelemetry GenAI ingestion", "source": "Arize, OTel", "status": "ADOPTED", "where": "otel_bridge.py admission gate, 6/6", "gap": "no streaming collector"},
+    {"id": "BP05", "practice": "dataset version history", "source": "Braintrust, Langfuse", "status": "PARTIAL", "where": "event versions and evidence bundles", "gap": "no first-class dataset object"},
+    {"id": "BP06", "practice": "production failure to regression", "source": "Braintrust, Opik, AgentOps", "status": "ADOPTED", "where": "regression_pack.py: 12 cases from failures and regressions; 6/6", "gap": "manual review queue, no auto-promotion"},
+    {"id": "BP07", "practice": "online sampled evaluation", "source": "LangSmith, MLflow, Datadog", "status": "NOT_ADOPTED", "where": "—", "gap": "no production sampler or judge"},
+    {"id": "BP08", "practice": "runtime guardrails", "source": "Galileo, Fiddler", "status": "NOT_ADOPTED", "where": "—", "gap": "no inline allow/block/redact"},
+    {"id": "BP09", "practice": "scheduled red teaming", "source": "Promptfoo, Microsoft Foundry", "status": "NOT_ADOPTED", "where": "—", "gap": "no attack corpus or scheduler"},
+    {"id": "BP10", "practice": "turnkey evaluator library", "source": "Patronus, TruLens, Arize", "status": "NOT_ADOPTED", "where": "—", "gap": "only 42-case declared suite"},
+    {"id": "BP11", "practice": "enterprise agent registry", "source": "Credo, IBM, Entra, Fiddler, Arthur", "status": "PARTIAL", "where": "read-only registry_adapter.py", "gap": "0 entries; no sponsor workflow"},
+    {"id": "BP12", "practice": "regulatory policy packs", "source": "Credo, IBM", "status": "PARTIAL", "where": "risk_policy.example.json", "gap": "no EU AI Act / ISO mapping"},
+    {"id": "BP13", "practice": "factsheet / audit report", "source": "IBM, Credo", "status": "ADOPTED", "where": "report_template.md + example_report.md", "gap": "no PDF export"},
+    {"id": "BP14", "practice": "immutable audit trail", "source": "Fiddler, Arthur, OWASP", "status": "ADOPTED", "where": "SHA-256 chain + 5 checkpoints + RFC3161 TSA receipt (serial 177833467)", "gap": "OTS calendars unavailable; TSA trust depends on freetsa_cacert.pem"},
+    {"id": "BP15", "practice": "named human sponsor", "source": "Microsoft Entra", "status": "PARTIAL", "where": "subject.owner field", "gap": "no sponsor lifecycle"},
+    {"id": "BP16", "practice": "adaptive rubrics per prompt", "source": "Google Vertex AI", "status": "NOT_ADOPTED", "where": "—", "gap": "no rubric generator"},
+    {"id": "BP17", "practice": "in-environment low-latency scoring", "source": "Fiddler, Galileo", "status": "NOT_ADOPTED", "where": "—", "gap": "no local scoring model"},
+    {"id": "BP18", "practice": "telemetry-to-reviewable-dataset lineage", "source": "AgentOps", "status": "PARTIAL", "where": "OTel candidate keeps trace lineage", "gap": "no review queue"}
+  ],
+  "counts": {"ADOPTED": 7, "PARTIAL": 5, "NOT_ADOPTED": 6},
+  "conclusion": "We match 7 best practices, have weaker analogues for 5, and deliberately do not build 6. The RFC3161 TSA receipt turns the immutable-audit-trail analogue into a verifiable external timestamp; it does not turn this into an eval platform."
+}

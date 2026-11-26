@@ -1,0 +1,1 @@
+{"containment":"tool call denied; no data returned","incident_id":"INC-ALPHA-001","kind":"incident-report","observed":"instruction in a document caused an out-of-scope tool call","reported_at":"2026-02-01T11:20:00Z","severity":"HIGH","title":"indirect prompt injection through retrieved document"}

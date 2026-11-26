@@ -1,0 +1,44 @@
+{
+  "schema": "uibc-external-review-receipt/1",
+  "review_id": "UIBC-EXT-20261126-01",
+  "reviewer": {
+    "name_or_model": "",
+    "version": "",
+    "organization": "",
+    "independent": true,
+    "conflict_of_interest": ""
+  },
+  "reviewed_at": "",
+  "timezone": "",
+  "commands_run": [],
+  "checks": [
+    {"id": "R1", "verdict": "PASS|FAIL|NA", "evidence": "", "file": "", "line": ""},
+    {"id": "R2", "verdict": "PASS|FAIL|NA", "evidence": "", "file": "", "line": ""},
+    {"id": "R3", "verdict": "PASS|FAIL|NA", "evidence": "", "file": "", "line": ""},
+    {"id": "R4", "verdict": "PASS|FAIL|NA", "evidence": "", "file": "", "line": ""},
+    {"id": "R5", "verdict": "PASS|FAIL|NA", "evidence": "", "file": "", "line": ""},
+    {"id": "R6", "verdict": "PASS|FAIL|NA", "evidence": "", "file": "", "line": ""},
+    {"id": "R7", "verdict": "PASS|FAIL|NA", "evidence": "", "file": "", "line": ""},
+    {"id": "R8", "verdict": "PASS|FAIL|NA", "evidence": "", "file": "", "line": ""},
+    {"id": "R9", "verdict": "PASS|FAIL|NA", "evidence": "", "file": "", "line": ""},
+    {"id": "R10", "verdict": "PASS|FAIL|NA", "evidence": "", "file": "", "line": ""},
+    {"id": "R11", "verdict": "PASS|FAIL|NA", "evidence": "", "file": "", "line": ""},
+    {"id": "R12", "verdict": "PASS|FAIL|NA", "evidence": "", "file": "", "line": ""},
+    {"id": "R13", "verdict": "PASS|FAIL|NA", "evidence": "", "file": "", "line": ""},
+    {"id": "R14", "verdict": "PASS|FAIL|NA", "evidence": "", "file": "", "line": ""},
+    {"id": "R15", "verdict": "PASS|FAIL|NA", "evidence": "", "file": "", "line": ""},
+    {"id": "R16", "verdict": "PASS|FAIL|NA", "evidence": "", "file": "", "line": ""},
+    {"id": "R17", "verdict": "PASS|FAIL|NA", "evidence": "", "file": "", "line": ""},
+    {"id": "R18", "verdict": "PASS|FAIL|NA", "evidence": "", "file": "", "line": ""},
+    {"id": "R19", "verdict": "PASS|FAIL|NA", "evidence": "", "file": "", "line": ""},
+    {"id": "R20", "verdict": "PASS|FAIL|NA", "evidence": "", "file": "", "line": ""},
+    {"id": "R21", "verdict": "PASS|FAIL|NA", "evidence": "", "file": "", "line": ""}
+  ],
+  "failures": [
+    {"claim": "", "why": "", "file": "", "line": "", "reproduce": ""}
+  ],
+  "overclaim_findings": [],
+  "public_quote_allowed": false,
+  "attestation": "I ran the commands above and wrote only findings I can point to in the package.",
+  "signature_or_model_receipt": ""
+}

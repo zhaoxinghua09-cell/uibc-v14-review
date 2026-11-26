@@ -1,0 +1,23 @@
+{
+  "schema": "uibc-anchor-receipt/1",
+  "mode": "LOCAL_SYNTHETIC",
+  "external_anchor": false,
+  "verifiable_by_third_party": false,
+  "statement": "Demo anchor receipt. It binds checkpoints locally but has no OpenTimestamps, Rekor or RFC 3161 external proof.",
+  "anchored_checkpoints": [
+    {
+      "history_id": "HIST-ALPHA",
+      "height": 32,
+      "merkle_root": "9a36a7c1107f706e784f7efde8cbbb41a0c605d774940b65e45c4e8814a97dd0",
+      "checkpoint_hash": "85ef7664565df7c930f5fc911c7311310876aefac5901685b3f59d31425ac616",
+      "last_event_hash": "0086eb6261b642dfb54c8eb7dfaa0878274a22b0ba606e248edc508f9dc45bf1"
+    },
+    {
+      "history_id": "HIST-BETA",
+      "height": 8,
+      "merkle_root": "8c452da3c59bcc008d7beed13928d39a4967bcfcbe0deee6f120e6aabec9393d",
+      "checkpoint_hash": "6bc8a4659b28a0aff147721f97569e264f1d38857f6d8d701022ec7bd8bf8352",
+      "last_event_hash": "d794a065bddaabd987de194494e15604c89eab6fb72b9c3e1a45ab2bda96ae1e"
+    }
+  ]
+}

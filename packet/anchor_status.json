@@ -1,0 +1,17 @@
+{
+  "schema": "uibc-anchor-status/1",
+  "checkpoints": 5,
+  "latest": {
+    "HIST-ALPHA": {
+      "height": 32,
+      "root": "9a36a7c1107f706e784f7efde8cbbb41a0c605d774940b65e45c4e8814a97dd0"
+    },
+    "HIST-BETA": {
+      "height": 8,
+      "root": "8c452da3c59bcc008d7beed13928d39a4967bcfcbe0deee6f120e6aabec9393d"
+    }
+  },
+  "external_anchor": false,
+  "status": "UNANCHORED_EXTERNAL",
+  "note": "A full rewrite can be made internally consistent. This anchor detects it only if the attacker cannot change the anchor receipt; because the receipt is local and synthetic, it cannot prove that."
+}

@@ -1,0 +1,53 @@
+{
+  "schema": "uibc-external-anchor-submission/1",
+  "submitted_at": "2026-11-26T07:15:00+0800",
+  "target_file": "anchor_target.txt",
+  "target_sha256": "f74a034343765a2691e76044ab58097812f5a56f2a276ecf23dbea243e30d4f9",
+  "consent": true,
+  "ots": {
+    "submitted": false,
+    "calendars_merged": 0,
+    "attempts": [
+      {
+        "url": "https://a.pool.opentimestamps.org",
+        "ok": false,
+        "error": "CommitmentNotFoundError: 'Not found_'"
+      },
+      {
+        "url": "https://b.pool.opentimestamps.org",
+        "ok": false,
+        "error": "CommitmentNotFoundError: 'Not found_'"
+      },
+      {
+        "url": "https://a.pool.eternitywall.com",
+        "ok": false,
+        "error": "CommitmentNotFoundError: 'Not found'"
+      },
+      {
+        "url": "https://ots.btc.catallaxy.com",
+        "ok": false,
+        "error": "CommitmentNotFoundError: 'Not found'"
+      }
+    ],
+    "state": "NO_CALENDAR_RESPONSE"
+  },
+  "tsa": {
+    "submitted": true,
+    "endpoint": "https://freetsa.org/tsr",
+    "attempts": [],
+    "receipt": "anchor_target.txt.tsr",
+    "serial_number": 177833467,
+    "timestamp": "20261125231500Z",
+    "state": "TSA_VERIFIED",
+    "note": "Token stored. Independent verification requires the TSA certificate chain and openssl ts -verify or equivalent.",
+    "verified": true,
+    "imprint_ok": true,
+    "signature_ok": true,
+    "chain_ok": true,
+    "verification": "rfc3161ng + cryptography; message imprint SHA-256, CMS signature, direct issuer check against freetsa_cacert.pem"
+  },
+  "external_anchor": true,
+  "external_anchor_final": true,
+  "note": "TSA token verified locally. OTS calendars returned no receipt, so no OTS proof is claimed. Chain trust depends on freetsa_cacert.pem; a reviewer should repeat the check.",
+  "anchor_type": "RFC3161_TSA"
+}

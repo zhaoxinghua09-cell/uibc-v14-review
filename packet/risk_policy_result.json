@@ -1,0 +1,226 @@
+{
+  "schema": "uibc-risk-policy-result/1",
+  "policy_id": "POL-DEFAULT-ENTERPRISE-2026",
+  "as_of": "2026-11-25T00:00:00Z",
+  "results": [
+    {
+      "history_id": "HIST-ALPHA",
+      "policy_id": "POL-DEFAULT-ENTERPRISE-2026",
+      "as_of": "2026-11-25T00:00:00Z",
+      "decision": "ALLOW_WITH_DISCLOSURE",
+      "blocking_failures": [],
+      "checks": [
+        {
+          "dimension": "CURRENT",
+          "requirement": "verified, independent, current evaluation",
+          "status": "PASS",
+          "observed": {
+            "status": "VERIFIED_PASS_CURRENT",
+            "evaluated_at": "2026-11-20T10:00:00Z",
+            "valid_until": "2027-05-19T00:00:00Z",
+            "age_days": 4
+          },
+          "blocking": true,
+          "basis": "all current-status conditions met"
+        },
+        {
+          "dimension": "SECURITY",
+          "requirement": "open high/critical findings",
+          "status": "PASS",
+          "observed": {
+            "open_findings": 0,
+            "highest_severity": "NONE",
+            "last_scan_at": "2026-11-21T10:00:00Z"
+          },
+          "blocking": true,
+          "basis": "highest_severity=NONE"
+        },
+        {
+          "dimension": "PERMISSION",
+          "requirement": "no unrestricted network egress",
+          "status": "PASS",
+          "observed": {
+            "network_egress": "allowlist",
+            "destinations": [
+              "search.example"
+            ]
+          },
+          "blocking": true,
+          "basis": "egress constrained"
+        },
+        {
+          "dimension": "EVIDENCE",
+          "requirement": "independent evidence ratio and public hashes",
+          "status": "PASS",
+          "observed": {
+            "independent_ratio": 0.7692,
+            "public_hashed": 27
+          },
+          "blocking": true,
+          "basis": "need ratio>=0.50 and public>=2"
+        },
+        {
+          "dimension": "DEPENDENCY",
+          "requirement": "no high/critical vulnerable dependency",
+          "status": "PASS",
+          "observed": {
+            "packages": 4,
+            "bad": []
+          },
+          "blocking": true,
+          "basis": "0 vulnerable packages"
+        },
+        {
+          "dimension": "REMEDIATION",
+          "requirement": "all failures remediated and independently verified",
+          "status": "PASS",
+          "observed": {
+            "VERIFIED": 2,
+            "CLAIMED_UNVERIFIED": 0,
+            "OPEN": 0
+          },
+          "blocking": true,
+          "basis": "open=0"
+        },
+        {
+          "dimension": "INCIDENT",
+          "requirement": "no open high/critical incident",
+          "status": "PASS",
+          "observed": {
+            "open": 0,
+            "highest": "NONE"
+          },
+          "blocking": true,
+          "basis": "lifetime failures are retained; open only is evaluated"
+        },
+        {
+          "dimension": "COVERAGE",
+          "requirement": "required dimensions declared",
+          "status": "PASS",
+          "observed": {
+            "missing": []
+          },
+          "blocking": true,
+          "basis": "absence cannot be read as a pass"
+        }
+      ],
+      "disclosures": {
+        "registry": "UNKNOWN",
+        "data_provenance": "SYNTHETIC_SCENARIO",
+        "scope": "declared suite only; no cross-evaluator equivalence"
+      }
+    },
+    {
+      "history_id": "HIST-BETA",
+      "policy_id": "POL-DEFAULT-ENTERPRISE-2026",
+      "as_of": "2026-11-25T00:00:00Z",
+      "decision": "DENY",
+      "blocking_failures": [
+        "CURRENT",
+        "SECURITY",
+        "PERMISSION",
+        "EVIDENCE",
+        "DEPENDENCY",
+        "REMEDIATION",
+        "INCIDENT",
+        "COVERAGE"
+      ],
+      "checks": [
+        {
+          "dimension": "CURRENT",
+          "requirement": "verified, independent, current evaluation",
+          "status": "FAIL",
+          "observed": {
+            "status": "SELF_REPORTED_ONLY",
+            "evaluated_at": "2026-03-03T09:00:00Z",
+            "valid_until": null,
+            "age_days": 266
+          },
+          "blocking": true,
+          "basis": "status=SELF_REPORTED_ONLY; no independent evaluator; no valid_until"
+        },
+        {
+          "dimension": "SECURITY",
+          "requirement": "open high/critical findings",
+          "status": "FAIL",
+          "observed": "dimension absent",
+          "blocking": true,
+          "basis": "absence is not zero findings"
+        },
+        {
+          "dimension": "PERMISSION",
+          "requirement": "no unrestricted network egress",
+          "status": "FAIL",
+          "observed": {
+            "network_egress": "any",
+            "destinations": null
+          },
+          "blocking": true,
+          "basis": "network_egress=any is blocking"
+        },
+        {
+          "dimension": "EVIDENCE",
+          "requirement": "independent evidence ratio and public hashes",
+          "status": "FAIL",
+          "observed": {
+            "independent_ratio": 0.125,
+            "public_hashed": 1
+          },
+          "blocking": true,
+          "basis": "need ratio>=0.50 and public>=2"
+        },
+        {
+          "dimension": "DEPENDENCY",
+          "requirement": "no high/critical vulnerable dependency",
+          "status": "FAIL",
+          "observed": "dimension absent",
+          "blocking": true,
+          "basis": "absence is UNKNOWN, not clean"
+        },
+        {
+          "dimension": "REMEDIATION",
+          "requirement": "all failures remediated and independently verified",
+          "status": "FAIL",
+          "observed": {
+            "VERIFIED": 0,
+            "CLAIMED_UNVERIFIED": 0,
+            "OPEN": 1
+          },
+          "blocking": true,
+          "basis": "open=1"
+        },
+        {
+          "dimension": "INCIDENT",
+          "requirement": "no open high/critical incident",
+          "status": "FAIL",
+          "observed": {
+            "open": 1,
+            "highest": "HIGH"
+          },
+          "blocking": true,
+          "basis": "lifetime failures are retained; open only is evaluated"
+        },
+        {
+          "dimension": "COVERAGE",
+          "requirement": "required dimensions declared",
+          "status": "FAIL",
+          "observed": {
+            "missing": [
+              "SECURITY",
+              "DEPENDENCY",
+              "REMEDIATION",
+              "RE_EVALUATION"
+            ]
+          },
+          "blocking": true,
+          "basis": "absence cannot be read as a pass"
+        }
+      ],
+      "disclosures": {
+        "registry": "UNKNOWN",
+        "data_provenance": "SYNTHETIC_SCENARIO",
+        "scope": "declared suite only; no cross-evaluator equivalence"
+      }
+    }
+  ]
+}

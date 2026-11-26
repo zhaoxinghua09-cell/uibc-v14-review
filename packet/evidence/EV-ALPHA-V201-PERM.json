@@ -1,0 +1,1 @@
+{"destinations":["search.example"],"kind":"permission-manifest","network_egress":"allowlist","scopes":["fs:read:workspace","fs:write:workspace","net:egress:allowlist","web:search","secrets:read:none","tool:summarize","tool:file_read","tool:web_search"]}

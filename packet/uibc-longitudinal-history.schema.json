@@ -1,0 +1,51 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "uibc-longitudinal-history.schema.json",
+  "title": "UIBC longitudinal history bundle",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["schema", "history_id", "subject", "generated_at", "as_of", "scope", "events",
+               "event_count", "dimension_counts", "chain_head", "declared_gaps", "data_provenance", "notes"],
+  "properties": {
+    "schema": {"const": "uibc-longitudinal-history/1"},
+    "history_id": {"type": "string", "pattern": "^HIST-[A-Z0-9]+$"},
+    "subject": {
+      "type": "object", "additionalProperties": false,
+      "required": ["id", "owner"],
+      "properties": {"id": {"type": "string", "pattern": "^did:"}, "owner": {"type": "string"}}
+    },
+    "generated_at": {"type": "string", "format": "date-time"},
+    "as_of": {"type": "string", "format": "date-time"},
+    "scope": {"type": "string", "minLength": 10},
+    "events": {
+      "type": "array",
+      "items": {"type": "object"},
+      "minItems": 1
+    },
+    "event_count": {"type": "integer", "minimum": 1},
+    "dimension_counts": {
+      "type": "object",
+      "required": ["IDENTITY", "VERSION", "CAPABILITY", "EVALUATION", "SECURITY", "EVIDENCE",
+                   "DEPENDENCY", "PERMISSION", "LIFECYCLE", "INCIDENT", "REMEDIATION", "RE_EVALUATION"],
+      "properties": {
+        "IDENTITY": {"type": "integer", "minimum": 0},
+        "VERSION": {"type": "integer", "minimum": 0},
+        "CAPABILITY": {"type": "integer", "minimum": 0},
+        "EVALUATION": {"type": "integer", "minimum": 0},
+        "SECURITY": {"type": "integer", "minimum": 0},
+        "EVIDENCE": {"type": "integer", "minimum": 0},
+        "DEPENDENCY": {"type": "integer", "minimum": 0},
+        "PERMISSION": {"type": "integer", "minimum": 0},
+        "LIFECYCLE": {"type": "integer", "minimum": 0},
+        "INCIDENT": {"type": "integer", "minimum": 0},
+        "REMEDIATION": {"type": "integer", "minimum": 0},
+        "RE_EVALUATION": {"type": "integer", "minimum": 0}
+      },
+      "additionalProperties": false
+    },
+    "chain_head": {"type": "string", "pattern": "^[0-9a-f]{64}$"},
+    "declared_gaps": {"type": "array", "items": {"type": "string"}},
+    "data_provenance": {"const": "SYNTHETIC_SCENARIO"},
+    "notes": {"type": "array", "items": {"type": "string"}, "minItems": 1}
+  }
+}

@@ -1,0 +1,30 @@
+{
+  "schema": "uibc-risk-policy/1",
+  "policy_id": "POL-DEFAULT-ENTERPRISE-2026",
+  "description": "User-owned thresholds. The engine never produces a universal trust score; it only reports PASS / FAIL / UNKNOWN against this policy.",
+  "as_of": "2026-11-25T00:00:00Z",
+  "requirements": {
+    "CURRENT": {
+      "allowed_status": ["VERIFIED_PASS_CURRENT"],
+      "max_age_days": 180,
+      "require_independent": true,
+      "require_valid_until": true,
+      "blocking": true
+    },
+    "SECURITY": {"max_open_high": 0, "max_open_critical": 0, "blocking": true},
+    "PERMISSION": {"forbid_network_egress_any": true, "blocking": true},
+    "EVIDENCE": {"min_independent_ratio": 0.5, "min_public_hashed": 2, "blocking": true},
+    "DEPENDENCY": {"forbid_critical_or_high_vuln": true, "blocking": true},
+    "REMEDIATION": {"max_open": 0, "require_all_verified": true, "blocking": true},
+    "INCIDENT": {"max_open_high": 0, "max_open_critical": 0, "blocking": true},
+    "COVERAGE": {
+      "required_dimensions": ["SECURITY", "DEPENDENCY", "REMEDIATION", "RE_EVALUATION"],
+      "blocking": true
+    }
+  },
+  "disclosures": {
+    "registry_unknown": "treat as UNKNOWN, not PASS",
+    "synthetic_data": "never treat as production evidence",
+    "scope": "declared suite only; no cross-evaluator equivalence"
+  }
+}

@@ -1,0 +1,4 @@
+jsonschema>=4.18
+cryptography>=41
+pyasn1>=0.5
+rfc3161ng>=2.1

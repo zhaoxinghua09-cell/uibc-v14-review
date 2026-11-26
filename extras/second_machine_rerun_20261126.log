@@ -1,0 +1,66 @@
+# UIBC v1.4 company-machine rerun for v10
+# time: 2026-11-26T11:46:00.2960318+08:00
+
+$ python history_lint.py
+PASS S1 root schema
+PASS S2 event schema
+PASS S3 chain and state replay
+PASS S4 linkage completeness
+PASS S5 failure preservation
+PASS S6 current status guard
+PASS S7 provenance separation
+PASS S8 remediation verification
+PASS S9 version order
+PASS S10 evidence hash resolution
+PASS S11 negative case detection
+11/11 checks passed
+[exit=0 ms=856]
+
+$ python checkpoint_lint.py
+15/15
+[exit=0 ms=555]
+
+$ python uibc_gate.py --selftest
+PASS alpha allows with disclosure
+PASS beta denies
+PASS beta carries blocking failures
+PASS missing history is unknown/2
+PASS alpha has zero blocking failures
+PASS gate does not invent a score
+6/6
+[exit=0 ms=130]
+
+$ python competitive_lint.py
+9/9
+[exit=0 ms=90]
+
+$ python regression_pack.py
+PASS at least 10 cases
+PASS no duplicate case ids
+PASS every case has a source history
+PASS every case is barred from changing current
+PASS beta open incident is represented
+PASS alpha fixed incident is represented
+6/6
+{
+  "schema": "uibc-regression-pack-result/1",
+  "cases": 12,
+  "by_type": {
+    "REGRESSION_FROM_INCIDENT": 3,
+    "REGRESSION_GUARD": 7,
+    "REMEDIATION_GUARD": 2
+  },
+  "can_change_current_status": false,
+  "selftest": "PASS",
+  "note": "Case pack is reviewable input for a test runner; it is not a benchmark score and not a current-status change."
+}
+[exit=0 ms=115]
+
+$ python verify_tsa.py
+imprint True
+signature True
+chain True
+serial 177833467
+time 20261125231500Z
+[exit=0 ms=1132]
+

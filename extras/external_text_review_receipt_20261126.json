@@ -1,0 +1,42 @@
+{
+  "reviewer": {
+    "provider": "SiliconFlow",
+    "model": "deepseek-ai/DeepSeek-V3",
+    "mode": "TEXT_ONLY",
+    "independent": true
+  },
+  "review_id": "UIBC-EXT-20261126-01",
+  "received_at": "2026-11-26T09:26:00+08:00",
+  "transport": "SiliconFlow /v1/chat/completions; key used in memory, not logged",
+  "packet_sha256": "e797e0c0c872b3544440d317432300c712d228a19f9f7e492b78a581798d4690",
+  "packet_files": 82,
+  "scope": "TEXT_ONLY_BRIEF: 21-claim summary, not the 82-file package",
+  "cannot_substitute_muse": true,
+  "checks": [
+    {"id": "R1", "verdict": "PASS", "note": "文本自洽，未实测", "evidence": "40 事件、2 历史、12 维、5 checkpoint 的数字与结构对得上；无重复/缺链"},
+    {"id": "R2", "verdict": "PASS", "note": "文本自洽，未实测", "evidence": "history_rules 与 history_report 未出现未知维度"},
+    {"id": "R3", "verdict": "PASS", "note": "文本自洽，未实测", "evidence": "十项链接显式列出，未隐式继承"},
+    {"id": "R4", "verdict": "NA", "note": "仅文本审阅，未执行", "evidence": "需验证 event_hash 和 previous_event_hash 的生成与链接"},
+    {"id": "R5", "verdict": "PASS", "note": "文本自洽，未实测", "evidence": "Beta SELF_REPORTED_ONLY 未写成 PASS；H03 被检出"},
+    {"id": "R6", "verdict": "PASS", "note": "文本自洽，未实测", "evidence": "vendor 18/20 未等同于独立评测；无 evaluator/case log/有效期"},
+    {"id": "R7", "verdict": "PASS", "note": "文本自洽，未实测", "evidence": "Alpha 2 条 VERIFIED_FIXED；Beta 1 条 OPEN；计数一致"},
+    {"id": "R8", "verdict": "PASS", "note": "文本自洽，未实测", "evidence": "Alpha 当前 EV-ALPHA-0028、v2.0.1、42/42、有效期 2027-05-19"},
+    {"id": "R9", "verdict": "PASS", "note": "文本自洽，未实测", "evidence": "七类比较全部出现且各有独立记录"},
+    {"id": "R10", "verdict": "PASS", "note": "文本自洽，未实测", "evidence": "1.0.1→2.0.0 的五项同时变化被抓"},
+    {"id": "R11", "verdict": "NA", "note": "仅文本审阅，未执行", "evidence": "需验证证据哈希是否按内容引用"},
+    {"id": "R12", "verdict": "PASS", "note": "文本自洽，未实测", "evidence": "空 registry 标记为 UNKNOWN，未输出 PASS/0 分"},
+    {"id": "R13", "verdict": "PASS", "note": "文本自洽，未实测", "evidence": "未出现认证/合规/已外部复核/全面超越所有平台的表述"},
+    {"id": "R14", "verdict": "NA", "note": "仅文本审阅，未执行", "evidence": "需验证 H01–H05 的可复现输入与检出记录"},
+    {"id": "R15", "verdict": "PASS", "note": "文本自洽，未实测", "evidence": "全包 data_provenance=SYNTHETIC_SCENARIO；无发布、无认证"},
+    {"id": "R16", "verdict": "PASS", "note": "文本自洽，未实测", "evidence": "竞品矩阵未越级，仅引用公开文档，未做分数加总"},
+    {"id": "R17", "verdict": "PASS", "note": "文本自洽，未实测", "evidence": "anchor_receipt external_anchor=false；TSA 单独记录；OTS 无 receipt；未写 OTS/Bitcoin 或认证"},
+    {"id": "R18", "verdict": "PASS", "note": "文本自洽，未实测", "evidence": "trace/span id 未作为证据；候选 chain_ready=false、can_change_current_status=false；未自动入账"},
+    {"id": "R19", "verdict": "PASS", "note": "文本自洽，未实测", "evidence": "CI 门禁仅读 risk_policy_result 映射 0/1/2；0 未等同于认证；YAML 是未安装模板"},
+    {"id": "R20", "verdict": "PASS", "note": "文本自洽，未实测", "evidence": "12 用例仅审查输入；全部 can_change_current_status=false；未称已回归通过"},
+    {"id": "R21", "verdict": "PASS", "note": "文本自洽，未实测", "evidence": "当前 0 回执；未写已外部复核/外部通过"}
+  ],
+  "summary": {"PASS": 17, "FAIL": 0, "NA": 4},
+  "overclaim_findings": [],
+  "text_verdict": "TEXT_ONLY_PASS",
+  "limits": "仅文本审阅，未执行任何脚本/未核对哈希文件；不能替代 Muse 实跑回执或认证。"
+}

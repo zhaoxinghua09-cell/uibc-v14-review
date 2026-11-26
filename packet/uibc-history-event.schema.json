@@ -1,0 +1,89 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "uibc-history-event.schema.json",
+  "title": "UIBC longitudinal history event",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["schema", "event_id", "sequence", "subject", "dimension", "event_type",
+               "occurred_at", "recorded_at", "source", "evaluator", "evidence", "evidence_status",
+               "previous_state", "new_state", "result", "severity", "failure_ref", "metadata",
+               "previous_event", "previous_event_hash", "event_hash"],
+  "properties": {
+    "schema": {"const": "uibc-history-event/1"},
+    "event_id": {"type": "string", "minLength": 6, "maxLength": 64,
+                 "pattern": "^EV-[A-Z0-9]+-[0-9]{4}$"},
+    "sequence": {"type": "integer", "minimum": 0},
+    "subject": {
+      "type": "object", "additionalProperties": false,
+      "required": ["id", "owner", "version"],
+      "properties": {
+        "id": {"type": "string", "pattern": "^did:[a-z]+:"},
+        "owner": {"type": "string", "minLength": 1},
+        "version": {"type": "string", "pattern": "^[0-9]+\\.[0-9]+\\.[0-9]+$"}
+      }
+    },
+    "dimension": {
+      "enum": ["IDENTITY", "VERSION", "CAPABILITY", "EVALUATION", "SECURITY", "EVIDENCE",
+               "DEPENDENCY", "PERMISSION", "LIFECYCLE", "INCIDENT", "REMEDIATION", "RE_EVALUATION"]
+    },
+    "event_type": {
+      "enum": ["IDENTITY_REGISTERED", "VERSION_RELEASED", "CAPABILITY_DECLARED",
+               "CAPABILITY_ADDED", "CAPABILITY_REMOVED", "EVALUATION_COMPLETED",
+               "SECURITY_SCAN_COMPLETED", "SECURITY_FINDING_OPENED", "SECURITY_FINDING_CLOSED",
+               "EVIDENCE_PUBLISHED", "DEPENDENCY_LOCKED", "DEPENDENCY_ADDED",
+               "DEPENDENCY_UPDATED", "PERMISSION_GRANTED", "PERMISSION_EXPANDED",
+               "PERMISSION_REDUCED", "LIFECYCLE_ACTIVATED", "LIFECYCLE_SUSPENDED",
+               "INCIDENT_REPORTED", "REMEDIATION_CLAIMED", "REMEDIATION_VERIFIED",
+               "RE_EVALUATION_COMPLETED"]
+    },
+    "occurred_at": {"type": "string", "format": "date-time"},
+    "recorded_at": {"type": "string", "format": "date-time"},
+    "source": {
+      "type": "object", "additionalProperties": false,
+      "required": ["class", "publisher", "uri"],
+      "properties": {
+        "class": {"enum": ["INDEPENDENT_SIMULATED", "SELF_REPORTED_SIMULATED", "PLATFORM_OBSERVED_SIMULATED"]},
+        "publisher": {"type": "string", "minLength": 1},
+        "uri": {"type": "string", "format": "uri"}
+      }
+    },
+    "evaluator": {
+      "anyOf": [
+        {"type": "null"},
+        {"type": "object", "additionalProperties": false,
+         "required": ["id", "name", "version", "independent"],
+         "properties": {"id": {"type": "string"}, "name": {"type": "string"},
+                        "version": {"type": "string"}, "independent": {"type": "boolean"}}}
+      ]
+    },
+    "evidence": {
+      "type": "array",
+      "items": {
+        "type": "object", "additionalProperties": false,
+        "required": ["id", "uri", "sha256", "media_type", "availability"],
+        "properties": {
+          "id": {"type": "string", "minLength": 4},
+          "uri": {"type": "string", "minLength": 1},
+          "sha256": {"anyOf": [{"type": "null"}, {"type": "string", "pattern": "^[0-9a-f]{64}$"}]},
+          "media_type": {"type": "string"},
+          "availability": {"enum": ["PUBLIC", "PRIVATE", "SELF_REPORTED"]}
+        }
+      }
+    },
+    "evidence_status": {"enum": ["LINKED", "SELF_REPORTED_ONLY", "NOT_APPLICABLE", "MISSING"]},
+    "previous_state": {"anyOf": [{"type": "null"}, {"type": "object"}]},
+    "new_state": {"type": "object", "minProperties": 1},
+    "result": {
+      "type": "object", "additionalProperties": false,
+      "required": ["status", "summary"],
+      "properties": {"status": {"enum": ["PASS", "FAIL", "PARTIAL", "INFO"]},
+                     "summary": {"type": "string", "minLength": 1}}
+    },
+    "severity": {"enum": ["INFO", "LOW", "MEDIUM", "HIGH", "CRITICAL"]},
+    "failure_ref": {"anyOf": [{"type": "null"}, {"type": "string", "minLength": 3}]},
+    "metadata": {"type": "object"},
+    "previous_event": {"type": "string", "minLength": 6},
+    "previous_event_hash": {"type": "string", "pattern": "^[0-9a-f]{64}$"},
+    "event_hash": {"type": "string", "pattern": "^[0-9a-f]{64}$"}
+  }
+}

@@ -1,0 +1,1 @@
+{"kind":"dependency-lock","lock_sha256":"cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc","packages":[{"name":"httpx","version":"0.27.0","vuln":"none"},{"name":"pydantic","version":"2.7.0","vuln":"none"},{"name":"jinja2","version":"3.1.3","vuln":"none"},{"name":"requests","version":"2.32.3","vuln":"none"}]}

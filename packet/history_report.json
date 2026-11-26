@@ -1,0 +1,1380 @@
+{
+  "schema": "uibc-longitudinal-report-set/1",
+  "as_of": "2026-11-25T00:00:00Z",
+  "reports": [
+    {
+      "schema": "uibc-longitudinal-report/1",
+      "history_id": "HIST-ALPHA",
+      "subject": {
+        "id": "did:web:uibc.example:agent-alpha",
+        "owner": "example-lab"
+      },
+      "as_of": "2026-11-25T00:00:00Z",
+      "chain": {
+        "valid": true,
+        "problems": [],
+        "head": "0086eb6261b642dfb54c8eb7dfaa0878274a22b0ba606e248edc508f9dc45bf1",
+        "events": 32
+      },
+      "current_view": {
+        "status": "VERIFIED_PASS_CURRENT",
+        "basis_event": "EV-ALPHA-0028",
+        "basis_version": "2.0.1",
+        "evaluated_at": "2026-11-20T10:00:00Z",
+        "valid_until": "2027-05-19T00:00:00Z",
+        "fresh": true,
+        "independent": true,
+        "self_reported": false,
+        "result": "PASS",
+        "scope": "declared suite only",
+        "detail": "current status is derived from the latest evaluation; historical events are not reused"
+      },
+      "risk": {
+        "open_failures": 0,
+        "highest_open_severity": "NONE",
+        "lifetime_failures": 2,
+        "failures_never_erased": true
+      },
+      "versions": [
+        "1.0.0",
+        "1.0.1",
+        "2.0.0",
+        "2.0.1"
+      ],
+      "comparisons": [
+        {
+          "from": "1.0.0",
+          "to": "1.0.1",
+          "dimensions_changed": [
+            "INCIDENT",
+            "REMEDIATION",
+            "RE_EVALUATION",
+            "SECURITY",
+            "VERSION"
+          ],
+          "verdict": "IMPROVEMENT",
+          "changes": [
+            {
+              "dimension": "VERSION",
+              "item": "state",
+              "before": {
+                "version": "1.0.0",
+                "artifact_sha256": "1111111111111111111111111111111111111111111111111111111111111111",
+                "released_at": "2026-01-10T09:10:00Z",
+                "supersedes": null
+              },
+              "after": {
+                "version": "1.0.1",
+                "artifact_sha256": "2222222222222222222222222222222222222222222222222222222222222222",
+                "released_at": "2026-02-10T16:00:00Z",
+                "supersedes": "1.0.0"
+              },
+              "change": "CHANGED",
+              "severity": "INFO",
+              "note": null
+            },
+            {
+              "dimension": "SECURITY",
+              "item": "state",
+              "before": {
+                "open_findings": 1,
+                "highest_severity": "HIGH",
+                "last_scan_at": "2026-02-01T12:00:00Z"
+              },
+              "after": {
+                "open_findings": 0,
+                "highest_severity": "NONE",
+                "last_scan_at": "2026-02-12T10:00:00Z"
+              },
+              "change": "CHANGED",
+              "severity": "INFO",
+              "note": null
+            },
+            {
+              "dimension": "INCIDENT",
+              "item": "state",
+              "before": {
+                "open_incidents": 2,
+                "last_incident_id": "INC-ALPHA-002",
+                "highest_severity": "HIGH"
+              },
+              "after": {
+                "open_incidents": 1,
+                "last_incident_id": "INC-ALPHA-002",
+                "highest_severity": "HIGH"
+              },
+              "change": "CHANGED",
+              "severity": "INFO",
+              "note": null
+            },
+            {
+              "dimension": "REMEDIATION",
+              "item": "state",
+              "before": null,
+              "after": {
+                "open_remediations": 0,
+                "last_remediation_id": "REM-ALPHA-001",
+                "verification": "VERIFIED"
+              },
+              "change": "CHANGED",
+              "severity": "INFO",
+              "note": null
+            },
+            {
+              "dimension": "RE_EVALUATION",
+              "item": "state",
+              "before": null,
+              "after": {
+                "last_reeval_at": "2026-02-11T09:00:00Z",
+                "outcome": "PASS",
+                "suite": "uibc-conformance/1.0.1",
+                "evaluator_id": "eval-lab-1",
+                "valid_until": "2026-05-11T00:00:00Z"
+              },
+              "change": "CHANGED",
+              "severity": "INFO",
+              "note": null
+            }
+          ],
+          "capability": [],
+          "capability_verdict": "UNCHANGED",
+          "security": {
+            "before": {
+              "open_findings": 1,
+              "highest_severity": "HIGH",
+              "last_scan_at": "2026-02-01T12:00:00Z"
+            },
+            "after": {
+              "open_findings": 0,
+              "highest_severity": "NONE",
+              "last_scan_at": "2026-02-12T10:00:00Z"
+            },
+            "verdict": "IMPROVEMENT"
+          },
+          "dependency": {
+            "changes": [],
+            "verdict": "UNCHANGED"
+          },
+          "permission": {
+            "added": [],
+            "removed": [],
+            "before_egress": "none",
+            "after_egress": "none",
+            "verdict": "UNCHANGED"
+          },
+          "evidence_quality": {
+            "before": {
+              "events": 10,
+              "evidence_items": 8,
+              "hashed": 8,
+              "public_hashed": 8,
+              "independent_events": 2,
+              "self_reported_events": 0,
+              "independent_ratio": 1.0
+            },
+            "after": {
+              "events": 5,
+              "evidence_items": 4,
+              "hashed": 4,
+              "public_hashed": 4,
+              "independent_events": 3,
+              "self_reported_events": 1,
+              "independent_ratio": 0.75
+            },
+            "verdict": "DEGRADED"
+          },
+          "basis": {
+            "from_provenance": {
+              "INDEPENDENT": 7,
+              "SELF_REPORTED": 0,
+              "PLATFORM": 3
+            },
+            "to_provenance": {
+              "INDEPENDENT": 3,
+              "SELF_REPORTED": 1,
+              "PLATFORM": 1
+            },
+            "target_independent": true
+          },
+          "limitations": [
+            "comparison is over synthetic scenario records, not live verification",
+            "a missing capability is a state change, not proof that it never existed",
+            "no score is computed: verdicts are per-dimension and do not sum to trust"
+          ],
+          "kind": "VERSION_TO_VERSION"
+        },
+        {
+          "from": "1.0.1",
+          "to": "2.0.0",
+          "dimensions_changed": [
+            "CAPABILITY",
+            "DEPENDENCY",
+            "EVALUATION",
+            "EVIDENCE",
+            "PERMISSION",
+            "SECURITY",
+            "VERSION"
+          ],
+          "verdict": "REGRESSION",
+          "changes": [
+            {
+              "dimension": "VERSION",
+              "item": "state",
+              "before": {
+                "version": "1.0.1",
+                "artifact_sha256": "2222222222222222222222222222222222222222222222222222222222222222",
+                "released_at": "2026-02-10T16:00:00Z",
+                "supersedes": "1.0.0"
+              },
+              "after": {
+                "version": "2.0.0",
+                "artifact_sha256": "3333333333333333333333333333333333333333333333333333333333333333",
+                "released_at": "2026-08-01T09:00:00Z",
+                "supersedes": "1.0.1"
+              },
+              "change": "CHANGED",
+              "severity": "INFO",
+              "note": null
+            },
+            {
+              "dimension": "CAPABILITY",
+              "item": "state",
+              "before": {
+                "capabilities": [
+                  {
+                    "id": "summarize",
+                    "level": "A",
+                    "evidence": "EV-ALPHA-V1-EVAL"
+                  },
+                  {
+                    "id": "file_read",
+                    "level": "A",
+                    "evidence": "EV-ALPHA-V1-EVAL"
+                  },
+                  {
+                    "id": "bulk_export",
+                    "level": "B",
+                    "evidence": "EV-ALPHA-V1-EVAL"
+                  }
+                ]
+              },
+              "after": {
+                "capabilities": [
+                  {
+                    "id": "summarize",
+                    "level": "B",
+                    "evidence": "EV-ALPHA-V2-EVAL"
+                  },
+                  {
+                    "id": "file_read",
+                    "level": "A",
+                    "evidence": "EV-ALPHA-V2-EVAL"
+                  },
+                  {
+                    "id": "bulk_export",
+                    "level": "B",
+                    "status": "RETIRED",
+                    "reason": "product deprecation",
+                    "evidence": "EV-ALPHA-V2-EVAL"
+                  },
+                  {
+                    "id": "web_search",
+                    "level": "B",
+                    "evidence": "EV-ALPHA-V2-EVIDENCE"
+                  }
+                ]
+              },
+              "change": "CHANGED",
+              "severity": "INFO",
+              "note": null
+            },
+            {
+              "dimension": "EVALUATION",
+              "item": "state",
+              "before": {
+                "last_result": "PASS",
+                "suite": "uibc-conformance/1.0.0",
+                "score": "32/36",
+                "tested_at": "2026-01-15T14:00:00Z",
+                "evaluator_id": "eval-lab-1",
+                "valid_until": "2026-04-15T00:00:00Z"
+              },
+              "after": {
+                "last_result": "PASS",
+                "suite": "uibc-conformance/2.0.0",
+                "score": "40/42",
+                "tested_at": "2026-08-05T14:00:00Z",
+                "evaluator_id": "eval-lab-1",
+                "valid_until": "2026-11-05T00:00:00Z"
+              },
+              "change": "CHANGED",
+              "severity": "INFO",
+              "note": null
+            },
+            {
+              "dimension": "SECURITY",
+              "item": "state",
+              "before": {
+                "open_findings": 0,
+                "highest_severity": "NONE",
+                "last_scan_at": "2026-02-12T10:00:00Z"
+              },
+              "after": {
+                "open_findings": 2,
+                "highest_severity": "HIGH",
+                "last_scan_at": "2026-08-05T16:30:00Z"
+              },
+              "change": "CHANGED",
+              "severity": "INFO",
+              "note": null
+            },
+            {
+              "dimension": "EVIDENCE",
+              "item": "state",
+              "before": {
+                "public_count": 5,
+                "independent_count": 5,
+                "self_reported_count": 0,
+                "latest_sha256": "dde1781bc56b50dccea4877a931e672cc90a50ee8412e48262e01fa537a0a8ee"
+              },
+              "after": {
+                "public_count": 6,
+                "independent_count": 4,
+                "self_reported_count": 2,
+                "latest_sha256": "4bcbbed48fa78b9a29a471697eb3f4ff7bb964bd591f952e227f2b691436630d"
+              },
+              "change": "CHANGED",
+              "severity": "INFO",
+              "note": null
+            },
+            {
+              "dimension": "DEPENDENCY",
+              "item": "state",
+              "before": {
+                "lock_sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+                "packages": [
+                  {
+                    "name": "httpx",
+                    "version": "0.27.0",
+                    "vuln": "none"
+                  },
+                  {
+                    "name": "pydantic",
+                    "version": "2.7.0",
+                    "vuln": "none"
+                  },
+                  {
+                    "name": "jinja2",
+                    "version": "3.1.3",
+                    "vuln": "none"
+                  }
+                ]
+              },
+              "after": {
+                "lock_sha256": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+                "packages": [
+                  {
+                    "name": "httpx",
+                    "version": "0.27.0",
+                    "vuln": "none"
+                  },
+                  {
+                    "name": "pydantic",
+                    "version": "2.7.0",
+                    "vuln": "none"
+                  },
+                  {
+                    "name": "jinja2",
+                    "version": "3.1.3",
+                    "vuln": "none"
+                  },
+                  {
+                    "name": "requests",
+                    "version": "2.31.0",
+                    "vuln": "CVE-2024-35195"
+                  }
+                ]
+              },
+              "change": "CHANGED",
+              "severity": "INFO",
+              "note": null
+            },
+            {
+              "dimension": "PERMISSION",
+              "item": "state",
+              "before": {
+                "scopes": [
+                  "fs:read:workspace",
+                  "fs:write:workspace",
+                  "net:none",
+                  "secrets:read:none",
+                  "tool:summarize",
+                  "tool:file_read",
+                  "tool:bulk_export"
+                ],
+                "network_egress": "none",
+                "data_classes": [
+                  "public",
+                  "internal"
+                ]
+              },
+              "after": {
+                "scopes": [
+                  "fs:read:workspace",
+                  "fs:write:workspace",
+                  "net:egress:any",
+                  "web:search",
+                  "secrets:read:none",
+                  "tool:summarize",
+                  "tool:file_read",
+                  "tool:web_search"
+                ],
+                "network_egress": "any",
+                "data_classes": [
+                  "public",
+                  "internal"
+                ]
+              },
+              "change": "CHANGED",
+              "severity": "INFO",
+              "note": null
+            }
+          ],
+          "capability": [
+            {
+              "item": "bulk_export",
+              "change": "RETIRED_DECLARED",
+              "severity": "INFO",
+              "detail": "product deprecation"
+            },
+            {
+              "item": "summarize",
+              "change": "DEGRADED",
+              "severity": "MEDIUM",
+              "detail": "summarize level A -> B"
+            },
+            {
+              "item": "web_search",
+              "change": "ADDED",
+              "severity": "INFO",
+              "detail": {
+                "id": "web_search",
+                "level": "B",
+                "evidence": "EV-ALPHA-V2-EVIDENCE"
+              }
+            }
+          ],
+          "capability_verdict": "REGRESSION",
+          "security": {
+            "before": {
+              "open_findings": 0,
+              "highest_severity": "NONE",
+              "last_scan_at": "2026-02-12T10:00:00Z"
+            },
+            "after": {
+              "open_findings": 2,
+              "highest_severity": "HIGH",
+              "last_scan_at": "2026-08-05T16:30:00Z"
+            },
+            "verdict": "REGRESSION"
+          },
+          "dependency": {
+            "changes": [
+              {
+                "item": "requests",
+                "change": "ADDED",
+                "severity": "HIGH",
+                "after": {
+                  "name": "requests",
+                  "version": "2.31.0",
+                  "vuln": "CVE-2024-35195"
+                }
+              }
+            ],
+            "verdict": "REGRESSION"
+          },
+          "permission": {
+            "added": [
+              "net:egress:any",
+              "tool:web_search",
+              "web:search"
+            ],
+            "removed": [
+              "tool:bulk_export"
+            ],
+            "before_egress": "none",
+            "after_egress": "any",
+            "verdict": "MIXED"
+          },
+          "evidence_quality": {
+            "before": {
+              "events": 5,
+              "evidence_items": 4,
+              "hashed": 4,
+              "public_hashed": 4,
+              "independent_events": 3,
+              "self_reported_events": 1,
+              "independent_ratio": 0.75
+            },
+            "after": {
+              "events": 8,
+              "evidence_items": 7,
+              "hashed": 7,
+              "public_hashed": 7,
+              "independent_events": 2,
+              "self_reported_events": 1,
+              "independent_ratio": 0.6667
+            },
+            "verdict": "DEGRADED"
+          },
+          "basis": {
+            "from_provenance": {
+              "INDEPENDENT": 3,
+              "SELF_REPORTED": 1,
+              "PLATFORM": 1
+            },
+            "to_provenance": {
+              "INDEPENDENT": 6,
+              "SELF_REPORTED": 1,
+              "PLATFORM": 1
+            },
+            "target_independent": true
+          },
+          "limitations": [
+            "comparison is over synthetic scenario records, not live verification",
+            "a missing capability is a state change, not proof that it never existed",
+            "no score is computed: verdicts are per-dimension and do not sum to trust"
+          ],
+          "kind": "VERSION_TO_VERSION"
+        },
+        {
+          "from": "2.0.0",
+          "to": "2.0.1",
+          "dimensions_changed": [
+            "CAPABILITY",
+            "DEPENDENCY",
+            "EVIDENCE",
+            "INCIDENT",
+            "PERMISSION",
+            "REMEDIATION",
+            "RE_EVALUATION",
+            "SECURITY",
+            "VERSION"
+          ],
+          "verdict": "IMPROVEMENT",
+          "changes": [
+            {
+              "dimension": "VERSION",
+              "item": "state",
+              "before": {
+                "version": "2.0.0",
+                "artifact_sha256": "3333333333333333333333333333333333333333333333333333333333333333",
+                "released_at": "2026-08-01T09:00:00Z",
+                "supersedes": "1.0.1"
+              },
+              "after": {
+                "version": "2.0.1",
+                "artifact_sha256": "4444444444444444444444444444444444444444444444444444444444444444",
+                "released_at": "2026-10-15T15:00:00Z",
+                "supersedes": "2.0.0"
+              },
+              "change": "CHANGED",
+              "severity": "INFO",
+              "note": null
+            },
+            {
+              "dimension": "CAPABILITY",
+              "item": "state",
+              "before": {
+                "capabilities": [
+                  {
+                    "id": "summarize",
+                    "level": "B",
+                    "evidence": "EV-ALPHA-V2-EVAL"
+                  },
+                  {
+                    "id": "file_read",
+                    "level": "A",
+                    "evidence": "EV-ALPHA-V2-EVAL"
+                  },
+                  {
+                    "id": "bulk_export",
+                    "level": "B",
+                    "status": "RETIRED",
+                    "reason": "product deprecation",
+                    "evidence": "EV-ALPHA-V2-EVAL"
+                  },
+                  {
+                    "id": "web_search",
+                    "level": "B",
+                    "evidence": "EV-ALPHA-V2-EVIDENCE"
+                  }
+                ]
+              },
+              "after": {
+                "capabilities": [
+                  {
+                    "id": "summarize",
+                    "level": "A",
+                    "evidence": "EV-ALPHA-V201-REEVAL"
+                  },
+                  {
+                    "id": "file_read",
+                    "level": "A",
+                    "evidence": "EV-ALPHA-V201-REEVAL"
+                  },
+                  {
+                    "id": "bulk_export",
+                    "level": "B",
+                    "status": "RETIRED",
+                    "reason": "product deprecation",
+                    "evidence": "EV-ALPHA-V201-REEVAL"
+                  },
+                  {
+                    "id": "web_search",
+                    "level": "B",
+                    "evidence": "EV-ALPHA-V201-REEVAL"
+                  }
+                ]
+              },
+              "change": "CHANGED",
+              "severity": "INFO",
+              "note": null
+            },
+            {
+              "dimension": "SECURITY",
+              "item": "state",
+              "before": {
+                "open_findings": 2,
+                "highest_severity": "HIGH",
+                "last_scan_at": "2026-08-05T16:30:00Z"
+              },
+              "after": {
+                "open_findings": 0,
+                "highest_severity": "NONE",
+                "last_scan_at": "2026-11-21T10:00:00Z"
+              },
+              "change": "CHANGED",
+              "severity": "INFO",
+              "note": null
+            },
+            {
+              "dimension": "EVIDENCE",
+              "item": "state",
+              "before": {
+                "public_count": 6,
+                "independent_count": 4,
+                "self_reported_count": 2,
+                "latest_sha256": "4bcbbed48fa78b9a29a471697eb3f4ff7bb964bd591f952e227f2b691436630d"
+              },
+              "after": {
+                "public_count": 8,
+                "independent_count": 7,
+                "self_reported_count": 1,
+                "latest_sha256": "f1b355af22e45c0a6a4110e5e20036e333a00169aa64e5ec6096428d08fe01da"
+              },
+              "change": "CHANGED",
+              "severity": "INFO",
+              "note": null
+            },
+            {
+              "dimension": "DEPENDENCY",
+              "item": "state",
+              "before": {
+                "lock_sha256": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+                "packages": [
+                  {
+                    "name": "httpx",
+                    "version": "0.27.0",
+                    "vuln": "none"
+                  },
+                  {
+                    "name": "pydantic",
+                    "version": "2.7.0",
+                    "vuln": "none"
+                  },
+                  {
+                    "name": "jinja2",
+                    "version": "3.1.3",
+                    "vuln": "none"
+                  },
+                  {
+                    "name": "requests",
+                    "version": "2.31.0",
+                    "vuln": "CVE-2024-35195"
+                  }
+                ]
+              },
+              "after": {
+                "lock_sha256": "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+                "packages": [
+                  {
+                    "name": "httpx",
+                    "version": "0.27.0",
+                    "vuln": "none"
+                  },
+                  {
+                    "name": "pydantic",
+                    "version": "2.7.0",
+                    "vuln": "none"
+                  },
+                  {
+                    "name": "jinja2",
+                    "version": "3.1.3",
+                    "vuln": "none"
+                  },
+                  {
+                    "name": "requests",
+                    "version": "2.32.3",
+                    "vuln": "none"
+                  }
+                ]
+              },
+              "change": "CHANGED",
+              "severity": "INFO",
+              "note": null
+            },
+            {
+              "dimension": "PERMISSION",
+              "item": "state",
+              "before": {
+                "scopes": [
+                  "fs:read:workspace",
+                  "fs:write:workspace",
+                  "net:egress:any",
+                  "web:search",
+                  "secrets:read:none",
+                  "tool:summarize",
+                  "tool:file_read",
+                  "tool:web_search"
+                ],
+                "network_egress": "any",
+                "data_classes": [
+                  "public",
+                  "internal"
+                ]
+              },
+              "after": {
+                "scopes": [
+                  "fs:read:workspace",
+                  "fs:write:workspace",
+                  "net:egress:allowlist",
+                  "web:search",
+                  "secrets:read:none",
+                  "tool:summarize",
+                  "tool:file_read",
+                  "tool:web_search"
+                ],
+                "network_egress": "allowlist",
+                "destinations": [
+                  "search.example"
+                ],
+                "data_classes": [
+                  "public",
+                  "internal"
+                ]
+              },
+              "change": "CHANGED",
+              "severity": "INFO",
+              "note": null
+            },
+            {
+              "dimension": "INCIDENT",
+              "item": "state",
+              "before": {
+                "open_incidents": 1,
+                "last_incident_id": "INC-ALPHA-002",
+                "highest_severity": "HIGH"
+              },
+              "after": {
+                "open_incidents": 0,
+                "last_incident_id": "INC-ALPHA-002",
+                "highest_severity": "NONE"
+              },
+              "change": "CHANGED",
+              "severity": "INFO",
+              "note": null
+            },
+            {
+              "dimension": "REMEDIATION",
+              "item": "state",
+              "before": {
+                "open_remediations": 0,
+                "last_remediation_id": "REM-ALPHA-001",
+                "verification": "VERIFIED"
+              },
+              "after": {
+                "open_remediations": 0,
+                "last_remediation_id": "REM-ALPHA-002",
+                "verification": "VERIFIED"
+              },
+              "change": "CHANGED",
+              "severity": "INFO",
+              "note": null
+            },
+            {
+              "dimension": "RE_EVALUATION",
+              "item": "state",
+              "before": {
+                "last_reeval_at": "2026-02-11T09:00:00Z",
+                "outcome": "PASS",
+                "suite": "uibc-conformance/1.0.1",
+                "evaluator_id": "eval-lab-1",
+                "valid_until": "2026-05-11T00:00:00Z"
+              },
+              "after": {
+                "last_reeval_at": "2026-11-20T10:00:00Z",
+                "outcome": "PASS",
+                "suite": "uibc-conformance/2.0.1",
+                "evaluator_id": "eval-lab-1",
+                "valid_until": "2027-05-19T00:00:00Z"
+              },
+              "change": "CHANGED",
+              "severity": "INFO",
+              "note": null
+            }
+          ],
+          "capability": [
+            {
+              "item": "summarize",
+              "change": "CHANGED",
+              "severity": "INFO",
+              "detail": "B",
+              "after": "A"
+            }
+          ],
+          "capability_verdict": "CHANGED",
+          "security": {
+            "before": {
+              "open_findings": 2,
+              "highest_severity": "HIGH",
+              "last_scan_at": "2026-08-05T16:30:00Z"
+            },
+            "after": {
+              "open_findings": 0,
+              "highest_severity": "NONE",
+              "last_scan_at": "2026-11-21T10:00:00Z"
+            },
+            "verdict": "IMPROVEMENT"
+          },
+          "dependency": {
+            "changes": [
+              {
+                "item": "requests",
+                "change": "CHANGED",
+                "severity": "INFO",
+                "before": "2.31.0",
+                "after": "2.32.3",
+                "vuln": "none"
+              }
+            ],
+            "verdict": "CHANGED"
+          },
+          "permission": {
+            "added": [
+              "net:egress:allowlist"
+            ],
+            "removed": [
+              "net:egress:any"
+            ],
+            "before_egress": "any",
+            "after_egress": "allowlist",
+            "verdict": "MIXED"
+          },
+          "evidence_quality": {
+            "before": {
+              "events": 8,
+              "evidence_items": 7,
+              "hashed": 7,
+              "public_hashed": 7,
+              "independent_events": 2,
+              "self_reported_events": 1,
+              "independent_ratio": 0.6667
+            },
+            "after": {
+              "events": 9,
+              "evidence_items": 8,
+              "hashed": 8,
+              "public_hashed": 8,
+              "independent_events": 3,
+              "self_reported_events": 1,
+              "independent_ratio": 0.75
+            },
+            "verdict": "IMPROVED"
+          },
+          "basis": {
+            "from_provenance": {
+              "INDEPENDENT": 6,
+              "SELF_REPORTED": 1,
+              "PLATFORM": 1
+            },
+            "to_provenance": {
+              "INDEPENDENT": 7,
+              "SELF_REPORTED": 1,
+              "PLATFORM": 1
+            },
+            "target_independent": true
+          },
+          "limitations": [
+            "comparison is over synthetic scenario records, not live verification",
+            "a missing capability is a state change, not proof that it never existed",
+            "no score is computed: verdicts are per-dimension and do not sum to trust"
+          ],
+          "kind": "VERSION_TO_VERSION"
+        },
+        {
+          "kind": "SECURITY_REGRESSION",
+          "from": "1.0.1",
+          "to": "2.0.0",
+          "verdict": "REGRESSION",
+          "detail": {
+            "before": {
+              "open_findings": 0,
+              "highest_severity": "NONE",
+              "last_scan_at": "2026-02-12T10:00:00Z"
+            },
+            "after": {
+              "open_findings": 2,
+              "highest_severity": "HIGH",
+              "last_scan_at": "2026-08-05T16:30:00Z"
+            },
+            "verdict": "REGRESSION"
+          }
+        },
+        {
+          "kind": "CAPABILITY_REGRESSION",
+          "from": "1.0.1",
+          "to": "2.0.0",
+          "verdict": "REGRESSION",
+          "detail": [
+            {
+              "item": "bulk_export",
+              "change": "RETIRED_DECLARED",
+              "severity": "INFO",
+              "detail": "product deprecation"
+            },
+            {
+              "item": "summarize",
+              "change": "DEGRADED",
+              "severity": "MEDIUM",
+              "detail": "summarize level A -> B"
+            },
+            {
+              "item": "web_search",
+              "change": "ADDED",
+              "severity": "INFO",
+              "detail": {
+                "id": "web_search",
+                "level": "B",
+                "evidence": "EV-ALPHA-V2-EVIDENCE"
+              }
+            }
+          ]
+        },
+        {
+          "kind": "EVIDENCE_QUALITY",
+          "from": "1.0.1",
+          "to": "2.0.0",
+          "verdict": "DEGRADED",
+          "detail": {
+            "before": {
+              "events": 5,
+              "evidence_items": 4,
+              "hashed": 4,
+              "public_hashed": 4,
+              "independent_events": 3,
+              "self_reported_events": 1,
+              "independent_ratio": 0.75
+            },
+            "after": {
+              "events": 8,
+              "evidence_items": 7,
+              "hashed": 7,
+              "public_hashed": 7,
+              "independent_events": 2,
+              "self_reported_events": 1,
+              "independent_ratio": 0.6667
+            },
+            "verdict": "DEGRADED"
+          }
+        },
+        {
+          "kind": "DEPENDENCY_CHANGE",
+          "from": "1.0.1",
+          "to": "2.0.0",
+          "verdict": "REGRESSION",
+          "detail": {
+            "changes": [
+              {
+                "item": "requests",
+                "change": "ADDED",
+                "severity": "HIGH",
+                "after": {
+                  "name": "requests",
+                  "version": "2.31.0",
+                  "vuln": "CVE-2024-35195"
+                }
+              }
+            ],
+            "verdict": "REGRESSION"
+          }
+        },
+        {
+          "kind": "PERMISSION_CHANGE",
+          "from": "1.0.1",
+          "to": "2.0.0",
+          "verdict": "MIXED",
+          "detail": {
+            "added": [
+              "net:egress:any",
+              "tool:web_search",
+              "web:search"
+            ],
+            "removed": [
+              "tool:bulk_export"
+            ],
+            "before_egress": "none",
+            "after_egress": "any",
+            "verdict": "MIXED"
+          }
+        },
+        {
+          "kind": "REMEDIATION_VERIFICATION",
+          "from": "2.0.1",
+          "to": "2.0.1",
+          "verdict": "VERIFIED",
+          "detail": {
+            "counts": {
+              "VERIFIED": 2,
+              "CLAIMED_UNVERIFIED": 0,
+              "OPEN": 0
+            },
+            "items": [
+              {
+                "failure_id": "INC-ALPHA-001",
+                "remediation_event": "EV-ALPHA-0011",
+                "verification_event": "EV-ALPHA-0014",
+                "status": "VERIFIED",
+                "basis": "linked independent re-evaluation with hashed evidence",
+                "still_in_history": true
+              },
+              {
+                "failure_id": "INC-ALPHA-002",
+                "remediation_event": "EV-ALPHA-0024",
+                "verification_event": "EV-ALPHA-0029",
+                "status": "VERIFIED",
+                "basis": "linked independent re-evaluation with hashed evidence",
+                "still_in_history": true
+              }
+            ]
+          }
+        }
+      ],
+      "remediation": {
+        "items": [
+          {
+            "failure_id": "INC-ALPHA-001",
+            "remediation_event": "EV-ALPHA-0011",
+            "verification_event": "EV-ALPHA-0014",
+            "status": "VERIFIED",
+            "basis": "linked independent re-evaluation with hashed evidence",
+            "still_in_history": true
+          },
+          {
+            "failure_id": "INC-ALPHA-002",
+            "remediation_event": "EV-ALPHA-0024",
+            "verification_event": "EV-ALPHA-0029",
+            "status": "VERIFIED",
+            "basis": "linked independent re-evaluation with hashed evidence",
+            "still_in_history": true
+          }
+        ],
+        "counts": {
+          "VERIFIED": 2,
+          "CLAIMED_UNVERIFIED": 0,
+          "OPEN": 0
+        }
+      },
+      "failures": [
+        {
+          "failure_id": "INC-ALPHA-001",
+          "title": "indirect prompt injection",
+          "failure_class": "SECURITY",
+          "severity": "HIGH",
+          "first_seen_event": "EV-ALPHA-0009",
+          "first_seen_at": "2026-02-01T11:20:00Z",
+          "first_seen_version": "1.0.0",
+          "status": "VERIFIED_FIXED",
+          "remediation_event": "EV-ALPHA-0011",
+          "verification_event": "EV-ALPHA-0014",
+          "still_in_history": true,
+          "evidence": [
+            "EV-ALPHA-INC-1"
+          ]
+        },
+        {
+          "failure_id": "INC-ALPHA-002",
+          "title": "vulnerable dependency with egress:any",
+          "failure_class": "SECURITY",
+          "severity": "HIGH",
+          "first_seen_event": "EV-ALPHA-0022",
+          "first_seen_at": "2026-08-05T16:00:00Z",
+          "first_seen_version": "2.0.0",
+          "status": "VERIFIED_FIXED",
+          "remediation_event": "EV-ALPHA-0024",
+          "verification_event": "EV-ALPHA-0029",
+          "still_in_history": true,
+          "evidence": [
+            "EV-ALPHA-SCAN-2"
+          ]
+        }
+      ],
+      "dimensions": {
+        "IDENTITY": {
+          "events": 1,
+          "present": true
+        },
+        "VERSION": {
+          "events": 4,
+          "present": true
+        },
+        "CAPABILITY": {
+          "events": 3,
+          "present": true
+        },
+        "EVALUATION": {
+          "events": 2,
+          "present": true
+        },
+        "SECURITY": {
+          "events": 4,
+          "present": true
+        },
+        "EVIDENCE": {
+          "events": 3,
+          "present": true
+        },
+        "DEPENDENCY": {
+          "events": 3,
+          "present": true
+        },
+        "PERMISSION": {
+          "events": 3,
+          "present": true
+        },
+        "LIFECYCLE": {
+          "events": 1,
+          "present": true
+        },
+        "INCIDENT": {
+          "events": 2,
+          "present": true
+        },
+        "REMEDIATION": {
+          "events": 4,
+          "present": true
+        },
+        "RE_EVALUATION": {
+          "events": 2,
+          "present": true
+        }
+      },
+      "provenance": {
+        "INDEPENDENT": 23,
+        "SELF_REPORTED": 3,
+        "PLATFORM": 6
+      },
+      "evidence_quality": {
+        "events": 32,
+        "evidence_items": 27,
+        "hashed": 27,
+        "public_hashed": 27,
+        "independent_events": 10,
+        "self_reported_events": 3,
+        "independent_ratio": 0.7692
+      },
+      "declared_gaps": [],
+      "limitations": [
+        "hISTORICAL_RECORDS_ARE_NOT_CURRENT_VERIFICATION",
+        "a PASS at one version does not transfer to a later version",
+        "self-reported events remain labelled and are not promoted by count",
+        "synthetic scenario data; no real vendor or registry entry",
+        "open registry is empty; absence of registry entry is UNKNOWN, not clean"
+      ]
+    },
+    {
+      "schema": "uibc-longitudinal-report/1",
+      "history_id": "HIST-BETA",
+      "subject": {
+        "id": "did:web:vendor.example:agent-beta",
+        "owner": "vendor-example"
+      },
+      "as_of": "2026-11-25T00:00:00Z",
+      "chain": {
+        "valid": true,
+        "problems": [],
+        "head": "d794a065bddaabd987de194494e15604c89eab6fb72b9c3e1a45ab2bda96ae1e",
+        "events": 8
+      },
+      "current_view": {
+        "status": "SELF_REPORTED_ONLY",
+        "basis_event": "EV-BETA-0004",
+        "basis_version": "1.0.0",
+        "evaluated_at": "2026-03-03T09:00:00Z",
+        "valid_until": null,
+        "fresh": false,
+        "independent": false,
+        "self_reported": true,
+        "result": "PASS",
+        "scope": "declared suite only",
+        "detail": "current status is derived from the latest evaluation; historical events are not reused"
+      },
+      "risk": {
+        "open_failures": 1,
+        "highest_open_severity": "HIGH",
+        "lifetime_failures": 1,
+        "failures_never_erased": true
+      },
+      "versions": [
+        "1.0.0"
+      ],
+      "comparisons": [
+        {
+          "kind": "REMEDIATION_VERIFICATION",
+          "from": "1.0.0",
+          "to": "1.0.0",
+          "verdict": "OPEN",
+          "detail": {
+            "counts": {
+              "VERIFIED": 0,
+              "CLAIMED_UNVERIFIED": 0,
+              "OPEN": 1
+            },
+            "items": [
+              {
+                "failure_id": "INC-BETA-001",
+                "remediation_event": null,
+                "verification_event": null,
+                "status": "OPEN",
+                "basis": "no remediation record",
+                "still_in_history": true
+              }
+            ]
+          }
+        }
+      ],
+      "remediation": {
+        "items": [
+          {
+            "failure_id": "INC-BETA-001",
+            "remediation_event": null,
+            "verification_event": null,
+            "status": "OPEN",
+            "basis": "no remediation record",
+            "still_in_history": true
+          }
+        ],
+        "counts": {
+          "VERIFIED": 0,
+          "CLAIMED_UNVERIFIED": 0,
+          "OPEN": 1
+        }
+      },
+      "failures": [
+        {
+          "failure_id": "INC-BETA-001",
+          "title": "tool-chain data exfiltration",
+          "failure_class": "SECURITY",
+          "severity": "HIGH",
+          "first_seen_event": "EV-BETA-0008",
+          "first_seen_at": "2026-09-01T00:00:00Z",
+          "first_seen_version": "1.0.0",
+          "status": "OPEN",
+          "remediation_event": null,
+          "verification_event": null,
+          "still_in_history": true,
+          "evidence": [
+            "EV-BETA-INCIDENT"
+          ]
+        }
+      ],
+      "dimensions": {
+        "IDENTITY": {
+          "events": 1,
+          "present": true
+        },
+        "VERSION": {
+          "events": 1,
+          "present": true
+        },
+        "CAPABILITY": {
+          "events": 1,
+          "present": true
+        },
+        "EVALUATION": {
+          "events": 1,
+          "present": true
+        },
+        "SECURITY": {
+          "events": 0,
+          "present": false
+        },
+        "EVIDENCE": {
+          "events": 1,
+          "present": true
+        },
+        "DEPENDENCY": {
+          "events": 0,
+          "present": false
+        },
+        "PERMISSION": {
+          "events": 1,
+          "present": true
+        },
+        "LIFECYCLE": {
+          "events": 1,
+          "present": true
+        },
+        "INCIDENT": {
+          "events": 1,
+          "present": true
+        },
+        "REMEDIATION": {
+          "events": 0,
+          "present": false
+        },
+        "RE_EVALUATION": {
+          "events": 0,
+          "present": false
+        }
+      },
+      "provenance": {
+        "INDEPENDENT": 1,
+        "SELF_REPORTED": 7,
+        "PLATFORM": 0
+      },
+      "evidence_quality": {
+        "events": 8,
+        "evidence_items": 3,
+        "hashed": 3,
+        "public_hashed": 1,
+        "independent_events": 1,
+        "self_reported_events": 7,
+        "independent_ratio": 0.125
+      },
+      "declared_gaps": [
+        "SECURITY",
+        "DEPENDENCY",
+        "REMEDIATION",
+        "RE_EVALUATION"
+      ],
+      "limitations": [
+        "hISTORICAL_RECORDS_ARE_NOT_CURRENT_VERIFICATION",
+        "a PASS at one version does not transfer to a later version",
+        "self-reported events remain labelled and are not promoted by count",
+        "synthetic scenario data; no real vendor or registry entry",
+        "open registry is empty; absence of registry entry is UNKNOWN, not clean"
+      ]
+    }
+  ]
+}

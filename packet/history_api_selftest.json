@@ -1,0 +1,48 @@
+{
+  "schema": "uibc-history-api-selftest/1",
+  "checks": [
+    {
+      "name": "list returns two histories",
+      "passed": true
+    },
+    {
+      "name": "alpha current is verified pass",
+      "passed": true
+    },
+    {
+      "name": "beta current is self-reported only",
+      "passed": true
+    },
+    {
+      "name": "historical v1 pass is stale",
+      "passed": true
+    },
+    {
+      "name": "lifetime failure count is 2",
+      "passed": true
+    },
+    {
+      "name": "security regression detected",
+      "passed": true
+    },
+    {
+      "name": "permission expansion includes egress",
+      "passed": true
+    },
+    {
+      "name": "both remediations verified",
+      "passed": true
+    },
+    {
+      "name": "registry is unknown, not clean",
+      "passed": true
+    },
+    {
+      "name": "unknown history raises error",
+      "passed": true
+    }
+  ],
+  "passed": 10,
+  "total": 10,
+  "ok": true
+}

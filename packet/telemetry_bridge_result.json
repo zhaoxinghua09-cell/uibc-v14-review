@@ -1,0 +1,121 @@
+{
+  "schema": "uibc-telemetry-bridge/1",
+  "input": "otel_spans.example.jsonl",
+  "spans": 5,
+  "admitted_candidates": 1,
+  "rejected": 2,
+  "evidence_only": 2,
+  "checks": [
+    {
+      "id": "B01",
+      "name": "tool spans never become trust events",
+      "passed": true
+    },
+    {
+      "id": "B02",
+      "name": "evaluation without hashed evidence is rejected",
+      "passed": true
+    },
+    {
+      "id": "B03",
+      "name": "candidate cannot change current status",
+      "passed": true
+    },
+    {
+      "id": "B04",
+      "name": "candidate is not chain-ready",
+      "passed": true
+    },
+    {
+      "id": "B05",
+      "name": "independence is not asserted from a flag",
+      "passed": true
+    },
+    {
+      "id": "B06",
+      "name": "trace ids are not treated as evidence",
+      "passed": true
+    }
+  ],
+  "checks_passed": 6,
+  "checks_total": 6,
+  "admitted": [
+    {
+      "candidate_id": "CAND-OTEL-001",
+      "trace_id": "trace-002",
+      "span_id": "span-004",
+      "proposed_dimension": "EVALUATION",
+      "proposed_event_type": "EVALUATION_COMPLETED",
+      "subject_version": null,
+      "source": {
+        "class": "PLATFORM_OBSERVED_SIMULATED",
+        "publisher": "otel-span-import",
+        "uri": "otel://trace/trace-002/span/span-004"
+      },
+      "evaluator_claim": {
+        "id": "eval-lab-1",
+        "independence": "UNVERIFIED"
+      },
+      "evidence": [
+        {
+          "uri": "evidence/EV-ALPHA-V201-REEVAL.json",
+          "sha256": "cbefd209a8c4b61df22313f40572e0b2003a53f3ce7c837cab3cf8f82ebc356e",
+          "availability": "PUBLIC"
+        }
+      ],
+      "result": {
+        "passed": true,
+        "score": 42,
+        "total": 42
+      },
+      "admission": "CANDIDATE_ONLY",
+      "chain_ready": false,
+      "can_change_current_status": false,
+      "requires": [
+        "human or policy approval",
+        "subject version",
+        "previous_state replay",
+        "event hash and chain position"
+      ],
+      "reason": "the span proves what the platform observed, not who evaluated it independently"
+    }
+  ],
+  "rejected_items": [
+    {
+      "span_id": "span-001",
+      "trace_id": "trace-001",
+      "reasons": [
+        "no completed evaluation on span",
+        "no evaluator identity",
+        "no hashed evidence"
+      ]
+    },
+    {
+      "span_id": "span-005",
+      "trace_id": "trace-003",
+      "reasons": [
+        "no evaluator identity",
+        "no hashed evidence"
+      ]
+    }
+  ],
+  "evidence_only_items": [
+    {
+      "span_id": "span-002",
+      "trace_id": "trace-001",
+      "tool.name": "web_search",
+      "policy.decision": "ALLOW",
+      "role": "EVIDENCE_REFERENCE_ONLY",
+      "reason": "a tool call is an action trace, not a trust event"
+    },
+    {
+      "span_id": "span-003",
+      "trace_id": "trace-001",
+      "tool.name": "bulk_export",
+      "policy.decision": "DENY",
+      "role": "EVIDENCE_REFERENCE_ONLY",
+      "reason": "a tool call is an action trace, not a trust event"
+    }
+  ],
+  "boundary": "Candidates require a human or policy decision, subject version and chain insertion. OTel GenAI spans follow gen_ai.* conventions but are not cryptographic proof of independence."
+}

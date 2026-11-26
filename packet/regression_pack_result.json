@@ -1,0 +1,12 @@
+{
+  "schema": "uibc-regression-pack-result/1",
+  "cases": 12,
+  "by_type": {
+    "REGRESSION_FROM_INCIDENT": 3,
+    "REGRESSION_GUARD": 7,
+    "REMEDIATION_GUARD": 2
+  },
+  "can_change_current_status": false,
+  "selftest": "PASS",
+  "note": "Case pack is reviewable input for a test runner; it is not a benchmark score and not a current-status change."
+}

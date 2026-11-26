@@ -1,0 +1,61 @@
+{
+  "schema": "uibc-history-api-contract/1",
+  "version": "1.0.0",
+  "mode": "read-only",
+  "base_module": "history_api.py",
+  "envelope": {
+    "ok": "boolean",
+    "data": "object or array when ok=true",
+    "error": "string when ok=false",
+    "evidence_refs": "array of evidence ids touched",
+    "limitations": "array of strings; always present"
+  },
+  "operations": [
+    {
+      "name": "list_histories",
+      "params": [],
+      "returns": "array of {history_id, subject, events, versions, current}"
+    },
+    {
+      "name": "get_history",
+      "params": ["history_id"],
+      "returns": "{history, report}",
+      "errors": ["unknown history_id"]
+    },
+    {
+      "name": "get_current",
+      "params": ["history_id"],
+      "returns": "{status, basis_event, basis_version, evaluated_at, valid_until, fresh, independent, self_reported, result, scope, detail}"
+    },
+    {
+      "name": "get_failures",
+      "params": ["history_id"],
+      "returns": "{failures, lifetime, never_erased}"
+    },
+    {
+      "name": "compare",
+      "params": ["history_id", "from_version", "to_version"],
+      "returns": "per-dimension comparison; no trust_score",
+      "errors": ["unknown history_id", "unknown version pair"]
+    },
+    {
+      "name": "get_registry",
+      "params": ["history_id"],
+      "returns": "{event_refs, linked, status, registry}",
+      "empty_registry": "UNKNOWN"
+    },
+    {
+      "name": "validate",
+      "params": [],
+      "returns": "{ok, histories, current}"
+    }
+  ],
+  "forbidden_fields": ["trust_score", "overall_score", "rank_score", "normalized_score"],
+  "forbidden_ops": ["append_event", "rewrite_event", "write_registry"],
+  "status_values": ["VERIFIED_PASS_CURRENT", "VERIFIED_FAIL_CURRENT", "VERIFIED_PARTIAL_CURRENT",
+                    "SELF_REPORTED_ONLY", "HISTORICAL_ONLY_STALE", "NO_EVALUATION"],
+  "current_rule": "latest evaluation only; independent + hashed evidence + valid_until >= as_of + PASS",
+  "notes": ["Historical PASS is returned as historical data, never as current verification.",
+            "No score aggregation across dimensions.",
+            "Unknown history ids and version pairs fail closed."]
+}

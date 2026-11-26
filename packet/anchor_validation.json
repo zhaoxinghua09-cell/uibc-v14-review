@@ -1,0 +1,160 @@
+{
+  "schema": "uibc-anchor-validation/1",
+  "checks_total": 15,
+  "checks_passed": 15,
+  "checkpoint_count": 5,
+  "histories": 2,
+  "negative_cases": [
+    {
+      "id": "N06",
+      "case": "delete a failure, rehash the chain, rebuild checkpoints",
+      "expected": [
+        "ANCHOR_MISMATCH"
+      ],
+      "passed": true
+    }
+  ],
+  "known_limitations": [
+    {
+      "id": "N07",
+      "case": "delete a failure and rewrite both history and anchor receipt",
+      "expected": [
+        "UNDETECTABLE_BY_LOCAL_ANCHOR"
+      ],
+      "confirmed": true,
+      "mitigation": "external Rekor/OTS/TSA anchor, not present"
+    }
+  ],
+  "external_anchor": false,
+  "status": "UNANCHORED_EXTERNAL",
+  "checks": [
+    {
+      "id": "C01",
+      "name": "root CK-ALPHA-01",
+      "passed": true,
+      "detail": {
+        "expected_prefix": "f5ccb4c4465e1e8d",
+        "actual_prefix": "f5ccb4c4465e1e8d"
+      }
+    },
+    {
+      "id": "C01",
+      "name": "root CK-ALPHA-02",
+      "passed": true,
+      "detail": {
+        "expected_prefix": "4a3ef23862383188",
+        "actual_prefix": "4a3ef23862383188"
+      }
+    },
+    {
+      "id": "C01",
+      "name": "root CK-ALPHA-03",
+      "passed": true,
+      "detail": {
+        "expected_prefix": "2057378bb8546d34",
+        "actual_prefix": "2057378bb8546d34"
+      }
+    },
+    {
+      "id": "C01",
+      "name": "root CK-ALPHA-04",
+      "passed": true,
+      "detail": {
+        "expected_prefix": "9a36a7c1107f706e",
+        "actual_prefix": "9a36a7c1107f706e"
+      }
+    },
+    {
+      "id": "C01",
+      "name": "root CK-BETA-01",
+      "passed": true,
+      "detail": {
+        "expected_prefix": "8c452da3c59bcc00",
+        "actual_prefix": "8c452da3c59bcc00"
+      }
+    },
+    {
+      "id": "C02",
+      "name": "coverage HIST-ALPHA",
+      "passed": true,
+      "detail": {
+        "events": 32,
+        "covered": 32,
+        "last_height": 32
+      }
+    },
+    {
+      "id": "C02",
+      "name": "coverage HIST-BETA",
+      "passed": true,
+      "detail": {
+        "events": 8,
+        "covered": 8,
+        "last_height": 8
+      }
+    },
+    {
+      "id": "C03",
+      "name": "link HIST-ALPHA/CK-ALPHA-02",
+      "passed": true,
+      "detail": "previous root must equal prior Merkle root"
+    },
+    {
+      "id": "C03",
+      "name": "link HIST-ALPHA/CK-ALPHA-03",
+      "passed": true,
+      "detail": "previous root must equal prior Merkle root"
+    },
+    {
+      "id": "C03",
+      "name": "link HIST-ALPHA/CK-ALPHA-04",
+      "passed": true,
+      "detail": "previous root must equal prior Merkle root"
+    },
+    {
+      "id": "C04",
+      "name": "anchor HIST-ALPHA",
+      "passed": true,
+      "detail": {
+        "height": 32,
+        "root": "9a36a7c1107f706e"
+      }
+    },
+    {
+      "id": "C04",
+      "name": "anchor HIST-BETA",
+      "passed": true,
+      "detail": {
+        "height": 8,
+        "root": "8c452da3c59bcc00"
+      }
+    },
+    {
+      "id": "C05",
+      "name": "external anchor disclosure",
+      "passed": true,
+      "detail": "Demo anchor receipt. It binds checkpoints locally but has no OpenTimestamps, Rekor or RFC 3161 external proof."
+    },
+    {
+      "id": "C06",
+      "name": "N06 full rewrite detected by anchor",
+      "passed": true,
+      "detail": {
+        "rewritten_height": 24,
+        "anchored_height": 32,
+        "rewritten_root": "7b624eeef2b6735b",
+        "anchored_root": "9a36a7c1107f706e",
+        "limit": "detected only because the attacker cannot alter the separate anchor receipt; a local synthetic anchor is not third-party proof"
+      }
+    },
+    {
+      "id": "C07",
+      "name": "KNOWN LIMITATION: rewritten anchor receipt is undetectable locally",
+      "passed": true,
+      "detail": {
+        "detected": false,
+        "meaning": "C07 passes only when the limitation is confirmed; it is not a security control"
+      }
+    }
+  ]
+}

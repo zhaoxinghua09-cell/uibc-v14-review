@@ -1,0 +1,33 @@
+{
+  "schema": "uibc-gate-result/1",
+  "mode": "all",
+  "exit_code": 1,
+  "results": [
+    {
+      "history_id": "HIST-ALPHA",
+      "decision": "ALLOW_WITH_DISCLOSURE",
+      "exit_code": 0,
+      "blocking_failures": [],
+      "policy_id": "POL-DEFAULT-ENTERPRISE-2026",
+      "basis": "decision is from risk_policy_result.json; gate does not re-score"
+    },
+    {
+      "history_id": "HIST-BETA",
+      "decision": "DENY",
+      "exit_code": 1,
+      "blocking_failures": [
+        "CURRENT",
+        "SECURITY",
+        "PERMISSION",
+        "EVIDENCE",
+        "DEPENDENCY",
+        "REMEDIATION",
+        "INCIDENT",
+        "COVERAGE"
+      ],
+      "policy_id": "POL-DEFAULT-ENTERPRISE-2026",
+      "basis": "decision is from risk_policy_result.json; gate does not re-score"
+    }
+  ],
+  "note": "A gate pass is not an external certification. DISCLOSURE still applies."
+}

@@ -1,0 +1,31 @@
+# Sample CI gate for UIBC. This file is a template, not an installed workflow.
+# Copy into .github/workflows/ only after the target repository is approved.
+name: uibc-gate
+
+on:
+  pull_request:
+  workflow_dispatch:
+
+jobs:
+  gate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Reproduce policy result
+        run: |
+          python build_history.py
+          python history_engine.py
+          python history_lint.py
+          python risk_policy.py
+      - name: Enforce gate
+        run: |
+          python uibc_gate.py --all
+      - name: Upload gate evidence
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: uibc-gate-result
+          path: gate_result.json

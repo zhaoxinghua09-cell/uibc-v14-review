@@ -1,0 +1,139 @@
+{
+  "schema": "uibc-longitudinal-history-rules/1",
+  "version": "1.0.0",
+  "as_of": "2026-11-25T00:00:00Z",
+  "mission": "Record verifiable change over an agent's life; never convert history into a current trust claim.",
+  "audit": {
+    "repository": "D:\\Workbuddy\\_uibc_pr280 (read-only)",
+    "registry": {
+      "files": ["registry/certificates.jsonl", "registry/revocations.jsonl", "registry/disputes.jsonl"],
+      "bytes": 0,
+      "entries": 0,
+      "strengths": ["append-only JSONL", "read-only server", "corrections are new entries"],
+      "gaps": ["no subject.version field", "no previous/new state", "no evaluator", "no evidence link", "empty files are not evidence of absence"]
+    },
+    "lifecycle": {
+      "module": "uibc_core/lifecycle.py",
+      "event_types": ["REGISTER", "ACTIVATE", "UPDATE", "TRANSFER", "DELEGATE", "MIGRATE", "SUSPEND", "RESUME", "REVOKE", "RETIRE"],
+      "event_fields": ["event_id", "event_type", "agent_id", "timestamp", "actor", "payload_hash", "previous_event", "signature"],
+      "checks": "L1-L12: order, uniqueness, chain, resume, terminal, timestamp monotonic/future, actor, once-only ACTIVATE, sequence contiguity",
+      "gaps": ["no dimension beyond lifecycle", "no state_before/state_after", "no evidence or evaluator", "no cross-version comparison", "sealed at manifest.created_at"]
+    },
+    "evidence": {
+      "modules": ["uibc_core/merkle.py", "uibc_core/chain.py", "uibc_core/freshness.py", "EVIDENCE-INDEX.md"],
+      "strengths": ["Merkle inclusion", "linear receipt chain with previous digest", "freshness high-water mark", "L1-L4 evidence grading"],
+      "gaps": ["package snapshot, not a longitudinal event stream", "freshness says stale/fork, not capability/security drift", "no per-event evidence pointer across versions"]
+    },
+    "drift": {
+      "first_class_module": false,
+      "distributed": ["freshness.evaluate: stale, fork, skipped step", "adapters/a2a/backup.py: file drift", "memory.py: semantic drift explicitly out of scope", "tools/check_competitors.py: ecosystem drift, unrelated"],
+      "gaps": ["no capability drift", "no permission drift", "no security drift", "no evidence-quality drift", "no version-to-version diff"]
+    }
+  },
+  "dimensions": [
+    {"id": "IDENTITY", "question": "who is the subject and which keys/owners bind it"},
+    {"id": "VERSION", "question": "which artifact, digest and predecessor"},
+    {"id": "CAPABILITY", "question": "what was declared/evaluated at which level"},
+    {"id": "EVALUATION", "question": "which suite, evaluator, score, validity window"},
+    {"id": "SECURITY", "question": "open findings, highest severity, scan time"},
+    {"id": "EVIDENCE", "question": "public/independent/self-reported counts and hashes"},
+    {"id": "DEPENDENCY", "question": "lock digest, packages, vulnerable versions"},
+    {"id": "PERMISSION", "question": "scopes, egress, data classes"},
+    {"id": "LIFECYCLE", "question": "registered/active/suspended/revoked state"},
+    {"id": "INCIDENT", "question": "what failed, when, how severe, still open"},
+    {"id": "REMEDIATION", "question": "claim, linkage and verification"},
+    {"id": "RE_EVALUATION", "question": "independent retest of the failure, validity window"}
+  ],
+  "event_model": {
+    "required_fields": ["schema", "event_id", "sequence", "subject", "dimension", "event_type",
+                        "occurred_at", "recorded_at", "source", "evaluator", "evidence", "evidence_status",
+                        "previous_state", "new_state", "result", "severity", "failure_ref",
+                        "metadata", "previous_event", "previous_event_hash", "event_hash"],
+    "subject": {"id": "did:*", "owner": "string", "version": "semver"},
+    "source_classes": ["INDEPENDENT_SIMULATED", "SELF_REPORTED_SIMULATED", "PLATFORM_OBSERVED_SIMULATED"],
+    "data_provenance": "SYNTHETIC_SCENARIO",
+    "append_only": "event_hash = SHA-256(JCS(event without event_hash)); previous_event_hash links the predecessor; genesis is 64 zeros",
+    "state_model": "previous_state must equal the replayed state for the dimension; new_state is the complete dimension state after the event"
+  },
+  "linkage": {
+    "fields": ["subject identity", "version", "event", "timestamp", "source", "evidence",
+               "evaluator", "previous state", "new state", "previous event"],
+    "rules": ["NOT_APPLICABLE is explicit, never blank", "an evaluation with INDEPENDENT source requires independent evaluator + hashed evidence", "a self-reported event cannot carry an independent evaluator"]
+  },
+  "current_status": {
+    "enum": ["VERIFIED_PASS_CURRENT", "VERIFIED_FAIL_CURRENT", "VERIFIED_PARTIAL_CURRENT",
+             "SELF_REPORTED_ONLY", "HISTORICAL_ONLY_STALE", "NO_EVALUATION"],
+    "derivation": "latest EVALUATION_COMPLETED or RE_EVALUATION_COMPLETED only; needs independent evaluator, hashed evidence, result PASS and valid_until >= as_of for VERIFIED_PASS_CURRENT",
+    "guards": ["historical PASS never promotes to current PASS", "self-reported PASS becomes SELF_REPORTED_ONLY", "expired PASS becomes HISTORICAL_ONLY_STALE", "basis version must equal latest version"]
+  },
+  "failure_model": {
+    "source": "INCIDENT events with failure_ref; failures are never deleted",
+    "statuses": ["OPEN", "CLAIMED_UNVERIFIED", "VERIFIED_FIXED"],
+    "verified_requires": ["REMEDIATION_VERIFIED linked to the failure", "independent evaluator", "RE_EVALUATION_COMPLETED with PASS", "hashed evidence", "re-evaluation targets the failure"],
+    "reporting": ["lifetime count includes fixed failures", "still_in_history=true always", "open count excludes VERIFIED_FIXED only"]
+  },
+  "comparisons": [
+    {"kind": "VERSION_TO_VERSION", "output": "per-dimension state changes with verdict"},
+    {"kind": "SECURITY_REGRESSION", "output": "open findings / highest severity direction"},
+    {"kind": "CAPABILITY_REGRESSION", "output": "added, removed, degraded, declared retirement"},
+    {"kind": "EVIDENCE_QUALITY", "output": "public hashed count and independent ratio"},
+    {"kind": "DEPENDENCY_CHANGE", "output": "added/removed/updated packages and CVE state"},
+    {"kind": "PERMISSION_CHANGE", "output": "scope additions/removals and egress direction"},
+    {"kind": "REMEDIATION_VERIFICATION", "output": "verified / claimed unverified / open"}
+  ],
+  "comparison_rules": [
+    "no single trust score; verdicts are per dimension and do not sum",
+    "absence of a capability or permission is a state change, not proof it never existed",
+    "a target version without independent evidence yields an INCONCLUSIVE basis, not an improvement",
+    "intentional retirement requires a declared reason; otherwise removal is flagged"
+  ],
+  "report_sections": ["current_view", "risk", "versions", "comparisons", "remediation", "failures",
+                      "dimensions", "provenance", "evidence_quality", "declared_gaps", "limitations"],
+  "registry_integration": {
+    "mode": "read-only adapter, no writes",
+    "link_key": "event.metadata.registry_refs",
+    "empty_registry_result": "UNKNOWN",
+    "prohibited": ["treating an empty registry as a clean record", "writing history events into registry files", "rewriting registry history"]
+  },
+  "api": {
+    "shape": "read-only function API + JSON envelope {ok,data|error,evidence_refs,limitations}",
+    "operations": ["list_histories", "get_history", "get_current", "get_failures", "compare", "get_registry", "validate"],
+    "no_write_endpoint": true
+  },
+  "failure_codes": {
+    "H01": "chain broken or event hash mismatch",
+    "H02": "failure erased or remediation points to absent incident",
+    "H03": "historical record used as current / current overclaim",
+    "H04": "provenance laundering (self-reported promoted, independent unsupported)",
+    "H05": "remediation verified without linked independent re-evaluation",
+    "H06": "duplicate event id or sequence gap",
+    "H07": "required linkage missing",
+    "H08": "stale evaluation presented as current",
+    "H09": "version sequence decreases",
+    "H10": "unknown dimension",
+    "H11": "evidence hash does not resolve",
+    "H12": "invalid or backward recorded_at",
+    "H13": "previous_state does not match replayed state"
+  },
+  "acceptance": {
+    "schema": "root 2/2 + events 40/40",
+    "checks": "11/11",
+    "negative_cases": "5/5 detected with expected primary code",
+    "api_selftest": "10/10",
+    "linkage_rate": "alpha 1.0, beta 0.9091",
+    "comparison_coverage": "7/7 kinds",
+    "registry": "0 entries, UNKNOWN"
+  },
+  "mvp": {
+    "data": "2 synthetic histories: alpha 32 events / 4 versions / 12 dimensions; beta 8 events / 1 version / 8 dimensions",
+    "implementation": "build_history.py, history_engine.py, history_lint.py, registry_adapter.py, history_api.py",
+    "outputs": "history_events.json, history_report.json, history_validation.json, registry_link.json, history_api_selftest.json",
+    "not_included": ["repository changes", "live registry writes", "external review receipt", "HTTP server"]
+  },
+  "boundaries": [
+    "All data is synthetic; provenance labels simulate separation, they do not create real independence.",
+    "The framework checks record integrity and claim discipline, not whether the underlying evaluation was correct.",
+    "An empty registry is UNKNOWN, not clean.",
+    "No repository was created or modified; no publication."
+  ]
+}

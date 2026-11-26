@@ -1,0 +1,1 @@
+{"kind":"permission-manifest","network_egress":"any","scopes":["fs:read:workspace","fs:write:workspace","net:egress:any","web:search","secrets:read:none","tool:summarize","tool:file_read","tool:web_search"]}

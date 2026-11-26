@@ -1,0 +1,691 @@
+{
+  "schema": "uibc-competitive-research/1",
+  "as_of": "2026-11-25",
+  "method": "Public vendor documentation and product pages only. No paid tenant, no private demo, no independent benchmark was run. Capability labels are therefore vendor-published claims, not verified performance.",
+  "criteria": [
+    "offline evaluation",
+    "online / production evaluation",
+    "distributed tracing",
+    "experiment comparison",
+    "CI gate / regression block",
+    "continuous monitoring and alerting",
+    "drift detection",
+    "agent registry / identity lifecycle",
+    "event-level audit chain",
+    "current-vs-history separation",
+    "failure retention / non-erasure",
+    "external anchor / third-party proof",
+    "open source / self-host"
+  ],
+  "platforms": [
+    {
+      "id": "langsmith",
+      "name": "LangSmith",
+      "category": "evaluation + observability",
+      "urls": [
+        "https://docs.langchain.com/langsmith/evaluation",
+        "https://docs.smith.langchain.com/evaluation/how_to_guides/compare_experiment_results",
+        "https://docs.smith.langchain.com/evaluation/concepts"
+      ],
+      "claims": {
+        "offline evaluation": "STRONG",
+        "online / production evaluation": "STRONG",
+        "distributed tracing": "STRONG",
+        "experiment comparison": "STRONG",
+        "CI gate / regression block": "PARTIAL",
+        "continuous monitoring and alerting": "STRONG",
+        "drift detection": "PARTIAL",
+        "agent registry / identity lifecycle": "PARTIAL",
+        "event-level audit chain": "ABSENT",
+        "current-vs-history separation": "PARTIAL",
+        "failure retention / non-erasure": "PARTIAL",
+        "external anchor / third-party proof": "ABSENT",
+        "open source / self-host": "PARTIAL"
+      },
+      "evidence_summary": "Offline and online evaluation; datasets, evaluators and experiments; native experiment comparison marks regressions red and improvements green; annotation queues; failed production traces can return to a dataset; online evaluators support sampling, anomaly detection and alerting.",
+      "beats_us": "Evaluation execution, dataset/experiment UX, production trace sampling, human annotation workflow, scale.",
+      "we_lead": "No event-level hash chain, no independent/self-reported hard split tied to a current-status rule, no 12-dimension version diff.",
+      "source_note": "The comparison and online-evaluation behaviors are documented; the audit-chain and current status fields are not part of the public evaluation docs reviewed."
+    },
+    {
+      "id": "braintrust",
+      "name": "Braintrust",
+      "category": "evaluation + observability",
+      "urls": [
+        "https://www.braintrust.dev/articles/braintrust-cli-pro-tips",
+        "https://www.braintrust.dev/articles/llm-eval-pipeline-github-actions",
+        "https://brand2.preview.braintrust.dev/articles/turn-llm-production-failures-into-regression-tests"
+      ],
+      "claims": {
+        "offline evaluation": "STRONG",
+        "online / production evaluation": "STRONG",
+        "distributed tracing": "STRONG",
+        "experiment comparison": "STRONG",
+        "CI gate / regression block": "STRONG",
+        "continuous monitoring and alerting": "PARTIAL",
+        "drift detection": "PARTIAL",
+        "agent registry / identity lifecycle": "ABSENT",
+        "event-level audit chain": "ABSENT",
+        "current-vs-history separation": "PARTIAL",
+        "failure retention / non-erasure": "PARTIAL",
+        "external anchor / third-party proof": "ABSENT",
+        "open source / self-host": "PARTIAL"
+      },
+      "evidence_summary": "Datasets, task and scorers; production traces can be promoted into datasets; a GitHub Action can fail a build on a threshold; runMode/isFinal separate partial from final runs; dataset version history and Git metadata bind experiments to code versions.",
+      "beats_us": "CI enforcement, dataset version history, Git-to-experiment binding, production-failure-to-regression loop.",
+      "we_lead": "Dataset version history is not an append-only event chain; no failure register that survives deletion, no per-event evidence hash, no verified-current gate.",
+      "source_note": "CI threshold and dataset version behaviors are vendor-documented; cryptographic audit is not claimed."
+    },
+    {
+      "id": "arize",
+      "name": "Arize AX / Phoenix",
+      "category": "observability + evaluation",
+      "urls": [
+        "https://arize.com/resources/llm-and-agent-evaluation-platforms/",
+        "https://www.arize.com/docs/phoenix",
+        "https://arize.com/docs/ax/machine-learning/machine-learning/how-to-ml/feature-store-monitoring"
+      ],
+      "claims": {
+        "offline evaluation": "STRONG",
+        "online / production evaluation": "STRONG",
+        "distributed tracing": "STRONG",
+        "experiment comparison": "STRONG",
+        "CI gate / regression block": "PARTIAL",
+        "continuous monitoring and alerting": "STRONG",
+        "drift detection": "STRONG",
+        "agent registry / identity lifecycle": "PARTIAL",
+        "event-level audit chain": "ABSENT",
+        "current-vs-history separation": "PARTIAL",
+        "failure retention / non-erasure": "PARTIAL",
+        "external anchor / third-party proof": "ABSENT",
+        "open source / self-host": "STRONG"
+      },
+      "evidence_summary": "OpenTelemetry/OpenInference spans; span, trace and session evaluation; offline and online evaluation; dataset and experiment comparison; drift monitoring with PSI, KL, JS and KS; Phoenix can be self-hosted.",
+      "beats_us": "Trace-level agent evaluation, statistical drift metrics, self-hosted OSS, production scale.",
+      "we_lead": "Drift metrics watch distributions, not per-version security/capability/permission regressions; no evidence hash chain or current-status proof.",
+      "source_note": "Drift metrics and Phoenix self-hosting are vendor-documented; no event-chain claim found."
+    },
+    {
+      "id": "langfuse",
+      "name": "Langfuse",
+      "category": "observability + evaluation",
+      "urls": [
+        "https://langfuse.com/resources/engineering/golden-dataset-evaluation",
+        "https://langfuse.com/docs/evaluation/experiments/experiments-via-sdk"
+      ],
+      "claims": {
+        "offline evaluation": "STRONG",
+        "online / production evaluation": "STRONG",
+        "distributed tracing": "STRONG",
+        "experiment comparison": "STRONG",
+        "CI gate / regression block": "STRONG",
+        "continuous monitoring and alerting": "PARTIAL",
+        "drift detection": "PARTIAL",
+        "agent registry / identity lifecycle": "ABSENT",
+        "event-level audit chain": "ABSENT",
+        "current-vs-history separation": "PARTIAL",
+        "failure retention / non-erasure": "PARTIAL",
+        "external anchor / third-party proof": "ABSENT",
+        "open source / self-host": "STRONG"
+      },
+      "evidence_summary": "Tracing, datasets, experiments and scores; experiment comparison aligns by dataset item and marks green/red deltas; GitHub Action can fail on a threshold; dataset versioning; vendor guidance prefers binary pass/fail over 1-5 scores to reduce evaluator drift.",
+      "beats_us": "Open-source self-hosting, trace UI, dataset-aligned experiment comparison, pragmatic evaluator-drift advice.",
+      "we_lead": "No event-level tamper-evident chain, no formal current-vs-historical status, no 12-dimension audit record.",
+      "source_note": "Binary pass/fail guidance is vendor documentation, not independent validation."
+    },
+    {
+      "id": "weave",
+      "name": "W&B Weave",
+      "category": "evaluation + observability",
+      "urls": [
+        "https://site.wandb.ai/evaluations",
+        "https://docs.wandb.ai/weave/cookbooks/leaderboard_quickstart"
+      ],
+      "claims": {
+        "offline evaluation": "STRONG",
+        "online / production evaluation": "PARTIAL",
+        "distributed tracing": "STRONG",
+        "experiment comparison": "STRONG",
+        "CI gate / regression block": "PARTIAL",
+        "continuous monitoring and alerting": "PARTIAL",
+        "drift detection": "PARTIAL",
+        "agent registry / identity lifecycle": "ABSENT",
+        "event-level audit chain": "ABSENT",
+        "current-vs-history separation": "PARTIAL",
+        "failure retention / non-erasure": "PARTIAL",
+        "external anchor / third-party proof": "ABSENT",
+        "open source / self-host": "PARTIAL"
+      },
+      "evidence_summary": "Evaluation = dataset + scorers; aggregate scores and drill into examples; publishes leaderboards; tracks eval results, trace lineage and versions of code, dataset and scorer; online evaluations on live traces.",
+      "beats_us": "Leaderboard UX, lineage across code/dataset/scorer, comparative visualizations.",
+      "we_lead": "Lineage is reproducibility metadata, not a cryptographic trust chain; no fail-never-erased ledger, no current-status gate.",
+      "source_note": "Lineage/versioning and leaderboards are vendor-documented."
+    },
+    {
+      "id": "mlflow",
+      "name": "MLflow",
+      "category": "evaluation + tracing + monitoring",
+      "urls": [
+        "https://www.mlflow.org/docs/latest/genai/eval-monitor/",
+        "https://www.mlflow.org/docs/latest/genai/eval-monitor/running-evaluation/traces/",
+        "https://mlflow.github.io/mlflow-website/docs/latest/genai/tracing/prod-tracing/"
+      ],
+      "claims": {
+        "offline evaluation": "STRONG",
+        "online / production evaluation": "STRONG",
+        "distributed tracing": "STRONG",
+        "experiment comparison": "STRONG",
+        "CI gate / regression block": "PARTIAL",
+        "continuous monitoring and alerting": "PARTIAL",
+        "drift detection": "PARTIAL",
+        "agent registry / identity lifecycle": "PARTIAL",
+        "event-level audit chain": "ABSENT",
+        "current-vs-history separation": "PARTIAL",
+        "failure retention / non-erasure": "PARTIAL",
+        "external anchor / third-party proof": "ABSENT",
+        "open source / self-host": "STRONG"
+      },
+      "evidence_summary": "Traces are core data; mlflow.genai.evaluate() uses dataset + scorer + predict function; production judges run asynchronously with sampling rates and filters; same scorers can be used in development and production; trace evaluation, feedback and monitoring.",
+      "beats_us": "Trace-centric data model, judge reuse from dev to prod, sampling controls, open-source ecosystem.",
+      "we_lead": "No event hash chain, no current-vs-history state machine, no failure ledger that cannot be deleted.",
+      "source_note": "Production judges and sampling are documented; audit chain is not claimed."
+    },
+    {
+      "id": "galileo",
+      "name": "Galileo",
+      "category": "agent observability + runtime guardrails",
+      "urls": [
+        "https://galileo.ai/blog/best-ai-agent-reliability-solutions",
+        "https://galileo.ai/blog/best-ai-agent-evaluation-platforms",
+        "https://galileo.ai/blog/best-ai-agent-observability-platforms"
+      ],
+      "claims": {
+        "offline evaluation": "STRONG",
+        "online / production evaluation": "STRONG",
+        "distributed tracing": "STRONG",
+        "experiment comparison": "PARTIAL",
+        "CI gate / regression block": "PARTIAL",
+        "continuous monitoring and alerting": "STRONG",
+        "drift detection": "PARTIAL",
+        "agent registry / identity lifecycle": "ABSENT",
+        "event-level audit chain": "ABSENT",
+        "current-vs-history separation": "PARTIAL",
+        "failure retention / non-erasure": "PARTIAL",
+        "external anchor / third-party proof": "ABSENT",
+        "open source / self-host": "ABSENT"
+      },
+      "evidence_summary": "Agent observability and runtime intervention; Luna-2 small models for low-latency scoring; Signals auto-discovers failure modes; eval-to-guardrail; claims 100% traffic coverage cost advantage; comparison pages list LangSmith, Arize, Braintrust, Langfuse, Patronus and TruLens.",
+      "beats_us": "Runtime guardrails, low-latency scoring, automatic failure-mode discovery, production coverage.",
+      "we_lead": "Runtime signals are not an immutable trust history; no version-level 12-dimension diff or evidence-chain proof.",
+      "source_note": "Coverage and latency claims are vendor marketing, not independently verified."
+    },
+    {
+      "id": "promptfoo",
+      "name": "Promptfoo",
+      "category": "eval + red team CI",
+      "urls": [
+        "https://www.promptfoo.dev/docs/integrations/ci-cd/",
+        "https://www.promptfoo.dev/docs/red-team/model-drift/",
+        "https://www.promptfoo.dev/docs/integrations/agent-skill/"
+      ],
+      "claims": {
+        "offline evaluation": "STRONG",
+        "online / production evaluation": "ABSENT",
+        "distributed tracing": "PARTIAL",
+        "experiment comparison": "PARTIAL",
+        "CI gate / regression block": "STRONG",
+        "continuous monitoring and alerting": "PARTIAL",
+        "drift detection": "STRONG",
+        "agent registry / identity lifecycle": "ABSENT",
+        "event-level audit chain": "ABSENT",
+        "current-vs-history separation": "ABSENT",
+        "failure retention / non-erasure": "PARTIAL",
+        "external anchor / third-party proof": "ABSENT",
+        "open source / self-host": "STRONG"
+      },
+      "evidence_summary": "Two CI workflows: eval and red team; JSON, HTML and JUnit output; --tag attaches CI run id and git sha; model-drift guidance recommends scheduled red-team plus custom tests; OTel tracing can capture tool calls for red-team evidence.",
+      "beats_us": "Red-team breadth, CI ergonomics, adversarial coverage, OSS.",
+      "we_lead": "No trust registry, no current status proof, no append-only per-event record. It detects drift by rerunning, not by proving history.",
+      "source_note": "Scheduled drift and tag behavior are documented."
+    },
+    {
+      "id": "inspect",
+      "name": "Inspect AI",
+      "category": "eval framework",
+      "urls": [
+        "https://inspect.aisi.org.uk/tutorial.html",
+        "https://inspect.aisi.org.uk/scoring-workflow.html"
+      ],
+      "claims": {
+        "offline evaluation": "STRONG",
+        "online / production evaluation": "ABSENT",
+        "distributed tracing": "ABSENT",
+        "experiment comparison": "PARTIAL",
+        "CI gate / regression block": "PARTIAL",
+        "continuous monitoring and alerting": "ABSENT",
+        "drift detection": "ABSENT",
+        "agent registry / identity lifecycle": "ABSENT",
+        "event-level audit chain": "ABSENT",
+        "current-vs-history separation": "ABSENT",
+        "failure retention / non-erasure": "PARTIAL",
+        "external anchor / third-party proof": "ABSENT",
+        "open source / self-host": "STRONG"
+      },
+      "evidence_summary": "Eval tasks with dataset and scorer; each eval writes an .eval log containing results.scores, samples, stats and eval.config; inspect view, samples_df() and evals_df(); existing logs can be re-scored, with a warning to only run on trusted logs.",
+      "beats_us": "Reproducible eval logs, sample-level inspection, re-scoring workflow, OSS.",
+      "we_lead": "Logs are not a cross-version trust ledger; no evidence chain, current-status rule, or failure non-erasure guarantee.",
+      "source_note": "Re-scoring trust warning is documented."
+    },
+    {
+      "id": "ibm",
+      "name": "IBM watsonx.governance",
+      "category": "AI governance",
+      "urls": [
+        "https://www.ibm.com/cn-zh/new/announcements/from-governance-policies-to-governance-proof-with-enforcement-tracking-for-watsonx-orchestrate",
+        "https://www.ibm.com/new/announcements/new-in-ibm-watsonx-governance-govern-ai-agents-as-you-build-expand-accountability-and-streamline-compliance"
+      ],
+      "claims": {
+        "offline evaluation": "PARTIAL",
+        "online / production evaluation": "PARTIAL",
+        "distributed tracing": "PARTIAL",
+        "experiment comparison": "PARTIAL",
+        "CI gate / regression block": "PARTIAL",
+        "continuous monitoring and alerting": "STRONG",
+        "drift detection": "PARTIAL",
+        "agent registry / identity lifecycle": "STRONG",
+        "event-level audit chain": "PARTIAL",
+        "current-vs-history separation": "PARTIAL",
+        "failure retention / non-erasure": "PARTIAL",
+        "external anchor / third-party proof": "ABSENT",
+        "open source / self-host": "ABSENT"
+      },
+      "evidence_summary": "AI asset discovery for agents, tools, MCP and LLMs; audit of version changes and tool additions/removals; AI Factsheets; lifecycle tracking; continuous monitoring; Enforcement Tracking turns agent evaluation metrics into governance evidence; integrations with Langfuse and Arize AX; OWASP Agentic Top 10 static code assessment.",
+      "beats_us": "Enterprise governance depth, asset discovery across agent/tool/MCP, factsheets, compliance integrations, scale.",
+      "we_lead": "Audit trail and factsheets are governance artifacts, not an event-level SHA-256 chain with a per-event previous-state replay and an explicit current-status gate.",
+      "source_note": "Enforcement Tracking and discovery are vendor announcements; no cryptographic chain claim reviewed."
+    },
+    {
+      "id": "credo",
+      "name": "Credo AI",
+      "category": "AI governance",
+      "urls": [
+        "https://www.credo.ai/product",
+        "https://www.credo.ai/solutions/artifacts"
+      ],
+      "claims": {
+        "offline evaluation": "PARTIAL",
+        "online / production evaluation": "PARTIAL",
+        "distributed tracing": "PARTIAL",
+        "experiment comparison": "ABSENT",
+        "CI gate / regression block": "PARTIAL",
+        "continuous monitoring and alerting": "STRONG",
+        "drift detection": "STRONG",
+        "agent registry / identity lifecycle": "STRONG",
+        "event-level audit chain": "PARTIAL",
+        "current-vs-history separation": "PARTIAL",
+        "failure retention / non-erasure": "PARTIAL",
+        "external anchor / third-party proof": "ABSENT",
+        "open source / self-host": "ABSENT"
+      },
+      "evidence_summary": "AI registry/discovery, continuous monitoring, drift detection, policy packs for EU AI Act, NIST AI RMF, ISO 42001 and SOC 2, audit artifacts, trace-level runtime governance, human-in-the-loop escalation; full lifecycle from register, assess, govern, monitor, report.",
+      "beats_us": "Regulatory policy packs, enterprise registry, continuous monitoring and human escalation.",
+      "we_lead": "Policy packs and audit artifacts are not an append-only event chain; no hard separation between a historical pass and a current pass, and no 12-dimension version diff.",
+      "source_note": "Policy packs and audit artifacts are vendor-documented."
+    },
+    {
+      "id": "foundry",
+      "name": "Microsoft Foundry + Entra Agent ID",
+      "category": "observability + agent identity",
+      "urls": [
+        "https://learn.microsoft.com/en-us/azure/foundry/observability/how-to/how-to-monitor-agents-dashboard",
+        "https://learn.microsoft.com/bg-bg/azure/foundry/concepts/observability",
+        "https://learn.microsoft.com/en-ca/entra/agent-id/what-is-agent-id-platform"
+      ],
+      "claims": {
+        "offline evaluation": "STRONG",
+        "online / production evaluation": "STRONG",
+        "distributed tracing": "STRONG",
+        "experiment comparison": "STRONG",
+        "CI gate / regression block": "PARTIAL",
+        "continuous monitoring and alerting": "STRONG",
+        "drift detection": "STRONG",
+        "agent registry / identity lifecycle": "STRONG",
+        "event-level audit chain": "PARTIAL",
+        "current-vs-history separation": "PARTIAL",
+        "failure retention / non-erasure": "PARTIAL",
+        "external anchor / third-party proof": "ABSENT",
+        "open source / self-host": "ABSENT"
+      },
+      "evidence_summary": "Evaluation, tracing and monitoring; continuous evaluation at sampled rates; scheduled evaluation and red teaming; Agent Monitoring Dashboard with tokens, latency, success rate, evaluation and red-team results; OpenTelemetry GenAI semantic conventions; Azure Monitor alerts; drift detection; model leaderboards; Entra Agent ID provides agent registry, sponsor, lifecycle workflows and least-privilege identity.",
+      "beats_us": "Identity platform, enterprise telemetry, alerts, scheduled red teaming, model leaderboards, regional scale.",
+      "we_lead": "Entra governs identity, not evaluation evidence; Foundry monitors runs, not an immutable 12-dimension version history. No event-level hash chain or current-vs-history proof reviewed.",
+      "source_note": "Dashboard metrics and Entra identity lifecycle are documented."
+    },
+    {
+      "id": "opik",
+      "name": "Comet Opik",
+      "category": "open-source eval + observability",
+      "urls": [
+        "https://www.comet-ml.com/docs/v2/api-and-sdk/llm-sdk/reference/comet_llm/",
+        "https://pypi.org/project/opik/2.2.92/"
+      ],
+      "claims": {
+        "offline evaluation": "STRONG",
+        "online / production evaluation": "STRONG",
+        "distributed tracing": "STRONG",
+        "experiment comparison": "STRONG",
+        "CI gate / regression block": "STRONG",
+        "continuous monitoring and alerting": "STRONG",
+        "drift detection": "PARTIAL",
+        "agent registry / identity lifecycle": "ABSENT",
+        "event-level audit chain": "ABSENT",
+        "current-vs-history separation": "PARTIAL",
+        "failure retention / non-erasure": "PARTIAL",
+        "external anchor / third-party proof": "ABSENT",
+        "open source / self-host": "STRONG"
+      },
+      "evidence_summary": "Apache-2.0 full platform; traces, datasets, experiments, LLM-as-judge, online evaluation rules, guardrails, PyTest CI; claims 40M+ traces/day.",
+      "beats_us": "True open-source full stack, trace scale, online evaluation rules, agent optimizer.",
+      "we_lead": "No event-level hash chain, no current-vs-history proof, no failure ledger that cannot be deleted.",
+      "source_note": "40M+ traces/day is a vendor claim, not independently tested."
+    },
+    {
+      "id": "patronus",
+      "name": "Patronus AI",
+      "category": "eval + hallucination detection",
+      "urls": [
+        "https://www.patronus.ai/old-home-2",
+        "https://docs.patronus.ai/docs/evaluator-reference-guide",
+        "https://docs.patronus.ai/docs/hallucination-detection"
+      ],
+      "claims": {
+        "offline evaluation": "STRONG",
+        "online / production evaluation": "PARTIAL",
+        "distributed tracing": "STRONG",
+        "experiment comparison": "STRONG",
+        "CI gate / regression block": "PARTIAL",
+        "continuous monitoring and alerting": "PARTIAL",
+        "drift detection": "PARTIAL",
+        "agent registry / identity lifecycle": "ABSENT",
+        "event-level audit chain": "ABSENT",
+        "current-vs-history separation": "PARTIAL",
+        "failure retention / non-erasure": "PARTIAL",
+        "external anchor / third-party proof": "ABSENT",
+        "open source / self-host": "ABSENT"
+      },
+      "beats_us": "Domain evaluators and Lynx hallucination model, 50+ turnkey evaluators, Percival agent failure analysis.",
+      "we_lead": "No tamper-evident event chain, no current-status rule, no version-level 12-dimension diff.",
+      "source_note": "Lynx benchmark numbers are vendor/research claims."
+    },
+    {
+      "id": "trulens",
+      "name": "TruLens",
+      "category": "open-source eval + tracing",
+      "urls": [
+        "https://www.trulens.org/?lang=ja",
+        "https://www.trulens.org/component_guides/evaluation/feedback_implementations/template_reference/"
+      ],
+      "claims": {
+        "offline evaluation": "STRONG",
+        "online / production evaluation": "PARTIAL",
+        "distributed tracing": "STRONG",
+        "experiment comparison": "PARTIAL",
+        "CI gate / regression block": "PARTIAL",
+        "continuous monitoring and alerting": "PARTIAL",
+        "drift detection": "PARTIAL",
+        "agent registry / identity lifecycle": "ABSENT",
+        "event-level audit chain": "ABSENT",
+        "current-vs-history separation": "PARTIAL",
+        "failure retention / non-erasure": "PARTIAL",
+        "external anchor / third-party proof": "ABSENT",
+        "open source / self-host": "STRONG"
+      },
+      "beats_us": "Agentic metrics (tool selection, plan adherence), feedback templates with CoT reasons, open-source.",
+      "we_lead": "Feedback scores are not an append-only trust ledger; no evidence chain or current-status gate.",
+      "source_note": "Metric breadth is documented; no audit-chain claim."
+    },
+    {
+      "id": "agentops",
+      "name": "AgentOps",
+      "category": "agent observability + eval",
+      "urls": [
+        "http://azure.github.io/agentops-workshop/long/labs/lab-04-observability/",
+        "https://datatracker.ietf.org/doc/html/draft-pei-opsawg-agentops-observability-00"
+      ],
+      "claims": {
+        "offline evaluation": "STRONG",
+        "online / production evaluation": "PARTIAL",
+        "distributed tracing": "STRONG",
+        "experiment comparison": "PARTIAL",
+        "CI gate / regression block": "PARTIAL",
+        "continuous monitoring and alerting": "PARTIAL",
+        "drift detection": "PARTIAL",
+        "agent registry / identity lifecycle": "ABSENT",
+        "event-level audit chain": "ABSENT",
+        "current-vs-history separation": "PARTIAL",
+        "failure retention / non-erasure": "PARTIAL",
+        "external anchor / third-party proof": "ABSENT",
+        "open source / self-host": "STRONG"
+      },
+      "beats_us": "Telemetry-to-dataset candidates with lineage, replay analytics, static/grey-box/telemetry eval paths.",
+      "we_lead": "Its own docs say the timeline is not a security boundary; we add the hash-chained trust record.",
+      "source_note": "IETF draft distinguishes observability evidence from cryptographic proof; useful external support."
+    },
+    {
+      "id": "datadog",
+      "name": "Datadog LLM Observability",
+      "category": "observability + evaluation",
+      "urls": [
+        "https://docs.datadoghq.com/llm_observability.md",
+        "https://docs.datadoghq.com/llm_observability/investigate.md",
+        "https://www.datadoghq.com/blog/using-evaluation-frameworks-with-agent-observability/"
+      ],
+      "claims": {
+        "offline evaluation": "STRONG",
+        "online / production evaluation": "STRONG",
+        "distributed tracing": "STRONG",
+        "experiment comparison": "STRONG",
+        "CI gate / regression block": "PARTIAL",
+        "continuous monitoring and alerting": "STRONG",
+        "drift detection": "PARTIAL",
+        "agent registry / identity lifecycle": "ABSENT",
+        "event-level audit chain": "ABSENT",
+        "current-vs-history separation": "PARTIAL",
+        "failure retention / non-erasure": "PARTIAL",
+        "external anchor / third-party proof": "ABSENT",
+        "open source / self-host": "ABSENT"
+      },
+      "beats_us": "Managed eval + APM integration, topic clustering, DeepEval/Pydantic portability, production scale.",
+      "we_lead": "No event-level evidence chain or current-status proof; observability data is not a trust ledger.",
+      "source_note": "Managed eval and framework portability are documented."
+    },
+    {
+      "id": "fiddler",
+      "name": "Fiddler AI",
+      "category": "observability + governance",
+      "urls": [
+        "https://www.fiddler.ai/control-plane",
+        "https://www.fiddler.ai/blog/agentic-ai-governance-production",
+        "https://docs.fiddler.ai/developers/"
+      ],
+      "claims": {
+        "offline evaluation": "STRONG",
+        "online / production evaluation": "STRONG",
+        "distributed tracing": "STRONG",
+        "experiment comparison": "STRONG",
+        "CI gate / regression block": "PARTIAL",
+        "continuous monitoring and alerting": "STRONG",
+        "drift detection": "PARTIAL",
+        "agent registry / identity lifecycle": "STRONG",
+        "event-level audit chain": "PARTIAL",
+        "current-vs-history separation": "PARTIAL",
+        "failure retention / non-erasure": "PARTIAL",
+        "external anchor / third-party proof": "ABSENT",
+        "open source / self-host": "ABSENT"
+      },
+      "beats_us": "In-environment Centor scoring, guardrails under 80ms, registry, enforcement audit trail, regulatory evidence.",
+      "we_lead": "Audit trail records enforcement decisions, not a per-event SHA-256 chain with previous_state replay and current-status gate.",
+      "source_note": "80ms and accuracy figures are vendor claims."
+    },
+    {
+      "id": "arthur",
+      "name": "Arthur AI",
+      "category": "AI governance + observability",
+      "urls": [
+        "https://docs.arthur.ai/docs/overview",
+        "https://www.arthur.ai/platform",
+        "https://docs.arthur.ai/changelog"
+      ],
+      "claims": {
+        "offline evaluation": "STRONG",
+        "online / production evaluation": "STRONG",
+        "distributed tracing": "STRONG",
+        "experiment comparison": "PARTIAL",
+        "CI gate / regression block": "PARTIAL",
+        "continuous monitoring and alerting": "STRONG",
+        "drift detection": "STRONG",
+        "agent registry / identity lifecycle": "STRONG",
+        "event-level audit chain": "PARTIAL",
+        "current-vs-history separation": "PARTIAL",
+        "failure retention / non-erasure": "PARTIAL",
+        "external anchor / third-party proof": "ABSENT",
+        "open source / self-host": "PARTIAL"
+      },
+      "beats_us": "Agent discovery incl. shadow agents, policy attestation, full audit logs/lineage, federated data plane.",
+      "we_lead": "Audit logs/lineage are not a cryptographic cross-version event chain; no hard current/history split.",
+      "source_note": "Federated data-plane privacy is a vendor claim."
+    },
+    {
+      "id": "langwatch",
+      "name": "LangWatch",
+      "category": "agent simulation + eval",
+      "urls": [
+        "https://langwatch.ai/",
+        "https://langwatch.ai/docs/evaluations/experiments/sdk",
+        "https://langwatch.ai/docs/integration/cli"
+      ],
+      "claims": {
+        "offline evaluation": "STRONG",
+        "online / production evaluation": "STRONG",
+        "distributed tracing": "STRONG",
+        "experiment comparison": "STRONG",
+        "CI gate / regression block": "STRONG",
+        "continuous monitoring and alerting": "PARTIAL",
+        "drift detection": "PARTIAL",
+        "agent registry / identity lifecycle": "ABSENT",
+        "event-level audit chain": "ABSENT",
+        "current-vs-history separation": "PARTIAL",
+        "failure retention / non-erasure": "PARTIAL",
+        "external anchor / third-party proof": "ABSENT",
+        "open source / self-host": "PARTIAL"
+      },
+      "beats_us": "Simulated users (text/voice), scenario suites, pairwise judge, red teaming, trace-aware judge.",
+      "we_lead": "No event-level evidence chain, no current-status proof, no failure ledger non-erasure guarantee.",
+      "source_note": "Simulation and scenario features are vendor-documented."
+    },
+    {
+      "id": "agentcore",
+      "name": "Amazon Bedrock AgentCore",
+      "category": "managed agent runtime + eval",
+      "urls": [
+        "https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/observability.html",
+        "https://aws.amazon.com/bedrock/agentcore/faqs/"
+      ],
+      "claims": {
+        "offline evaluation": "STRONG",
+        "online / production evaluation": "STRONG",
+        "distributed tracing": "STRONG",
+        "experiment comparison": "PARTIAL",
+        "CI gate / regression block": "PARTIAL",
+        "continuous monitoring and alerting": "STRONG",
+        "drift detection": "PARTIAL",
+        "agent registry / identity lifecycle": "PARTIAL",
+        "event-level audit chain": "ABSENT",
+        "current-vs-history separation": "PARTIAL",
+        "failure retention / non-erasure": "PARTIAL",
+        "external anchor / third-party proof": "ABSENT",
+        "open source / self-host": "ABSENT"
+      },
+      "beats_us": "13 built-in evaluators, CloudWatch dashboards, OTel compatibility, AgentCore Identity/Policy, managed scale.",
+      "we_lead": "CloudTrail audit logging is operational audit, not an evaluation-evidence chain or current-status proof.",
+      "source_note": "Evaluator count and integrations are vendor-documented."
+    },
+    {
+      "id": "vertex",
+      "name": "Google Vertex AI Gen AI Evaluation",
+      "category": "managed evaluation",
+      "urls": [
+        "https://docs.cloud.google.com/vertex-ai/generative-ai/docs/models/evaluation-overview",
+        "https://docs.cloud.google.com/vertex-ai/generative-ai/docs/model-reference/evaluation"
+      ],
+      "claims": {
+        "offline evaluation": "STRONG",
+        "online / production evaluation": "PARTIAL",
+        "distributed tracing": "PARTIAL",
+        "experiment comparison": "STRONG",
+        "CI gate / regression block": "PARTIAL",
+        "continuous monitoring and alerting": "PARTIAL",
+        "drift detection": "PARTIAL",
+        "agent registry / identity lifecycle": "ABSENT",
+        "event-level audit chain": "ABSENT",
+        "current-vs-history separation": "PARTIAL",
+        "failure retention / non-erasure": "PARTIAL",
+        "external anchor / third-party proof": "ABSENT",
+        "open source / self-host": "ABSENT"
+      },
+      "beats_us": "Adaptive rubrics generated per prompt, pointwise/pairwise metrics, ROUGE/BLEU and tool-call metrics.",
+      "we_lead": "Evaluation jobs are not a longitudinal trust ledger; no evidence chain or current-status gate.",
+      "source_note": "Adaptive rubrics are vendor-documented, not independently benchmarked."
+    }
+  ],
+  "standards": [
+    {
+      "id": "nist",
+      "name": "NIST AI RMF + GenAI Profile (NIST AI 600-1)",
+      "urls": [
+        "https://nvlpubs.nist.gov/nistpubs/ai/NIST.AI.600-1.pdf",
+        "https://nvlpubs.nist.gov/nistpubs/ai/NIST.AI.100-1.pdf"
+      ],
+      "relevance": "MS-2.8-003 asks for a tamperproof history of generated or modified content and robust version control; MG-4.1-006 asks for provenance tracking of dataset changes. This supports the direction but does not prescribe an event schema or current-status rule.",
+      "gap_filled": "UIBC turns the recommendation into a concrete event model, chain rules, H01-H13 misuse codes and a report contract."
+    },
+    {
+      "id": "otel",
+      "name": "OpenTelemetry GenAI semantic conventions",
+      "urls": [
+        "https://opentelemetry.io/blog/2026/agent-harness-genai-instrumentation/"
+      ],
+      "relevance": "Standard gen_ai.* span attributes for invoke_agent, execute_tool, provider, conversation and tool call ids; trace/span ids are correlation metadata, not cryptographic evidence.",
+      "gap_filled": "The v1.1 OTel bridge admits only evaluation spans with hashed evidence as candidates, and never turns a tool span into a trust event."
+    },
+    {
+      "id": "owasp",
+      "name": "OWASP Top 10 for Agentic Applications 2026 / AISVS",
+      "urls": [
+        "https://owasp.org/www-project-agentic-skills-top-10/ast09",
+        "https://predictionguard.com/blog/owasp-agentic-ai-risks-security-architects-should-review"
+      ],
+      "relevance": "Calls for unique agent identity, signed timestamped action records, hash-chain receipts with chain_id/prev_hash/payload hash/policy hash/result hash/agent identity, and an evidence pack with immutable audit logs.",
+      "gap_filled": "UIBC supplies the hash-chained event record and failure retention; it still lacks a real external timestamp/transparency-log anchor, which is disclosed."
+    }
+  ],
+  "positioning": {
+    "where_we_lead": [
+      "Per-event SHA-256 + previous_event_hash + previous_state replay across 12 dimensions",
+      "Hard split between VERIFIED_PASS_CURRENT, SELF_REPORTED_ONLY, HISTORICAL_ONLY_STALE and NO_EVALUATION",
+      "Failure register that is never deleted; HIGH incidents stay visible after remediation",
+      "Per-version diff across security, capability, dependency, permission, evidence quality and remediation",
+      "Empty registry produces UNKNOWN, not a green status",
+      "Candidate admission gate: telemetry and competitor exports cannot silently become current proof"
+    ],
+    "where_we_lag": [
+      "No production trace ingestion at competitor scale",
+      "No LLM-judge library or red-team corpus comparable to Promptfoo/Galileo",
+      "No enterprise registry, sponsor workflow or regulatory policy packs comparable to Credo/IBM/Entra",
+      "No external anchor: checkpoints are local and synthetic, not Rekor/OTS/TSA",
+      "Single-page visual, no multi-tenant UI or alerting"
+    ],
+    "strategy": "Do not compete on eval execution. Sit above LangSmith/Braintrust/Arize/MLflow as the assurance ledger: import their eval results through an explicit admission gate, then add the provenance split, current-status rule, failure retention and version diff they do not provide.",
+    "scope_note": "22 platforms surveyed; 10 added in v1.2 to cover open-source, managed cloud, agent simulation, hallucination detection, and governance/audit adjacent products."
+  }
+}

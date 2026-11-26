@@ -1,0 +1,21 @@
+{
+  "receipt_schema": "uibc-external-minrun-receipt/1",
+  "review_id": "UIBC-EXT-20261126-01",
+  "operator": {
+    "name": "",
+    "affiliation": "",
+    "independent_of_author": null,
+    "same_operator": null
+  },
+  "packet_snapshot_zip_sha256": "e797e0c0c872b3544440d317432300c712d228a19f9f7e492b78a581798d4690",
+  "commands": [
+    {"argv": ["history_lint.py"], "exit_code": null, "stdout": "", "artifact_bytes": null},
+    {"argv": ["checkpoint_lint.py"], "exit_code": null, "stdout": "", "artifact_bytes": null},
+    {"argv": ["uibc_gate.py", "--selftest"], "exit_code": null, "stdout": "", "artifact_bytes": null},
+    {"argv": ["competitive_lint.py"], "exit_code": null, "stdout": "", "artifact_bytes": null},
+    {"argv": ["regression_pack.py"], "exit_code": null, "stdout": "", "artifact_bytes": null},
+    {"argv": ["verify_tsa.py"], "exit_code": null, "stdout": "", "artifact_bytes": null}
+  ],
+  "overall_pass": false,
+  "claim_boundary": "Records only the six commands this operator actually ran; no certification, validation, or endorsement."
+}

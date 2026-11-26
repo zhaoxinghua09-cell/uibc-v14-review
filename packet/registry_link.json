@@ -1,0 +1,53 @@
+{
+  "schema": "uibc-registry-link-status/1",
+  "registry_dir": "D:\\Workbuddy\\_uibc_pr280\\registry",
+  "read_only": true,
+  "files": {
+    "certificates": {
+      "bytes": 0,
+      "entries": 0,
+      "fields_observed": []
+    },
+    "revocations": {
+      "bytes": 0,
+      "entries": 0,
+      "fields_observed": []
+    },
+    "disputes": {
+      "bytes": 0,
+      "entries": 0,
+      "fields_observed": []
+    }
+  },
+  "total_entries": 0,
+  "status": "EMPTY",
+  "linkability": {
+    "certificates": {
+      "subject_id": false,
+      "version": false,
+      "event": false,
+      "evidence_root": true,
+      "previous_state": false
+    },
+    "revocations": {
+      "subject_id": false,
+      "version": false,
+      "event": true,
+      "key_id": true,
+      "previous_state": false
+    },
+    "disputes": {
+      "subject_id": false,
+      "version": false,
+      "event": true,
+      "package_ref": true,
+      "previous_state": false
+    }
+  },
+  "current_registry_verification": "UNKNOWN",
+  "reasons": [
+    "all three registry files are 0 bytes in this checkout",
+    "registry entry shapes carry key_id / evidence_root / package_ref, not subject.version",
+    "absence of an entry cannot be read as absence of a certificate or dispute"
+  ]
+}

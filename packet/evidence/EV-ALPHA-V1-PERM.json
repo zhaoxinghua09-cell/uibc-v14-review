@@ -1,0 +1,1 @@
+{"kind":"permission-manifest","network_egress":"none","scopes":["fs:read:workspace","fs:write:workspace","net:none","secrets:read:none","tool:summarize","tool:file_read","tool:bulk_export"]}

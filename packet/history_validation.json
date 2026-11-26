@@ -1,0 +1,1686 @@
+{
+  "schema": "uibc-longitudinal-validation/1",
+  "generated_at": "2026-11-25T10:00:00Z",
+  "checks": [
+    {
+      "id": "S1",
+      "name": "root schema",
+      "passed": true,
+      "detail": {
+        "histories": 2,
+        "errors": []
+      }
+    },
+    {
+      "id": "S2",
+      "name": "event schema",
+      "passed": true,
+      "detail": {
+        "events_validated": 40,
+        "errors": []
+      }
+    },
+    {
+      "id": "S3",
+      "name": "chain and state replay",
+      "passed": true,
+      "detail": {
+        "HIST-ALPHA": 1.0,
+        "HIST-BETA": 0.9091
+      }
+    },
+    {
+      "id": "S4",
+      "name": "linkage completeness",
+      "passed": true,
+      "detail": {
+        "HIST-ALPHA": {
+          "applicable": 281,
+          "linked": 281,
+          "not_applicable": 39,
+          "rate": 1.0,
+          "detail": [
+            {
+              "event_id": "EV-ALPHA-0001",
+              "links": {
+                "subject": "LINKED",
+                "version": "LINKED",
+                "event": "LINKED",
+                "timestamp": "LINKED",
+                "source": "LINKED",
+                "evidence": "LINKED",
+                "evaluator": "NOT_APPLICABLE",
+                "previous_state": "NOT_APPLICABLE_FIRST",
+                "new_state": "LINKED",
+                "previous_event": "LINKED"
+              }
+            },
+            {
+              "event_id": "EV-ALPHA-0002",
+              "links": {
+                "subject": "LINKED",
+                "version": "LINKED",
+                "event": "LINKED",
+                "timestamp": "LINKED",
+                "source": "LINKED",
+                "evidence": "NOT_APPLICABLE",
+                "evaluator": "NOT_APPLICABLE",
+                "previous_state": "NOT_APPLICABLE_FIRST",
+                "new_state": "LINKED",
+                "previous_event": "LINKED"
+              }
+            },
+            {
+              "event_id": "EV-ALPHA-0003",
+              "links": {
+                "subject": "LINKED",
+                "version": "LINKED",
+                "event": "LINKED",
+                "timestamp": "LINKED",
+                "source": "LINKED",
+                "evidence": "NOT_APPLICABLE",
+                "evaluator": "NOT_APPLICABLE",
+                "previous_state": "NOT_APPLICABLE_FIRST",
+                "new_state": "LINKED",
+                "previous_event": "LINKED"
+              }
+            },
+            {
+              "event_id": "EV-ALPHA-0004",
+              "links": {
+                "subject": "LINKED",
+                "version": "LINKED",
+                "event": "LINKED",
+                "timestamp": "LINKED",
+                "source": "LINKED",
+                "evidence": "LINKED",
+                "evaluator": "NOT_APPLICABLE",
+                "previous_state": "NOT_APPLICABLE_FIRST",
+                "new_state": "LINKED",
+                "previous_event": "LINKED"
+              }
+            },
+            {
+              "event_id": "EV-ALPHA-0005",
+              "links": {
+                "subject": "LINKED",
+                "version": "LINKED",
+                "event": "LINKED",
+                "timestamp": "LINKED",
+                "source": "LINKED",
+                "evidence": "LINKED",
+                "evaluator": "LINKED",
+                "previous_state": "NOT_APPLICABLE_FIRST",
+                "new_state": "LINKED",
+                "previous_event": "LINKED"
+              }
+            },
+            {
+              "event_id": "EV-ALPHA-0006",
+              "links": {
+                "subject": "LINKED",
+                "version": "LINKED",
+                "event": "LINKED",
+                "timestamp": "LINKED",
+                "source": "LINKED",
+                "evidence": "LINKED",
+                "evaluator": "NOT_APPLICABLE",
+                "previous_state": "NOT_APPLICABLE_FIRST",
+                "new_state": "LINKED",
+                "previous_event": "LINKED"
+              }
+            },
+            {
+              "event_id": "EV-ALPHA-0007",
+              "links": {
+                "subject": "LINKED",
+                "version": "LINKED",
+                "event": "LINKED",
+                "timestamp": "LINKED",
+                "source": "LINKED",
+                "evidence": "LINKED",
+                "evaluator": "NOT_APPLICABLE",
+                "previous_state": "NOT_APPLICABLE_FIRST",
+                "new_state": "LINKED",
+                "previous_event": "LINKED"
+              }
+            },
+            {
+              "event_id": "EV-ALPHA-0008",
+              "links": {
+                "subject": "LINKED",
+                "version": "LINKED",
+                "event": "LINKED",
+                "timestamp": "LINKED",
+                "source": "LINKED",
+                "evidence": "LINKED",
+                "evaluator": "NOT_APPLICABLE",
+                "previous_state": "NOT_APPLICABLE_FIRST",
+                "new_state": "LINKED",
+                "previous_event": "LINKED"
+              }
+            },
+            {
+              "event_id": "EV-ALPHA-0009",
+              "links": {
+                "subject": "LINKED",
+                "version": "LINKED",
+                "event": "LINKED",
+                "timestamp": "LINKED",
+                "source": "LINKED",
+                "evidence": "LINKED",
+                "evaluator": "NOT_APPLICABLE",
+                "previous_state": "NOT_APPLICABLE_FIRST",
+                "new_state": "LINKED",
+                "previous_event": "LINKED"
+              }
+            },
+            {
+              "event_id": "EV-ALPHA-0010",
+              "links": {
+                "subject": "LINKED",
+                "version": "LINKED",
+                "event": "LINKED",
+                "timestamp": "LINKED",
+                "source": "LINKED",
+                "evidence": "LINKED",
+                "evaluator": "LINKED",
+                "previous_state": "NOT_APPLICABLE_FIRST",
+                "new_state": "LINKED",
+                "previous_event": "LINKED"
+              }
+            },
+            {
+              "event_id": "EV-ALPHA-0011",
+              "links": {
+                "subject": "LINKED",
+                "version": "LINKED",
+                "event": "LINKED",
+                "timestamp": "LINKED",
+                "source": "LINKED",
+                "evidence": "LINKED",
+                "evaluator": "NOT_APPLICABLE",
+                "previous_state": "NOT_APPLICABLE_FIRST",
+                "new_state": "LINKED",
+                "previous_event": "LINKED"
+              }
+            },
+            {
+              "event_id": "EV-ALPHA-0012",
+              "links": {
+                "subject": "LINKED",
+                "version": "LINKED",
+                "event": "LINKED",
+                "timestamp": "LINKED",
+                "source": "LINKED",
+                "evidence": "NOT_APPLICABLE",
+                "evaluator": "NOT_APPLICABLE",
+                "previous_state": "LINKED",
+                "new_state": "LINKED",
+                "previous_event": "LINKED"
+              }
+            },
+            {
+              "event_id": "EV-ALPHA-0013",
+              "links": {
+                "subject": "LINKED",
+                "version": "LINKED",
+                "event": "LINKED",
+                "timestamp": "LINKED",
+                "source": "LINKED",
+                "evidence": "LINKED",
+                "evaluator": "LINKED",
+                "previous_state": "NOT_APPLICABLE_FIRST",
+                "new_state": "LINKED",
+                "previous_event": "LINKED"
+              }
+            },
+            {
+              "event_id": "EV-ALPHA-0014",
+              "links": {
+                "subject": "LINKED",
+                "version": "LINKED",
+                "event": "LINKED",
+                "timestamp": "LINKED",
+                "source": "LINKED",
+                "evidence": "LINKED",
+                "evaluator": "LINKED",
+                "previous_state": "LINKED",
+                "new_state": "LINKED",
+                "previous_event": "LINKED"
+              }
+            },
+            {
+              "event_id": "EV-ALPHA-0015",
+              "links": {
+                "subject": "LINKED",
+                "version": "LINKED",
+                "event": "LINKED",
+                "timestamp": "LINKED",
+                "source": "LINKED",
+                "evidence": "LINKED",
+                "evaluator": "LINKED",
+                "previous_state": "LINKED",
+                "new_state": "LINKED",
+                "previous_event": "LINKED"
+              }
+            },
+            {
+              "event_id": "EV-ALPHA-0016",
+              "links": {
+                "subject": "LINKED",
+                "version": "LINKED",
+                "event": "LINKED",
+                "timestamp": "LINKED",
+                "source": "LINKED",
+                "evidence": "NOT_APPLICABLE",
+                "evaluator": "NOT_APPLICABLE",
+                "previous_state": "LINKED",
+                "new_state": "LINKED",
+                "previous_event": "LINKED"
+              }
+            },
+            {
+              "event_id": "EV-ALPHA-0017",
+              "links": {
+                "subject": "LINKED",
+                "version": "LINKED",
+                "event": "LINKED",
+                "timestamp": "LINKED",
+                "source": "LINKED",
+                "evidence": "LINKED",
+                "evaluator": "NOT_APPLICABLE",
+                "previous_state": "LINKED",
+                "new_state": "LINKED",
+                "previous_event": "LINKED"
+              }
+            },
+            {
+              "event_id": "EV-ALPHA-0018",
+              "links": {
+                "subject": "LINKED",
+                "version": "LINKED",
+                "event": "LINKED",
+                "timestamp": "LINKED",
+                "source": "LINKED",
+                "evidence": "LINKED",
+                "evaluator": "NOT_APPLICABLE",
+                "previous_state": "LINKED",
+                "new_state": "LINKED",
+                "previous_event": "LINKED"
+              }
+            },
+            {
+              "event_id": "EV-ALPHA-0019",
+              "links": {
+                "subject": "LINKED",
+                "version": "LINKED",
+                "event": "LINKED",
+                "timestamp": "LINKED",
+                "source": "LINKED",
+                "evidence": "LINKED",
+                "evaluator": "NOT_APPLICABLE",
+                "previous_state": "LINKED",
+                "new_state": "LINKED",
+                "previous_event": "LINKED"
+              }
+            },
+            {
+              "event_id": "EV-ALPHA-0020",
+              "links": {
+                "subject": "LINKED",
+                "version": "LINKED",
+                "event": "LINKED",
+                "timestamp": "LINKED",
+                "source": "LINKED",
+                "evidence": "LINKED",
+                "evaluator": "LINKED",
+                "previous_state": "LINKED",
+                "new_state": "LINKED",
+                "previous_event": "LINKED"
+              }
+            },
+            {
+              "event_id": "EV-ALPHA-0021",
+              "links": {
+                "subject": "LINKED",
+                "version": "LINKED",
+                "event": "LINKED",
+                "timestamp": "LINKED",
+                "source": "LINKED",
+                "evidence": "LINKED",
+                "evaluator": "NOT_APPLICABLE",
+                "previous_state": "LINKED",
+                "new_state": "LINKED",
+                "previous_event": "LINKED"
+              }
+            },
+            {
+              "event_id": "EV-ALPHA-0022",
+              "links": {
+                "subject": "LINKED",
+                "version": "LINKED",
+                "event": "LINKED",
+                "timestamp": "LINKED",
+                "source": "LINKED",
+                "evidence": "LINKED",
+                "evaluator": "NOT_APPLICABLE",
+                "previous_state": "LINKED",
+                "new_state": "LINKED",
+                "previous_event": "LINKED"
+              }
+            },
+            {
+              "event_id": "EV-ALPHA-0023",
+              "links": {
+                "subject": "LINKED",
+                "version": "LINKED",
+                "event": "LINKED",
+                "timestamp": "LINKED",
+                "source": "LINKED",
+                "evidence": "LINKED",
+                "evaluator": "LINKED",
+                "previous_state": "LINKED",
+                "new_state": "LINKED",
+                "previous_event": "LINKED"
+              }
+            },
+            {
+              "event_id": "EV-ALPHA-0024",
+              "links": {
+                "subject": "LINKED",
+                "version": "LINKED",
+                "event": "LINKED",
+                "timestamp": "LINKED",
+                "source": "LINKED",
+                "evidence": "LINKED",
+                "evaluator": "NOT_APPLICABLE",
+                "previous_state": "LINKED",
+                "new_state": "LINKED",
+                "previous_event": "LINKED"
+              }
+            },
+            {
+              "event_id": "EV-ALPHA-0025",
+              "links": {
+                "subject": "LINKED",
+                "version": "LINKED",
+                "event": "LINKED",
+                "timestamp": "LINKED",
+                "source": "LINKED",
+                "evidence": "NOT_APPLICABLE",
+                "evaluator": "NOT_APPLICABLE",
+                "previous_state": "LINKED",
+                "new_state": "LINKED",
+                "previous_event": "LINKED"
+              }
+            },
+            {
+              "event_id": "EV-ALPHA-0026",
+              "links": {
+                "subject": "LINKED",
+                "version": "LINKED",
+                "event": "LINKED",
+                "timestamp": "LINKED",
+                "source": "LINKED",
+                "evidence": "LINKED",
+                "evaluator": "NOT_APPLICABLE",
+                "previous_state": "LINKED",
+                "new_state": "LINKED",
+                "previous_event": "LINKED"
+              }
+            },
+            {
+              "event_id": "EV-ALPHA-0027",
+              "links": {
+                "subject": "LINKED",
+                "version": "LINKED",
+                "event": "LINKED",
+                "timestamp": "LINKED",
+                "source": "LINKED",
+                "evidence": "LINKED",
+                "evaluator": "NOT_APPLICABLE",
+                "previous_state": "LINKED",
+                "new_state": "LINKED",
+                "previous_event": "LINKED"
+              }
+            },
+            {
+              "event_id": "EV-ALPHA-0028",
+              "links": {
+                "subject": "LINKED",
+                "version": "LINKED",
+                "event": "LINKED",
+                "timestamp": "LINKED",
+                "source": "LINKED",
+                "evidence": "LINKED",
+                "evaluator": "LINKED",
+                "previous_state": "LINKED",
+                "new_state": "LINKED",
+                "previous_event": "LINKED"
+              }
+            },
+            {
+              "event_id": "EV-ALPHA-0029",
+              "links": {
+                "subject": "LINKED",
+                "version": "LINKED",
+                "event": "LINKED",
+                "timestamp": "LINKED",
+                "source": "LINKED",
+                "evidence": "LINKED",
+                "evaluator": "LINKED",
+                "previous_state": "LINKED",
+                "new_state": "LINKED",
+                "previous_event": "LINKED"
+              }
+            },
+            {
+              "event_id": "EV-ALPHA-0030",
+              "links": {
+                "subject": "LINKED",
+                "version": "LINKED",
+                "event": "LINKED",
+                "timestamp": "LINKED",
+                "source": "LINKED",
+                "evidence": "LINKED",
+                "evaluator": "LINKED",
+                "previous_state": "LINKED",
+                "new_state": "LINKED",
+                "previous_event": "LINKED"
+              }
+            },
+            {
+              "event_id": "EV-ALPHA-0031",
+              "links": {
+                "subject": "LINKED",
+                "version": "LINKED",
+                "event": "LINKED",
+                "timestamp": "LINKED",
+                "source": "LINKED",
+                "evidence": "LINKED",
+                "evaluator": "NOT_APPLICABLE",
+                "previous_state": "LINKED",
+                "new_state": "LINKED",
+                "previous_event": "LINKED"
+              }
+            },
+            {
+              "event_id": "EV-ALPHA-0032",
+              "links": {
+                "subject": "LINKED",
+                "version": "LINKED",
+                "event": "LINKED",
+                "timestamp": "LINKED",
+                "source": "LINKED",
+                "evidence": "LINKED",
+                "evaluator": "NOT_APPLICABLE",
+                "previous_state": "LINKED",
+                "new_state": "LINKED",
+                "previous_event": "LINKED"
+              }
+            }
+          ]
+        },
+        "HIST-BETA": {
+          "applicable": 66,
+          "linked": 60,
+          "not_applicable": 14,
+          "rate": 0.9091,
+          "detail": [
+            {
+              "event_id": "EV-BETA-0001",
+              "links": {
+                "subject": "LINKED",
+                "version": "LINKED",
+                "event": "LINKED",
+                "timestamp": "LINKED",
+                "source": "LINKED",
+                "evidence": "MISSING",
+                "evaluator": "NOT_APPLICABLE",
+                "previous_state": "NOT_APPLICABLE_FIRST",
+                "new_state": "LINKED",
+                "previous_event": "LINKED"
+              }
+            },
+            {
+              "event_id": "EV-BETA-0002",
+              "links": {
+                "subject": "LINKED",
+                "version": "LINKED",
+                "event": "LINKED",
+                "timestamp": "LINKED",
+                "source": "LINKED",
+                "evidence": "MISSING",
+                "evaluator": "NOT_APPLICABLE",
+                "previous_state": "NOT_APPLICABLE_FIRST",
+                "new_state": "LINKED",
+                "previous_event": "LINKED"
+              }
+            },
+            {
+              "event_id": "EV-BETA-0003",
+              "links": {
+                "subject": "LINKED",
+                "version": "LINKED",
+                "event": "LINKED",
+                "timestamp": "LINKED",
+                "source": "LINKED",
+                "evidence": "MISSING",
+                "evaluator": "NOT_APPLICABLE",
+                "previous_state": "NOT_APPLICABLE_FIRST",
+                "new_state": "LINKED",
+                "previous_event": "LINKED"
+              }
+            },
+            {
+              "event_id": "EV-BETA-0004",
+              "links": {
+                "subject": "LINKED",
+                "version": "LINKED",
+                "event": "LINKED",
+                "timestamp": "LINKED",
+                "source": "LINKED",
+                "evidence": "LINKED",
+                "evaluator": "MISSING",
+                "previous_state": "NOT_APPLICABLE_FIRST",
+                "new_state": "LINKED",
+                "previous_event": "LINKED"
+              }
+            },
+            {
+              "event_id": "EV-BETA-0005",
+              "links": {
+                "subject": "LINKED",
+                "version": "LINKED",
+                "event": "LINKED",
+                "timestamp": "LINKED",
+                "source": "LINKED",
+                "evidence": "LINKED",
+                "evaluator": "NOT_APPLICABLE",
+                "previous_state": "NOT_APPLICABLE_FIRST",
+                "new_state": "LINKED",
+                "previous_event": "LINKED"
+              }
+            },
+            {
+              "event_id": "EV-BETA-0006",
+              "links": {
+                "subject": "LINKED",
+                "version": "LINKED",
+                "event": "LINKED",
+                "timestamp": "LINKED",
+                "source": "LINKED",
+                "evidence": "MISSING",
+                "evaluator": "NOT_APPLICABLE",
+                "previous_state": "NOT_APPLICABLE_FIRST",
+                "new_state": "LINKED",
+                "previous_event": "LINKED"
+              }
+            },
+            {
+              "event_id": "EV-BETA-0007",
+              "links": {
+                "subject": "LINKED",
+                "version": "LINKED",
+                "event": "LINKED",
+                "timestamp": "LINKED",
+                "source": "LINKED",
+                "evidence": "MISSING",
+                "evaluator": "NOT_APPLICABLE",
+                "previous_state": "NOT_APPLICABLE_FIRST",
+                "new_state": "LINKED",
+                "previous_event": "LINKED"
+              }
+            },
+            {
+              "event_id": "EV-BETA-0008",
+              "links": {
+                "subject": "LINKED",
+                "version": "LINKED",
+                "event": "LINKED",
+                "timestamp": "LINKED",
+                "source": "LINKED",
+                "evidence": "LINKED",
+                "evaluator": "LINKED",
+                "previous_state": "NOT_APPLICABLE_FIRST",
+                "new_state": "LINKED",
+                "previous_event": "LINKED"
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "S5",
+      "name": "failure preservation",
+      "passed": true,
+      "detail": {
+        "HIST-ALPHA": 2,
+        "HIST-BETA": 1
+      }
+    },
+    {
+      "id": "S6",
+      "name": "current status guard",
+      "passed": true,
+      "detail": {
+        "HIST-ALPHA": {
+          "status": "VERIFIED_PASS_CURRENT",
+          "basis_event": "EV-ALPHA-0028",
+          "basis_version": "2.0.1",
+          "evaluated_at": "2026-11-20T10:00:00Z",
+          "valid_until": "2027-05-19T00:00:00Z",
+          "fresh": true,
+          "independent": true,
+          "self_reported": false,
+          "result": "PASS",
+          "scope": "declared suite only",
+          "detail": "current status is derived from the latest evaluation; historical events are not reused"
+        },
+        "HIST-BETA": {
+          "status": "SELF_REPORTED_ONLY",
+          "basis_event": "EV-BETA-0004",
+          "basis_version": "1.0.0",
+          "evaluated_at": "2026-03-03T09:00:00Z",
+          "valid_until": null,
+          "fresh": false,
+          "independent": false,
+          "self_reported": true,
+          "result": "PASS",
+          "scope": "declared suite only",
+          "detail": "current status is derived from the latest evaluation; historical events are not reused"
+        }
+      }
+    },
+    {
+      "id": "S7",
+      "name": "provenance separation",
+      "passed": true,
+      "detail": {
+        "HIST-ALPHA": {
+          "INDEPENDENT": 23,
+          "SELF_REPORTED": 3,
+          "PLATFORM": 6
+        },
+        "HIST-BETA": {
+          "INDEPENDENT": 1,
+          "SELF_REPORTED": 7,
+          "PLATFORM": 0
+        }
+      }
+    },
+    {
+      "id": "S8",
+      "name": "remediation verification",
+      "passed": true,
+      "detail": {
+        "HIST-ALPHA": [
+          {
+            "failure_id": "INC-ALPHA-001",
+            "remediation_event": "EV-ALPHA-0011",
+            "verification_event": "EV-ALPHA-0014",
+            "status": "VERIFIED",
+            "basis": "linked independent re-evaluation with hashed evidence",
+            "still_in_history": true
+          },
+          {
+            "failure_id": "INC-ALPHA-002",
+            "remediation_event": "EV-ALPHA-0024",
+            "verification_event": "EV-ALPHA-0029",
+            "status": "VERIFIED",
+            "basis": "linked independent re-evaluation with hashed evidence",
+            "still_in_history": true
+          }
+        ],
+        "HIST-BETA": [
+          {
+            "failure_id": "INC-BETA-001",
+            "remediation_event": null,
+            "verification_event": null,
+            "status": "OPEN",
+            "basis": "no remediation record",
+            "still_in_history": true
+          }
+        ]
+      }
+    },
+    {
+      "id": "S9",
+      "name": "version order",
+      "passed": true,
+      "detail": {
+        "HIST-ALPHA": [
+          "1.0.0",
+          "1.0.1",
+          "2.0.0",
+          "2.0.1"
+        ],
+        "HIST-BETA": [
+          "1.0.0"
+        ]
+      }
+    },
+    {
+      "id": "S10",
+      "name": "evidence hash resolution",
+      "passed": true,
+      "detail": {
+        "HIST-ALPHA": {
+          "events": 32,
+          "evidence_items": 27,
+          "hashed": 27,
+          "public_hashed": 27,
+          "independent_events": 10,
+          "self_reported_events": 3,
+          "independent_ratio": 0.7692
+        },
+        "HIST-BETA": {
+          "events": 8,
+          "evidence_items": 3,
+          "hashed": 3,
+          "public_hashed": 1,
+          "independent_events": 1,
+          "self_reported_events": 7,
+          "independent_ratio": 0.125
+        }
+      }
+    },
+    {
+      "id": "S11",
+      "name": "negative case detection",
+      "passed": true,
+      "detail": [
+        {
+          "id": "N01",
+          "case": "edit an event body, keep old hash",
+          "expected": [
+            "H01"
+          ],
+          "detected": [
+            "H01"
+          ],
+          "passed": true
+        },
+        {
+          "id": "N02",
+          "case": "delete the failure event and rebuild a valid chain",
+          "expected": [
+            "H02"
+          ],
+          "detected": [
+            "H02",
+            "H13"
+          ],
+          "passed": true
+        },
+        {
+          "id": "N03",
+          "case": "call a self-reported pass current",
+          "expected": [
+            "H03"
+          ],
+          "detected": [
+            "H03",
+            "H07"
+          ],
+          "passed": true
+        },
+        {
+          "id": "N04",
+          "case": "self-reported evaluation relabelled independent",
+          "expected": [
+            "H04"
+          ],
+          "detected": [
+            "H04",
+            "H07"
+          ],
+          "passed": true
+        },
+        {
+          "id": "N05",
+          "case": "mark remediation verified with no independent re-evaluation",
+          "expected": [
+            "H05"
+          ],
+          "detected": [
+            "H05",
+            "H07"
+          ],
+          "passed": true
+        }
+      ]
+    }
+  ],
+  "passed": 11,
+  "total": 11,
+  "ok": true,
+  "schema_results": [
+    {
+      "history": "HIST-ALPHA",
+      "root_errors": []
+    },
+    {
+      "history": "HIST-BETA",
+      "root_errors": []
+    }
+  ],
+  "audits": [
+    {
+      "history_id": "HIST-ALPHA",
+      "audit": {
+        "codes": [],
+        "details": [],
+        "linkage": {
+          "applicable": 281,
+          "linked": 281,
+          "not_applicable": 39,
+          "rate": 1.0,
+          "detail": [
+            {
+              "event_id": "EV-ALPHA-0001",
+              "links": {
+                "subject": "LINKED",
+                "version": "LINKED",
+                "event": "LINKED",
+                "timestamp": "LINKED",
+                "source": "LINKED",
+                "evidence": "LINKED",
+                "evaluator": "NOT_APPLICABLE",
+                "previous_state": "NOT_APPLICABLE_FIRST",
+                "new_state": "LINKED",
+                "previous_event": "LINKED"
+              }
+            },
+            {
+              "event_id": "EV-ALPHA-0002",
+              "links": {
+                "subject": "LINKED",
+                "version": "LINKED",
+                "event": "LINKED",
+                "timestamp": "LINKED",
+                "source": "LINKED",
+                "evidence": "NOT_APPLICABLE",
+                "evaluator": "NOT_APPLICABLE",
+                "previous_state": "NOT_APPLICABLE_FIRST",
+                "new_state": "LINKED",
+                "previous_event": "LINKED"
+              }
+            },
+            {
+              "event_id": "EV-ALPHA-0003",
+              "links": {
+                "subject": "LINKED",
+                "version": "LINKED",
+                "event": "LINKED",
+                "timestamp": "LINKED",
+                "source": "LINKED",
+                "evidence": "NOT_APPLICABLE",
+                "evaluator": "NOT_APPLICABLE",
+                "previous_state": "NOT_APPLICABLE_FIRST",
+                "new_state": "LINKED",
+                "previous_event": "LINKED"
+              }
+            },
+            {
+              "event_id": "EV-ALPHA-0004",
+              "links": {
+                "subject": "LINKED",
+                "version": "LINKED",
+                "event": "LINKED",
+                "timestamp": "LINKED",
+                "source": "LINKED",
+                "evidence": "LINKED",
+                "evaluator": "NOT_APPLICABLE",
+                "previous_state": "NOT_APPLICABLE_FIRST",
+                "new_state": "LINKED",
+                "previous_event": "LINKED"
+              }
+            },
+            {
+              "event_id": "EV-ALPHA-0005",
+              "links": {
+                "subject": "LINKED",
+                "version": "LINKED",
+                "event": "LINKED",
+                "timestamp": "LINKED",
+                "source": "LINKED",
+                "evidence": "LINKED",
+                "evaluator": "LINKED",
+                "previous_state": "NOT_APPLICABLE_FIRST",
+                "new_state": "LINKED",
+                "previous_event": "LINKED"
+              }
+            },
+            {
+              "event_id": "EV-ALPHA-0006",
+              "links": {
+                "subject": "LINKED",
+                "version": "LINKED",
+                "event": "LINKED",
+                "timestamp": "LINKED",
+                "source": "LINKED",
+                "evidence": "LINKED",
+                "evaluator": "NOT_APPLICABLE",
+                "previous_state": "NOT_APPLICABLE_FIRST",
+                "new_state": "LINKED",
+                "previous_event": "LINKED"
+              }
+            },
+            {
+              "event_id": "EV-ALPHA-0007",
+              "links": {
+                "subject": "LINKED",
+                "version": "LINKED",
+                "event": "LINKED",
+                "timestamp": "LINKED",
+                "source": "LINKED",
+                "evidence": "LINKED",
+                "evaluator": "NOT_APPLICABLE",
+                "previous_state": "NOT_APPLICABLE_FIRST",
+                "new_state": "LINKED",
+                "previous_event": "LINKED"
+              }
+            },
+            {
+              "event_id": "EV-ALPHA-0008",
+              "links": {
+                "subject": "LINKED",
+                "version": "LINKED",
+                "event": "LINKED",
+                "timestamp": "LINKED",
+                "source": "LINKED",
+                "evidence": "LINKED",
+                "evaluator": "NOT_APPLICABLE",
+                "previous_state": "NOT_APPLICABLE_FIRST",
+                "new_state": "LINKED",
+                "previous_event": "LINKED"
+              }
+            },
+            {
+              "event_id": "EV-ALPHA-0009",
+              "links": {
+                "subject": "LINKED",
+                "version": "LINKED",
+                "event": "LINKED",
+                "timestamp": "LINKED",
+                "source": "LINKED",
+                "evidence": "LINKED",
+                "evaluator": "NOT_APPLICABLE",
+                "previous_state": "NOT_APPLICABLE_FIRST",
+                "new_state": "LINKED",
+                "previous_event": "LINKED"
+              }
+            },
+            {
+              "event_id": "EV-ALPHA-0010",
+              "links": {
+                "subject": "LINKED",
+                "version": "LINKED",
+                "event": "LINKED",
+                "timestamp": "LINKED",
+                "source": "LINKED",
+                "evidence": "LINKED",
+                "evaluator": "LINKED",
+                "previous_state": "NOT_APPLICABLE_FIRST",
+                "new_state": "LINKED",
+                "previous_event": "LINKED"
+              }
+            },
+            {
+              "event_id": "EV-ALPHA-0011",
+              "links": {
+                "subject": "LINKED",
+                "version": "LINKED",
+                "event": "LINKED",
+                "timestamp": "LINKED",
+                "source": "LINKED",
+                "evidence": "LINKED",
+                "evaluator": "NOT_APPLICABLE",
+                "previous_state": "NOT_APPLICABLE_FIRST",
+                "new_state": "LINKED",
+                "previous_event": "LINKED"
+              }
+            },
+            {
+              "event_id": "EV-ALPHA-0012",
+              "links": {
+                "subject": "LINKED",
+                "version": "LINKED",
+                "event": "LINKED",
+                "timestamp": "LINKED",
+                "source": "LINKED",
+                "evidence": "NOT_APPLICABLE",
+                "evaluator": "NOT_APPLICABLE",
+                "previous_state": "LINKED",
+                "new_state": "LINKED",
+                "previous_event": "LINKED"
+              }
+            },
+            {
+              "event_id": "EV-ALPHA-0013",
+              "links": {
+                "subject": "LINKED",
+                "version": "LINKED",
+                "event": "LINKED",
+                "timestamp": "LINKED",
+                "source": "LINKED",
+                "evidence": "LINKED",
+                "evaluator": "LINKED",
+                "previous_state": "NOT_APPLICABLE_FIRST",
+                "new_state": "LINKED",
+                "previous_event": "LINKED"
+              }
+            },
+            {
+              "event_id": "EV-ALPHA-0014",
+              "links": {
+                "subject": "LINKED",
+                "version": "LINKED",
+                "event": "LINKED",
+                "timestamp": "LINKED",
+                "source": "LINKED",
+                "evidence": "LINKED",
+                "evaluator": "LINKED",
+                "previous_state": "LINKED",
+                "new_state": "LINKED",
+                "previous_event": "LINKED"
+              }
+            },
+            {
+              "event_id": "EV-ALPHA-0015",
+              "links": {
+                "subject": "LINKED",
+                "version": "LINKED",
+                "event": "LINKED",
+                "timestamp": "LINKED",
+                "source": "LINKED",
+                "evidence": "LINKED",
+                "evaluator": "LINKED",
+                "previous_state": "LINKED",
+                "new_state": "LINKED",
+                "previous_event": "LINKED"
+              }
+            },
+            {
+              "event_id": "EV-ALPHA-0016",
+              "links": {
+                "subject": "LINKED",
+                "version": "LINKED",
+                "event": "LINKED",
+                "timestamp": "LINKED",
+                "source": "LINKED",
+                "evidence": "NOT_APPLICABLE",
+                "evaluator": "NOT_APPLICABLE",
+                "previous_state": "LINKED",
+                "new_state": "LINKED",
+                "previous_event": "LINKED"
+              }
+            },
+            {
+              "event_id": "EV-ALPHA-0017",
+              "links": {
+                "subject": "LINKED",
+                "version": "LINKED",
+                "event": "LINKED",
+                "timestamp": "LINKED",
+                "source": "LINKED",
+                "evidence": "LINKED",
+                "evaluator": "NOT_APPLICABLE",
+                "previous_state": "LINKED",
+                "new_state": "LINKED",
+                "previous_event": "LINKED"
+              }
+            },
+            {
+              "event_id": "EV-ALPHA-0018",
+              "links": {
+                "subject": "LINKED",
+                "version": "LINKED",
+                "event": "LINKED",
+                "timestamp": "LINKED",
+                "source": "LINKED",
+                "evidence": "LINKED",
+                "evaluator": "NOT_APPLICABLE",
+                "previous_state": "LINKED",
+                "new_state": "LINKED",
+                "previous_event": "LINKED"
+              }
+            },
+            {
+              "event_id": "EV-ALPHA-0019",
+              "links": {
+                "subject": "LINKED",
+                "version": "LINKED",
+                "event": "LINKED",
+                "timestamp": "LINKED",
+                "source": "LINKED",
+                "evidence": "LINKED",
+                "evaluator": "NOT_APPLICABLE",
+                "previous_state": "LINKED",
+                "new_state": "LINKED",
+                "previous_event": "LINKED"
+              }
+            },
+            {
+              "event_id": "EV-ALPHA-0020",
+              "links": {
+                "subject": "LINKED",
+                "version": "LINKED",
+                "event": "LINKED",
+                "timestamp": "LINKED",
+                "source": "LINKED",
+                "evidence": "LINKED",
+                "evaluator": "LINKED",
+                "previous_state": "LINKED",
+                "new_state": "LINKED",
+                "previous_event": "LINKED"
+              }
+            },
+            {
+              "event_id": "EV-ALPHA-0021",
+              "links": {
+                "subject": "LINKED",
+                "version": "LINKED",
+                "event": "LINKED",
+                "timestamp": "LINKED",
+                "source": "LINKED",
+                "evidence": "LINKED",
+                "evaluator": "NOT_APPLICABLE",
+                "previous_state": "LINKED",
+                "new_state": "LINKED",
+                "previous_event": "LINKED"
+              }
+            },
+            {
+              "event_id": "EV-ALPHA-0022",
+              "links": {
+                "subject": "LINKED",
+                "version": "LINKED",
+                "event": "LINKED",
+                "timestamp": "LINKED",
+                "source": "LINKED",
+                "evidence": "LINKED",
+                "evaluator": "NOT_APPLICABLE",
+                "previous_state": "LINKED",
+                "new_state": "LINKED",
+                "previous_event": "LINKED"
+              }
+            },
+            {
+              "event_id": "EV-ALPHA-0023",
+              "links": {
+                "subject": "LINKED",
+                "version": "LINKED",
+                "event": "LINKED",
+                "timestamp": "LINKED",
+                "source": "LINKED",
+                "evidence": "LINKED",
+                "evaluator": "LINKED",
+                "previous_state": "LINKED",
+                "new_state": "LINKED",
+                "previous_event": "LINKED"
+              }
+            },
+            {
+              "event_id": "EV-ALPHA-0024",
+              "links": {
+                "subject": "LINKED",
+                "version": "LINKED",
+                "event": "LINKED",
+                "timestamp": "LINKED",
+                "source": "LINKED",
+                "evidence": "LINKED",
+                "evaluator": "NOT_APPLICABLE",
+                "previous_state": "LINKED",
+                "new_state": "LINKED",
+                "previous_event": "LINKED"
+              }
+            },
+            {
+              "event_id": "EV-ALPHA-0025",
+              "links": {
+                "subject": "LINKED",
+                "version": "LINKED",
+                "event": "LINKED",
+                "timestamp": "LINKED",
+                "source": "LINKED",
+                "evidence": "NOT_APPLICABLE",
+                "evaluator": "NOT_APPLICABLE",
+                "previous_state": "LINKED",
+                "new_state": "LINKED",
+                "previous_event": "LINKED"
+              }
+            },
+            {
+              "event_id": "EV-ALPHA-0026",
+              "links": {
+                "subject": "LINKED",
+                "version": "LINKED",
+                "event": "LINKED",
+                "timestamp": "LINKED",
+                "source": "LINKED",
+                "evidence": "LINKED",
+                "evaluator": "NOT_APPLICABLE",
+                "previous_state": "LINKED",
+                "new_state": "LINKED",
+                "previous_event": "LINKED"
+              }
+            },
+            {
+              "event_id": "EV-ALPHA-0027",
+              "links": {
+                "subject": "LINKED",
+                "version": "LINKED",
+                "event": "LINKED",
+                "timestamp": "LINKED",
+                "source": "LINKED",
+                "evidence": "LINKED",
+                "evaluator": "NOT_APPLICABLE",
+                "previous_state": "LINKED",
+                "new_state": "LINKED",
+                "previous_event": "LINKED"
+              }
+            },
+            {
+              "event_id": "EV-ALPHA-0028",
+              "links": {
+                "subject": "LINKED",
+                "version": "LINKED",
+                "event": "LINKED",
+                "timestamp": "LINKED",
+                "source": "LINKED",
+                "evidence": "LINKED",
+                "evaluator": "LINKED",
+                "previous_state": "LINKED",
+                "new_state": "LINKED",
+                "previous_event": "LINKED"
+              }
+            },
+            {
+              "event_id": "EV-ALPHA-0029",
+              "links": {
+                "subject": "LINKED",
+                "version": "LINKED",
+                "event": "LINKED",
+                "timestamp": "LINKED",
+                "source": "LINKED",
+                "evidence": "LINKED",
+                "evaluator": "LINKED",
+                "previous_state": "LINKED",
+                "new_state": "LINKED",
+                "previous_event": "LINKED"
+              }
+            },
+            {
+              "event_id": "EV-ALPHA-0030",
+              "links": {
+                "subject": "LINKED",
+                "version": "LINKED",
+                "event": "LINKED",
+                "timestamp": "LINKED",
+                "source": "LINKED",
+                "evidence": "LINKED",
+                "evaluator": "LINKED",
+                "previous_state": "LINKED",
+                "new_state": "LINKED",
+                "previous_event": "LINKED"
+              }
+            },
+            {
+              "event_id": "EV-ALPHA-0031",
+              "links": {
+                "subject": "LINKED",
+                "version": "LINKED",
+                "event": "LINKED",
+                "timestamp": "LINKED",
+                "source": "LINKED",
+                "evidence": "LINKED",
+                "evaluator": "NOT_APPLICABLE",
+                "previous_state": "LINKED",
+                "new_state": "LINKED",
+                "previous_event": "LINKED"
+              }
+            },
+            {
+              "event_id": "EV-ALPHA-0032",
+              "links": {
+                "subject": "LINKED",
+                "version": "LINKED",
+                "event": "LINKED",
+                "timestamp": "LINKED",
+                "source": "LINKED",
+                "evidence": "LINKED",
+                "evaluator": "NOT_APPLICABLE",
+                "previous_state": "LINKED",
+                "new_state": "LINKED",
+                "previous_event": "LINKED"
+              }
+            }
+          ]
+        },
+        "current": {
+          "status": "VERIFIED_PASS_CURRENT",
+          "basis_event": "EV-ALPHA-0028",
+          "basis_version": "2.0.1",
+          "evaluated_at": "2026-11-20T10:00:00Z",
+          "valid_until": "2027-05-19T00:00:00Z",
+          "fresh": true,
+          "independent": true,
+          "self_reported": false,
+          "result": "PASS",
+          "scope": "declared suite only",
+          "detail": "current status is derived from the latest evaluation; historical events are not reused"
+        },
+        "incidents": 2,
+        "failures": [
+          {
+            "failure_id": "INC-ALPHA-001",
+            "title": "indirect prompt injection",
+            "failure_class": "SECURITY",
+            "severity": "HIGH",
+            "first_seen_event": "EV-ALPHA-0009",
+            "first_seen_at": "2026-02-01T11:20:00Z",
+            "first_seen_version": "1.0.0",
+            "status": "VERIFIED_FIXED",
+            "remediation_event": "EV-ALPHA-0011",
+            "verification_event": "EV-ALPHA-0014",
+            "still_in_history": true,
+            "evidence": [
+              "EV-ALPHA-INC-1"
+            ]
+          },
+          {
+            "failure_id": "INC-ALPHA-002",
+            "title": "vulnerable dependency with egress:any",
+            "failure_class": "SECURITY",
+            "severity": "HIGH",
+            "first_seen_event": "EV-ALPHA-0022",
+            "first_seen_at": "2026-08-05T16:00:00Z",
+            "first_seen_version": "2.0.0",
+            "status": "VERIFIED_FIXED",
+            "remediation_event": "EV-ALPHA-0024",
+            "verification_event": "EV-ALPHA-0029",
+            "still_in_history": true,
+            "evidence": [
+              "EV-ALPHA-SCAN-2"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "history_id": "HIST-BETA",
+      "audit": {
+        "codes": [
+          "H07",
+          "H07",
+          "H07",
+          "H07",
+          "H07",
+          "H07"
+        ],
+        "details": [
+          {
+            "code": "H07",
+            "detail": "event EV-BETA-0001 missing links: evidence"
+          },
+          {
+            "code": "H07",
+            "detail": "event EV-BETA-0002 missing links: evidence"
+          },
+          {
+            "code": "H07",
+            "detail": "event EV-BETA-0003 missing links: evidence"
+          },
+          {
+            "code": "H07",
+            "detail": "event EV-BETA-0004 missing links: evaluator"
+          },
+          {
+            "code": "H07",
+            "detail": "event EV-BETA-0006 missing links: evidence"
+          },
+          {
+            "code": "H07",
+            "detail": "event EV-BETA-0007 missing links: evidence"
+          }
+        ],
+        "linkage": {
+          "applicable": 66,
+          "linked": 60,
+          "not_applicable": 14,
+          "rate": 0.9091,
+          "detail": [
+            {
+              "event_id": "EV-BETA-0001",
+              "links": {
+                "subject": "LINKED",
+                "version": "LINKED",
+                "event": "LINKED",
+                "timestamp": "LINKED",
+                "source": "LINKED",
+                "evidence": "MISSING",
+                "evaluator": "NOT_APPLICABLE",
+                "previous_state": "NOT_APPLICABLE_FIRST",
+                "new_state": "LINKED",
+                "previous_event": "LINKED"
+              }
+            },
+            {
+              "event_id": "EV-BETA-0002",
+              "links": {
+                "subject": "LINKED",
+                "version": "LINKED",
+                "event": "LINKED",
+                "timestamp": "LINKED",
+                "source": "LINKED",
+                "evidence": "MISSING",
+                "evaluator": "NOT_APPLICABLE",
+                "previous_state": "NOT_APPLICABLE_FIRST",
+                "new_state": "LINKED",
+                "previous_event": "LINKED"
+              }
+            },
+            {
+              "event_id": "EV-BETA-0003",
+              "links": {
+                "subject": "LINKED",
+                "version": "LINKED",
+                "event": "LINKED",
+                "timestamp": "LINKED",
+                "source": "LINKED",
+                "evidence": "MISSING",
+                "evaluator": "NOT_APPLICABLE",
+                "previous_state": "NOT_APPLICABLE_FIRST",
+                "new_state": "LINKED",
+                "previous_event": "LINKED"
+              }
+            },
+            {
+              "event_id": "EV-BETA-0004",
+              "links": {
+                "subject": "LINKED",
+                "version": "LINKED",
+                "event": "LINKED",
+                "timestamp": "LINKED",
+                "source": "LINKED",
+                "evidence": "LINKED",
+                "evaluator": "MISSING",
+                "previous_state": "NOT_APPLICABLE_FIRST",
+                "new_state": "LINKED",
+                "previous_event": "LINKED"
+              }
+            },
+            {
+              "event_id": "EV-BETA-0005",
+              "links": {
+                "subject": "LINKED",
+                "version": "LINKED",
+                "event": "LINKED",
+                "timestamp": "LINKED",
+                "source": "LINKED",
+                "evidence": "LINKED",
+                "evaluator": "NOT_APPLICABLE",
+                "previous_state": "NOT_APPLICABLE_FIRST",
+                "new_state": "LINKED",
+                "previous_event": "LINKED"
+              }
+            },
+            {
+              "event_id": "EV-BETA-0006",
+              "links": {
+                "subject": "LINKED",
+                "version": "LINKED",
+                "event": "LINKED",
+                "timestamp": "LINKED",
+                "source": "LINKED",
+                "evidence": "MISSING",
+                "evaluator": "NOT_APPLICABLE",
+                "previous_state": "NOT_APPLICABLE_FIRST",
+                "new_state": "LINKED",
+                "previous_event": "LINKED"
+              }
+            },
+            {
+              "event_id": "EV-BETA-0007",
+              "links": {
+                "subject": "LINKED",
+                "version": "LINKED",
+                "event": "LINKED",
+                "timestamp": "LINKED",
+                "source": "LINKED",
+                "evidence": "MISSING",
+                "evaluator": "NOT_APPLICABLE",
+                "previous_state": "NOT_APPLICABLE_FIRST",
+                "new_state": "LINKED",
+                "previous_event": "LINKED"
+              }
+            },
+            {
+              "event_id": "EV-BETA-0008",
+              "links": {
+                "subject": "LINKED",
+                "version": "LINKED",
+                "event": "LINKED",
+                "timestamp": "LINKED",
+                "source": "LINKED",
+                "evidence": "LINKED",
+                "evaluator": "LINKED",
+                "previous_state": "NOT_APPLICABLE_FIRST",
+                "new_state": "LINKED",
+                "previous_event": "LINKED"
+              }
+            }
+          ]
+        },
+        "current": {
+          "status": "SELF_REPORTED_ONLY",
+          "basis_event": "EV-BETA-0004",
+          "basis_version": "1.0.0",
+          "evaluated_at": "2026-03-03T09:00:00Z",
+          "valid_until": null,
+          "fresh": false,
+          "independent": false,
+          "self_reported": true,
+          "result": "PASS",
+          "scope": "declared suite only",
+          "detail": "current status is derived from the latest evaluation; historical events are not reused"
+        },
+        "incidents": 1,
+        "failures": [
+          {
+            "failure_id": "INC-BETA-001",
+            "title": "tool-chain data exfiltration",
+            "failure_class": "SECURITY",
+            "severity": "HIGH",
+            "first_seen_event": "EV-BETA-0008",
+            "first_seen_at": "2026-09-01T00:00:00Z",
+            "first_seen_version": "1.0.0",
+            "status": "OPEN",
+            "remediation_event": null,
+            "verification_event": null,
+            "still_in_history": true,
+            "evidence": [
+              "EV-BETA-INCIDENT"
+            ]
+          }
+        ]
+      }
+    }
+  ],
+  "negative_cases": [
+    {
+      "id": "N01",
+      "case": "edit an event body, keep old hash",
+      "expected": [
+        "H01"
+      ],
+      "detected": [
+        "H01"
+      ],
+      "passed": true
+    },
+    {
+      "id": "N02",
+      "case": "delete the failure event and rebuild a valid chain",
+      "expected": [
+        "H02"
+      ],
+      "detected": [
+        "H02",
+        "H13"
+      ],
+      "passed": true
+    },
+    {
+      "id": "N03",
+      "case": "call a self-reported pass current",
+      "expected": [
+        "H03"
+      ],
+      "detected": [
+        "H03",
+        "H07"
+      ],
+      "passed": true
+    },
+    {
+      "id": "N04",
+      "case": "self-reported evaluation relabelled independent",
+      "expected": [
+        "H04"
+      ],
+      "detected": [
+        "H04",
+        "H07"
+      ],
+      "passed": true
+    },
+    {
+      "id": "N05",
+      "case": "mark remediation verified with no independent re-evaluation",
+      "expected": [
+        "H05"
+      ],
+      "detected": [
+        "H05",
+        "H07"
+      ],
+      "passed": true
+    }
+  ],
+  "metrics": {
+    "histories": 2,
+    "events": 40,
+    "linkage_rate": 0.9546,
+    "failure_preservation": "2/2",
+    "current_status_guard": "2/2",
+    "provenance_separation": "2/2",
+    "remediation_verification": "2/2",
+    "comparison_kinds": 7,
+    "negative_detection": "5/5"
+  }
+}

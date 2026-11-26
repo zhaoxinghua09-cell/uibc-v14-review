@@ -1,0 +1,145 @@
+{
+  "schema": "uibc-history-checkpoints/1",
+  "checkpoints": [
+    {
+      "schema": "uibc-history-checkpoint/1",
+      "checkpoint_id": "CK-ALPHA-01",
+      "history_id": "HIST-ALPHA",
+      "height": 8,
+      "first_event": "EV-ALPHA-0001",
+      "last_event": "EV-ALPHA-0008",
+      "last_event_hash": "552c81701ac35852311c49ad7b98efc0994aef73afe6b3e9df82f61214cc3f42",
+      "event_hashes": [
+        "c49efcb4211d71584218790926251424c5bce9c2464c336ac361d580b88881b8",
+        "71513e6a6a809e7dafc2c57c3bdae645327deb52aaca50b8d227922aa37f1d20",
+        "a96ffa56181ba8812b7761a6c8fb0698462580d186cae93237d63d52203e3367",
+        "53f39830e87728d1629a9ce80dda0232475eb3e2950e67b4619299b526542ab9",
+        "8c9425b44dec8f0eba4b2488421f7218e7e704f19d7f05f256e63eb25907fa9f",
+        "d1b77f98fe316162c654859154cfb4c19ac40f6d1404c17383155cd329840b1a",
+        "5388d525438369ac526ad289981ac6a66a63bdfff6ef9ce4b0fb8f412c1d7a9a",
+        "552c81701ac35852311c49ad7b98efc0994aef73afe6b3e9df82f61214cc3f42"
+      ],
+      "merkle_root": "f5ccb4c4465e1e8df22edd387235c9c6d654ba64e7d968e5632ff88d0de4d628",
+      "previous_checkpoint_root": "0000000000000000000000000000000000000000000000000000000000000000",
+      "created_at": "2026-01-16T09:30:00Z",
+      "anchor": {
+        "type": "LOCAL_SYNTHETIC",
+        "external": false,
+        "ref": "anchor_receipt.json"
+      },
+      "checkpoint_hash": "a616f72603473298c1513119042c9053e5f76c8a82333edbb0e4629d0df4ac10"
+    },
+    {
+      "schema": "uibc-history-checkpoint/1",
+      "checkpoint_id": "CK-ALPHA-02",
+      "history_id": "HIST-ALPHA",
+      "height": 16,
+      "first_event": "EV-ALPHA-0009",
+      "last_event": "EV-ALPHA-0016",
+      "last_event_hash": "2f3b1e075fd47b0e3d17884e93ec6b476c12b364e0d8294f1278de1d22bad924",
+      "event_hashes": [
+        "ec064e282d3368b9938c9e5c434ed3a434d4c22b20a9548f4e9a4db5d543f368",
+        "4cbac85f344dd22c63bafbaec1ab651d0ee9cb6b8d43fd6e826729933438f321",
+        "80bfcbadf99aff6df9156db911bc87e1e92e3e97dafc714a4ffc555b757c7558",
+        "1999ac88114cfbcb7163b3f99c8a36860b6936dd5af30308905770656f960859",
+        "99574b12579f7c3faa244cb5c101a15138062a7b64b04bb01dfae28a21283168",
+        "d6cc554375ce3d8de3998872ca36078b9fbc6fc7acb22dd9b4a0092897ced8c1",
+        "359b08714e7211fa5b7eaeac8c7a30420f8fbbb70b8fb943f512f2121c534910",
+        "2f3b1e075fd47b0e3d17884e93ec6b476c12b364e0d8294f1278de1d22bad924"
+      ],
+      "merkle_root": "4a3ef23862383188043791dc7f8a122fd741ead44e2f30b9884278efb8922c6d",
+      "previous_checkpoint_root": "f5ccb4c4465e1e8df22edd387235c9c6d654ba64e7d968e5632ff88d0de4d628",
+      "created_at": "2026-08-01T09:00:00Z",
+      "anchor": {
+        "type": "LOCAL_SYNTHETIC",
+        "external": false,
+        "ref": "anchor_receipt.json"
+      },
+      "checkpoint_hash": "066866b9077106dbde8398e4f57d8dc6dd8d75dff71ebe8bfee5109a14dbf4a1"
+    },
+    {
+      "schema": "uibc-history-checkpoint/1",
+      "checkpoint_id": "CK-ALPHA-03",
+      "history_id": "HIST-ALPHA",
+      "height": 24,
+      "first_event": "EV-ALPHA-0017",
+      "last_event": "EV-ALPHA-0024",
+      "last_event_hash": "4011003c2c68883866ddd4b6f8b39d13649df5544053842e552e7a790ac5a6cf",
+      "event_hashes": [
+        "b384d033fa44978c64ed87bac681aff90bb5f89c3969dee858da52838025d38f",
+        "6628a7fdce8c3e3744abb25509ca3b91cf57fddc551fdb737d26fbb15f387ad9",
+        "afb13e2659c253c45461326c89565faa6fbf837b2408c68c89640ea3e78c35fa",
+        "55ff2fc4857ef857dc7d1fab8e47640f76d8e745b14380e30be588649ed45b25",
+        "a5a061e97ad148789d62bd7be0a62c8cbbc6528c163b6261485dcc5bea56b547",
+        "f1773cc3f017bdcce1cd3e3652fd02563cbefacdc5a204469f3aa12692dfe365",
+        "188075c0a5e65ea5b9e273ae747fd3e3319b77209afe11b6630570436e58a4d3",
+        "4011003c2c68883866ddd4b6f8b39d13649df5544053842e552e7a790ac5a6cf"
+      ],
+      "merkle_root": "2057378bb8546d342c45e6b457723da8b88e96d96573d5219b893c1640964f5d",
+      "previous_checkpoint_root": "4a3ef23862383188043791dc7f8a122fd741ead44e2f30b9884278efb8922c6d",
+      "created_at": "2026-10-15T09:00:00Z",
+      "anchor": {
+        "type": "LOCAL_SYNTHETIC",
+        "external": false,
+        "ref": "anchor_receipt.json"
+      },
+      "checkpoint_hash": "3de704ccd981659407286594ce5191306651854b11724eda69d57c14c73849a6"
+    },
+    {
+      "schema": "uibc-history-checkpoint/1",
+      "checkpoint_id": "CK-ALPHA-04",
+      "history_id": "HIST-ALPHA",
+      "height": 32,
+      "first_event": "EV-ALPHA-0025",
+      "last_event": "EV-ALPHA-0032",
+      "last_event_hash": "0086eb6261b642dfb54c8eb7dfaa0878274a22b0ba606e248edc508f9dc45bf1",
+      "event_hashes": [
+        "878159fbc56464367c4457c2d9a0acbf74f41c77a1a48324f9842ca6d6f0ee95",
+        "81301be66d462d042a105c3be7e63600bf3c932500a03c069aa60cf459a643f0",
+        "db406dfde83552018a75925553cb39b726ae9fab63e3fecf553c9960d14f516f",
+        "4f90abc3ed4ac694ebd5265ced319d4c666fa1f0af135976c5fa2e9300925aff",
+        "448f782e8829efd5c9f6406eaa6a5afe7266ea40cf8b8d0c158fff394c7467f8",
+        "910a8d6afb0d26a8302e6e96d4be2c48d5b1bc88b1c8847965dd8ee7543fda13",
+        "4ea56c10525c8b659c4df02873d83604201282e609a0e433e32782b8bc49d94c",
+        "0086eb6261b642dfb54c8eb7dfaa0878274a22b0ba606e248edc508f9dc45bf1"
+      ],
+      "merkle_root": "9a36a7c1107f706e784f7efde8cbbb41a0c605d774940b65e45c4e8814a97dd0",
+      "previous_checkpoint_root": "2057378bb8546d342c45e6b457723da8b88e96d96573d5219b893c1640964f5d",
+      "created_at": "2026-11-22T09:00:00Z",
+      "anchor": {
+        "type": "LOCAL_SYNTHETIC",
+        "external": false,
+        "ref": "anchor_receipt.json"
+      },
+      "checkpoint_hash": "85ef7664565df7c930f5fc911c7311310876aefac5901685b3f59d31425ac616"
+    },
+    {
+      "schema": "uibc-history-checkpoint/1",
+      "checkpoint_id": "CK-BETA-01",
+      "history_id": "HIST-BETA",
+      "height": 8,
+      "first_event": "EV-BETA-0001",
+      "last_event": "EV-BETA-0008",
+      "last_event_hash": "d794a065bddaabd987de194494e15604c89eab6fb72b9c3e1a45ab2bda96ae1e",
+      "event_hashes": [
+        "2bfdf293c4230cd0cf936798a89b9a657e8f5832b94e6f1ef67fbfe939a7dd20",
+        "3de4be42814c307db6584a392e1b07a050cd600a1129e25d45d3660049170685",
+        "cad80bb3ac5250e67adc78b815fd0212e0d03aa4bc1121a1064d54aa9b792608",
+        "d1bfae2484d5a0e5b88afd847a30871348278f685744c64335d65eacc4b5ee6e",
+        "dff8420713e981f1ec3f6d1af2f85b8ff8a510edf9d9b54d46089ccf75c64f96",
+        "a9561e94c80124b5fdefdd88281bc0329534d1a93b5a4737b0bee0cd718efe02",
+        "e499913ce73268cd0256dab06ad6719c66b3a6179deca685cf6add8d46acc490",
+        "d794a065bddaabd987de194494e15604c89eab6fb72b9c3e1a45ab2bda96ae1e"
+      ],
+      "merkle_root": "8c452da3c59bcc008d7beed13928d39a4967bcfcbe0deee6f120e6aabec9393d",
+      "previous_checkpoint_root": "0000000000000000000000000000000000000000000000000000000000000000",
+      "created_at": "2026-09-01T00:00:00Z",
+      "anchor": {
+        "type": "LOCAL_SYNTHETIC",
+        "external": false,
+        "ref": "anchor_receipt.json"
+      },
+      "checkpoint_hash": "6bc8a4659b28a0aff147721f97569e264f1d38857f6d8d701022ec7bd8bf8352"
+    }
+  ]
+}

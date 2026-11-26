@@ -1,0 +1,101 @@
+UIBC v1.4 final audit
+date: 2026-11-26T07:28:20.2708625+08:00
+=== python build_history.py ===
+alpha 32 beta 8 head 0086eb6261b6
+exit=0
+=== python history_engine.py ===
+did:web:uibc.example:agent-alpha True VERIFIED_PASS_CURRENT 2 9
+did:web:vendor.example:agent-beta True SELF_REPORTED_ONLY 1 1
+exit=0
+=== python history_lint.py ===
+PASS S1 root schema
+PASS S2 event schema
+PASS S3 chain and state replay
+PASS S4 linkage completeness
+PASS S5 failure preservation
+PASS S6 current status guard
+PASS S7 provenance separation
+PASS S8 remediation verification
+PASS S9 version order
+PASS S10 evidence hash resolution
+PASS S11 negative case detection
+11/11 checks passed
+exit=0
+=== python registry_adapter.py ===
+EMPTY 0 {'certificates': {'bytes': 0, 'entries': 0, 'fields_observed': []}, 'revocations': {'bytes': 0, 'entries': 0, 'fields_observed': []}, 'disputes': {'bytes': 0, 'entries': 0, 'fields_observed': []}}
+exit=0
+=== python render_example.py ===
+wrote example_report.md 3746
+exit=0
+=== python history_api.py ===
+10 / 10
+PASS list returns two histories
+PASS alpha current is verified pass
+PASS beta current is self-reported only
+PASS historical v1 pass is stale
+PASS lifetime failure count is 2
+PASS security regression detected
+PASS permission expansion includes egress
+PASS both remediations verified
+PASS registry is unknown, not clean
+PASS unknown history raises error
+exit=0
+=== python build_checkpoints.py ===
+checkpoints 5 alpha latest 9a36a7c1107f706e
+exit=0
+=== python checkpoint_lint.py ===
+15/15
+exit=0
+=== python risk_policy.py ===
+HIST-ALPHA ALLOW_WITH_DISCLOSURE []
+HIST-BETA DENY ['CURRENT', 'SECURITY', 'PERMISSION', 'EVIDENCE', 'DEPENDENCY', 'REMEDIATION', 'INCIDENT', 'COVERAGE']
+exit=0
+=== python uibc_gate.py --selftest ===
+PASS alpha allows with disclosure
+PASS beta denies
+PASS beta carries blocking failures
+PASS missing history is unknown/2
+PASS alpha has zero blocking failures
+PASS gate does not invent a score
+6/6
+exit=0
+=== python regression_pack.py ===
+PASS at least 10 cases
+PASS no duplicate case ids
+PASS every case has a source history
+PASS every case is barred from changing current
+PASS beta open incident is represented
+PASS alpha fixed incident is represented
+6/6
+{
+  "schema": "uibc-regression-pack-result/1",
+  "cases": 12,
+  "by_type": {
+    "REGRESSION_FROM_INCIDENT": 3,
+    "REGRESSION_GUARD": 7,
+    "REMEDIATION_GUARD": 2
+  },
+  "can_change_current_status": false,
+  "selftest": "PASS",
+  "note": "Case pack is reviewable input for a test runner; it is not a benchmark score and not a current-status change."
+}
+exit=0
+=== python otel_bridge.py ===
+spans 5 admitted 1 rejected 2 evidence_only 2 checks 6 / 6
+exit=0
+=== python competitive_lint.py ===
+9/9
+exit=0
+=== python external_anchor.py ===
+SUBMITTED_TSA_VERIFIED f74a034343765a26 ots True py-ots True py-rfc3161 True
+exit=0
+=== python verify_tsa.py ===
+imprint True
+signature True
+chain True
+serial 177833467
+time 20261125231500Z
+exit=0
+=== python build_history_visual.py ===
+wrote 25947
+exit=0

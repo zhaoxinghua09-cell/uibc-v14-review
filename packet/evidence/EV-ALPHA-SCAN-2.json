@@ -1,0 +1,1 @@
+{"findings":2,"highest":"HIGH","items":["CVE-2024-35195 in requests 2.31.0","egress:any without destination allowlist"],"kind":"security-scan"}

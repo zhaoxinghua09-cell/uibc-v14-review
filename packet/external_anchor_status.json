@@ -1,0 +1,74 @@
+{
+  "schema": "uibc-external-anchor-status/1",
+  "status": "SUBMITTED_TSA_VERIFIED",
+  "submitted": true,
+  "external_anchor": true,
+  "external_anchor_final": true,
+  "anchor_type": "RFC3161_TSA",
+  "consent_required": true,
+  "consent_flag": "UIBC_EXTERNAL_ANCHOR_CONSENT",
+  "consent_present": false,
+  "target_file": "anchor_target.txt",
+  "target_sha256": "f74a034343765a2691e76044ab58097812f5a56f2a276ecf23dbea243e30d4f9",
+  "checkpoints": 5,
+  "tools": {
+    "ots_cli": true,
+    "python_opentimestamps": true,
+    "python_rfc3161ng": true,
+    "requests": true
+  },
+  "supported_modes": [
+    "OpenTimestamps calendar",
+    "RFC 3161 TSA",
+    "Rekor transparency log"
+  ],
+  "reason": "A TSA receipt exists and is locally verified; OTS calendars returned no receipt and are not claimed.",
+  "receipts": {
+    "tsa": true,
+    "ots": false
+  },
+  "tsa": {
+    "submitted": true,
+    "endpoint": "https://freetsa.org/tsr",
+    "attempts": [],
+    "receipt": "anchor_target.txt.tsr",
+    "serial_number": 177833467,
+    "timestamp": "20261125231500Z",
+    "state": "TSA_VERIFIED",
+    "note": "Token stored. Independent verification requires the TSA certificate chain and openssl ts -verify or equivalent.",
+    "verified": true,
+    "imprint_ok": true,
+    "signature_ok": true,
+    "chain_ok": true,
+    "verification": "rfc3161ng + cryptography; message imprint SHA-256, CMS signature, direct issuer check against freetsa_cacert.pem"
+  },
+  "ots": {
+    "submitted": false,
+    "calendars_merged": 0,
+    "attempts": [
+      {
+        "url": "https://a.pool.opentimestamps.org",
+        "ok": false,
+        "error": "CommitmentNotFoundError: 'Not found_'"
+      },
+      {
+        "url": "https://b.pool.opentimestamps.org",
+        "ok": false,
+        "error": "CommitmentNotFoundError: 'Not found_'"
+      },
+      {
+        "url": "https://a.pool.eternitywall.com",
+        "ok": false,
+        "error": "CommitmentNotFoundError: 'Not found'"
+      },
+      {
+        "url": "https://ots.btc.catallaxy.com",
+        "ok": false,
+        "error": "CommitmentNotFoundError: 'Not found'"
+      }
+    ],
+    "state": "NO_CALENDAR_RESPONSE"
+  },
+  "next_step": "If TSA is verified, store anchor_target.txt.tsr and freetsa_cacert.pem with the report. OTS still needs a working calendar and Bitcoin confirmation.",
+  "disclosure": "TSA receipt present and locally verified; no OTS proof is claimed."
+}
