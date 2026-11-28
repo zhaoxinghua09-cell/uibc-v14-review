@@ -1,0 +1,861 @@
+{
+  "schema": "uibc-links-probe/2",
+  "sources": [
+    "competitive_research.md",
+    "competitive_research.json"
+  ],
+  "user_agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0 Safari/537.36",
+  "summary": {
+    "checked": 66,
+    "ok": 66,
+    "fail": 0
+  },
+  "results": [
+    {
+      "url": "https://arize.com/docs/ax/machine-learning/machine-learning/how-to-ml/feature-store-monitoring",
+      "sources": [
+        "competitive_research.md",
+        "competitive_research.json"
+      ],
+      "checked_at": "2026-11-28T09:34:00.902687+08:00",
+      "status": 200,
+      "bytes": 200000,
+      "ok": true,
+      "note": "",
+      "attempts": 1
+    },
+    {
+      "url": "https://arize.com/resources/llm-and-agent-evaluation-platforms/",
+      "sources": [
+        "competitive_research.md",
+        "competitive_research.json"
+      ],
+      "checked_at": "2026-11-28T09:34:02.854529+08:00",
+      "status": 200,
+      "bytes": 200000,
+      "ok": true,
+      "note": "",
+      "attempts": 1
+    },
+    {
+      "url": "https://aws.amazon.com/bedrock/agentcore/faqs/",
+      "sources": [
+        "competitive_research.json"
+      ],
+      "checked_at": "2026-11-28T09:34:04.164304+08:00",
+      "status": 200,
+      "bytes": 200000,
+      "ok": true,
+      "note": "",
+      "attempts": 1
+    },
+    {
+      "url": "https://datatracker.ietf.org/doc/html/draft-pei-opsawg-agentops-observability-00",
+      "sources": [
+        "competitive_research.json"
+      ],
+      "checked_at": "2026-11-28T09:34:04.696597+08:00",
+      "status": 200,
+      "bytes": 109727,
+      "ok": true,
+      "note": "",
+      "attempts": 1
+    },
+    {
+      "url": "https://docs.agentops.ai/",
+      "sources": [
+        "competitive_research.json"
+      ],
+      "checked_at": "2026-11-28T09:34:05.769651+08:00",
+      "status": 200,
+      "bytes": 200000,
+      "ok": true,
+      "note": "",
+      "attempts": 1
+    },
+    {
+      "url": "https://docs.arthur.ai/changelog",
+      "sources": [
+        "competitive_research.json"
+      ],
+      "checked_at": "2026-11-28T09:34:07.413104+08:00",
+      "status": 200,
+      "bytes": 161492,
+      "ok": true,
+      "note": "",
+      "attempts": 1
+    },
+    {
+      "url": "https://docs.arthur.ai/docs/overview",
+      "sources": [
+        "competitive_research.json"
+      ],
+      "checked_at": "2026-11-28T09:34:08.973559+08:00",
+      "status": 200,
+      "bytes": 200000,
+      "ok": true,
+      "note": "",
+      "attempts": 1
+    },
+    {
+      "url": "https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/observability.html",
+      "sources": [
+        "competitive_research.json"
+      ],
+      "checked_at": "2026-11-28T09:34:10.910738+08:00",
+      "status": 200,
+      "bytes": 15830,
+      "ok": true,
+      "note": "",
+      "attempts": 1
+    },
+    {
+      "url": "https://docs.datadoghq.com/llm_observability.md",
+      "sources": [
+        "competitive_research.json"
+      ],
+      "checked_at": "2026-11-28T09:34:11.288689+08:00",
+      "status": 200,
+      "bytes": 10667,
+      "ok": true,
+      "note": "",
+      "attempts": 1
+    },
+    {
+      "url": "https://docs.datadoghq.com/llm_observability/investigate.md",
+      "sources": [
+        "competitive_research.json"
+      ],
+      "checked_at": "2026-11-28T09:34:11.633992+08:00",
+      "status": 200,
+      "bytes": 9706,
+      "ok": true,
+      "note": "",
+      "attempts": 1
+    },
+    {
+      "url": "https://docs.evidentlyai.com/",
+      "sources": [
+        "competitive_research.md",
+        "competitive_research.md",
+        "competitive_research.json",
+        "competitive_research.json"
+      ],
+      "checked_at": "2026-11-28T09:34:12.366604+08:00",
+      "status": 200,
+      "bytes": 136082,
+      "ok": true,
+      "note": "",
+      "attempts": 1
+    },
+    {
+      "url": "https://docs.fiddler.ai/developers/",
+      "sources": [
+        "competitive_research.json"
+      ],
+      "checked_at": "2026-11-28T09:34:13.763093+08:00",
+      "status": 200,
+      "bytes": 200000,
+      "ok": true,
+      "note": "",
+      "attempts": 1
+    },
+    {
+      "url": "https://docs.galileo.ai/release-notes",
+      "sources": [
+        "competitive_research.md",
+        "competitive_research.json"
+      ],
+      "checked_at": "2026-11-28T09:34:16.47011+08:00",
+      "status": 200,
+      "bytes": 200000,
+      "ok": true,
+      "note": "",
+      "attempts": 1
+    },
+    {
+      "url": "https://docs.giskard.ai/",
+      "sources": [
+        "competitive_research.md",
+        "competitive_research.md",
+        "competitive_research.json",
+        "competitive_research.json"
+      ],
+      "checked_at": "2026-11-28T09:34:17.350708+08:00",
+      "status": 200,
+      "bytes": 63938,
+      "ok": true,
+      "note": "",
+      "attempts": 1
+    },
+    {
+      "url": "https://docs.langchain.com/langsmith/evaluation",
+      "sources": [
+        "competitive_research.md",
+        "competitive_research.json"
+      ],
+      "checked_at": "2026-11-28T09:34:18.942117+08:00",
+      "status": 200,
+      "bytes": 200000,
+      "ok": true,
+      "note": "",
+      "attempts": 1
+    },
+    {
+      "url": "https://docs.newrelic.com/docs/ai-monitoring/intro-to-ai-monitoring/",
+      "sources": [
+        "competitive_research.md",
+        "competitive_research.json"
+      ],
+      "checked_at": "2026-11-28T09:34:20.239115+08:00",
+      "status": 200,
+      "bytes": 200000,
+      "ok": true,
+      "note": "",
+      "attempts": 1
+    },
+    {
+      "url": "https://docs.patronus.ai/docs/evaluator-reference-guide",
+      "sources": [
+        "competitive_research.json"
+      ],
+      "checked_at": "2026-11-28T09:34:21.75921+08:00",
+      "status": 200,
+      "bytes": 25470,
+      "ok": true,
+      "note": "",
+      "attempts": 1
+    },
+    {
+      "url": "https://docs.patronus.ai/docs/hallucination-detection",
+      "sources": [
+        "competitive_research.json"
+      ],
+      "checked_at": "2026-11-28T09:34:23.810079+08:00",
+      "status": 200,
+      "bytes": 26356,
+      "ok": true,
+      "note": "",
+      "attempts": 1
+    },
+    {
+      "url": "https://docs.smith.langchain.com/evaluation/concepts",
+      "sources": [
+        "competitive_research.json"
+      ],
+      "checked_at": "2026-11-28T09:34:25.633037+08:00",
+      "status": 200,
+      "bytes": 200000,
+      "ok": true,
+      "note": "",
+      "attempts": 1
+    },
+    {
+      "url": "https://docs.smith.langchain.com/evaluation/how_to_guides/compare_experiment_results",
+      "sources": [
+        "competitive_research.md",
+        "competitive_research.json"
+      ],
+      "checked_at": "2026-11-28T09:34:27.351007+08:00",
+      "status": 200,
+      "bytes": 200000,
+      "ok": true,
+      "note": "",
+      "attempts": 1
+    },
+    {
+      "url": "https://docs.vellum.ai/",
+      "sources": [
+        "competitive_research.md",
+        "competitive_research.json"
+      ],
+      "checked_at": "2026-11-28T09:34:28.85343+08:00",
+      "status": 200,
+      "bytes": 157343,
+      "ok": true,
+      "note": "",
+      "attempts": 1
+    },
+    {
+      "url": "https://docs.wandb.ai/weave/cookbooks/leaderboard_quickstart",
+      "sources": [
+        "competitive_research.md",
+        "competitive_research.json"
+      ],
+      "checked_at": "2026-11-28T09:34:31.02115+08:00",
+      "status": 200,
+      "bytes": 200000,
+      "ok": true,
+      "note": "",
+      "attempts": 1
+    },
+    {
+      "url": "https://galileo.ai/blog/agentic-development-lifecycle",
+      "sources": [
+        "competitive_research.json"
+      ],
+      "checked_at": "2026-11-28T09:34:42.191802+08:00",
+      "status": 200,
+      "bytes": 200000,
+      "ok": true,
+      "note": "",
+      "attempts": 1
+    },
+    {
+      "url": "https://galileo.ai/learn/test-ai-agents",
+      "sources": [
+        "competitive_research.md",
+        "competitive_research.json"
+      ],
+      "checked_at": "2026-11-28T09:34:44.688849+08:00",
+      "status": 200,
+      "bytes": 43565,
+      "ok": true,
+      "note": "ok on attempt 2",
+      "attempts": 2
+    },
+    {
+      "url": "https://inspect.aisi.org.uk/scoring-workflow.html",
+      "sources": [
+        "competitive_research.md",
+        "competitive_research.json"
+      ],
+      "checked_at": "2026-11-28T09:34:47.495749+08:00",
+      "status": 200,
+      "bytes": 74774,
+      "ok": true,
+      "note": "",
+      "attempts": 1
+    },
+    {
+      "url": "https://inspect.aisi.org.uk/tutorial.html",
+      "sources": [
+        "competitive_research.md",
+        "competitive_research.json"
+      ],
+      "checked_at": "2026-11-28T09:34:48.652034+08:00",
+      "status": 200,
+      "bytes": 139022,
+      "ok": true,
+      "note": "",
+      "attempts": 1
+    },
+    {
+      "url": "https://langfuse.com/docs/evaluation/experiments/experiments-via-sdk",
+      "sources": [
+        "competitive_research.md",
+        "competitive_research.json"
+      ],
+      "checked_at": "2026-11-28T09:34:49.632693+08:00",
+      "status": 200,
+      "bytes": 200000,
+      "ok": true,
+      "note": "",
+      "attempts": 1
+    },
+    {
+      "url": "https://langfuse.com/resources/engineering/golden-dataset-evaluation",
+      "sources": [
+        "competitive_research.md",
+        "competitive_research.json"
+      ],
+      "checked_at": "2026-11-28T09:34:50.486362+08:00",
+      "status": 200,
+      "bytes": 200000,
+      "ok": true,
+      "note": "",
+      "attempts": 1
+    },
+    {
+      "url": "https://learn.microsoft.com/bg-bg/azure/foundry/concepts/observability",
+      "sources": [
+        "competitive_research.md",
+        "competitive_research.json"
+      ],
+      "checked_at": "2026-11-28T09:34:51.326067+08:00",
+      "status": 200,
+      "bytes": 61776,
+      "ok": true,
+      "note": "",
+      "attempts": 1
+    },
+    {
+      "url": "https://learn.microsoft.com/en-ca/entra/agent-id/what-is-agent-id-platform",
+      "sources": [
+        "competitive_research.md",
+        "competitive_research.json"
+      ],
+      "checked_at": "2026-11-28T09:34:52.65093+08:00",
+      "status": 200,
+      "bytes": 54322,
+      "ok": true,
+      "note": "",
+      "attempts": 1
+    },
+    {
+      "url": "https://learn.microsoft.com/en-us/azure/foundry/observability/how-to/how-to-monitor-agents-dashboard",
+      "sources": [
+        "competitive_research.md",
+        "competitive_research.json"
+      ],
+      "checked_at": "2026-11-28T09:34:53.811096+08:00",
+      "status": 200,
+      "bytes": 57180,
+      "ok": true,
+      "note": "",
+      "attempts": 1
+    },
+    {
+      "url": "https://logfire.pydantic.dev/docs/why-logfire/",
+      "sources": [
+        "competitive_research.md",
+        "competitive_research.json"
+      ],
+      "checked_at": "2026-11-28T09:34:54.858412+08:00",
+      "status": 200,
+      "bytes": 170381,
+      "ok": true,
+      "note": "",
+      "attempts": 1
+    },
+    {
+      "url": "https://mlflow.github.io/mlflow-website/docs/latest/genai/tracing/prod-tracing/",
+      "sources": [
+        "competitive_research.md",
+        "competitive_research.json"
+      ],
+      "checked_at": "2026-11-28T09:35:03.600575+08:00",
+      "status": 200,
+      "bytes": 102042,
+      "ok": true,
+      "note": "",
+      "attempts": 1
+    },
+    {
+      "url": "https://newrelic.com/platform/ai-monitoring",
+      "sources": [
+        "competitive_research.json"
+      ],
+      "checked_at": "2026-11-28T09:35:04.36556+08:00",
+      "status": 200,
+      "bytes": 200000,
+      "ok": true,
+      "note": "",
+      "attempts": 1
+    },
+    {
+      "url": "https://nvlpubs.nist.gov/nistpubs/ai/NIST.AI.100-1.pdf",
+      "sources": [
+        "competitive_research.md",
+        "competitive_research.json"
+      ],
+      "checked_at": "2026-11-28T09:35:06.291659+08:00",
+      "status": 200,
+      "bytes": 200000,
+      "ok": true,
+      "note": "",
+      "attempts": 1
+    },
+    {
+      "url": "https://nvlpubs.nist.gov/nistpubs/ai/NIST.AI.600-1.pdf",
+      "sources": [
+        "competitive_research.md",
+        "competitive_research.json"
+      ],
+      "checked_at": "2026-11-28T09:35:08.2301+08:00",
+      "status": 200,
+      "bytes": 200000,
+      "ok": true,
+      "note": "",
+      "attempts": 1
+    },
+    {
+      "url": "https://opentelemetry.io/blog/2026/agent-harness-genai-instrumentation/",
+      "sources": [
+        "competitive_research.md",
+        "competitive_research.json"
+      ],
+      "checked_at": "2026-11-28T09:35:10.141022+08:00",
+      "status": 200,
+      "bytes": 195895,
+      "ok": true,
+      "note": "",
+      "attempts": 1
+    },
+    {
+      "url": "https://owasp.org/www-project-agentic-skills-top-10/ast09",
+      "sources": [
+        "competitive_research.md",
+        "competitive_research.json"
+      ],
+      "checked_at": "2026-11-28T09:35:11.177063+08:00",
+      "status": 200,
+      "bytes": 96137,
+      "ok": true,
+      "note": "",
+      "attempts": 1
+    },
+    {
+      "url": "https://predictionguard.com/blog/owasp-agentic-ai-risks-security-architects-should-review",
+      "sources": [
+        "competitive_research.md",
+        "competitive_research.json"
+      ],
+      "checked_at": "2026-11-28T09:35:12.482387+08:00",
+      "status": 200,
+      "bytes": 107278,
+      "ok": true,
+      "note": "",
+      "attempts": 1
+    },
+    {
+      "url": "https://pypi.org/project/deepeval/",
+      "sources": [
+        "competitive_research.md",
+        "competitive_research.md",
+        "competitive_research.json",
+        "competitive_research.json"
+      ],
+      "checked_at": "2026-11-28T09:35:13.792741+08:00",
+      "status": 200,
+      "bytes": 3038,
+      "ok": true,
+      "note": "",
+      "attempts": 1
+    },
+    {
+      "url": "https://pypi.org/project/google-cloud-aiplatform/",
+      "sources": [
+        "competitive_research.json",
+        "competitive_research.json"
+      ],
+      "checked_at": "2026-11-28T09:35:14.458845+08:00",
+      "status": 200,
+      "bytes": 3038,
+      "ok": true,
+      "note": "",
+      "attempts": 1
+    },
+    {
+      "url": "https://pypi.org/project/langkit/",
+      "sources": [
+        "competitive_research.md",
+        "competitive_research.json"
+      ],
+      "checked_at": "2026-11-28T09:35:15.058516+08:00",
+      "status": 200,
+      "bytes": 3038,
+      "ok": true,
+      "note": "",
+      "attempts": 1
+    },
+    {
+      "url": "https://pypi.org/project/langwatch/",
+      "sources": [
+        "competitive_research.json",
+        "competitive_research.json",
+        "competitive_research.json"
+      ],
+      "checked_at": "2026-11-28T09:35:15.859538+08:00",
+      "status": 200,
+      "bytes": 3038,
+      "ok": true,
+      "note": "",
+      "attempts": 1
+    },
+    {
+      "url": "https://pypi.org/project/opik/2.2.92/",
+      "sources": [
+        "competitive_research.json"
+      ],
+      "checked_at": "2026-11-28T09:35:16.372859+08:00",
+      "status": 200,
+      "bytes": 3038,
+      "ok": true,
+      "note": "",
+      "attempts": 1
+    },
+    {
+      "url": "https://pypi.org/project/promptfoo/",
+      "sources": [
+        "competitive_research.md",
+        "competitive_research.md",
+        "competitive_research.md",
+        "competitive_research.json",
+        "competitive_research.json",
+        "competitive_research.json"
+      ],
+      "checked_at": "2026-11-28T09:35:17.064125+08:00",
+      "status": 200,
+      "bytes": 3038,
+      "ok": true,
+      "note": "",
+      "attempts": 1
+    },
+    {
+      "url": "https://pypi.org/project/whylogs/",
+      "sources": [
+        "competitive_research.md",
+        "competitive_research.json"
+      ],
+      "checked_at": "2026-11-28T09:35:17.688523+08:00",
+      "status": 200,
+      "bytes": 3038,
+      "ok": true,
+      "note": "",
+      "attempts": 1
+    },
+    {
+      "url": "https://site.wandb.ai/evaluations",
+      "sources": [
+        "competitive_research.md",
+        "competitive_research.json"
+      ],
+      "checked_at": "2026-11-28T09:35:18.247807+08:00",
+      "status": 200,
+      "bytes": 200000,
+      "ok": true,
+      "note": "",
+      "attempts": 1
+    },
+    {
+      "url": "https://www.arize.com/docs/phoenix",
+      "sources": [
+        "competitive_research.md",
+        "competitive_research.json"
+      ],
+      "checked_at": "2026-11-28T09:35:22.106894+08:00",
+      "status": 200,
+      "bytes": 200000,
+      "ok": true,
+      "note": "",
+      "attempts": 1
+    },
+    {
+      "url": "https://www.arthur.ai/platform",
+      "sources": [
+        "competitive_research.json"
+      ],
+      "checked_at": "2026-11-28T09:35:24.309904+08:00",
+      "status": 200,
+      "bytes": 141108,
+      "ok": true,
+      "note": "",
+      "attempts": 1
+    },
+    {
+      "url": "https://www.braintrust.dev/articles/braintrust-cli-pro-tips",
+      "sources": [
+        "competitive_research.json"
+      ],
+      "checked_at": "2026-11-28T09:35:25.297835+08:00",
+      "status": 200,
+      "bytes": 200000,
+      "ok": true,
+      "note": "",
+      "attempts": 1
+    },
+    {
+      "url": "https://www.braintrust.dev/articles/llm-eval-pipeline-github-actions",
+      "sources": [
+        "competitive_research.md",
+        "competitive_research.json"
+      ],
+      "checked_at": "2026-11-28T09:35:27.144335+08:00",
+      "status": 200,
+      "bytes": 200000,
+      "ok": true,
+      "note": "",
+      "attempts": 1
+    },
+    {
+      "url": "https://www.braintrust.dev/articles/turn-llm-production-failures-into-regression-tests",
+      "sources": [
+        "competitive_research.md",
+        "competitive_research.json"
+      ],
+      "checked_at": "2026-11-28T09:35:29.476752+08:00",
+      "status": 200,
+      "bytes": 200000,
+      "ok": true,
+      "note": "",
+      "attempts": 1
+    },
+    {
+      "url": "https://www.comet-ml.com/docs/v2/api-and-sdk/llm-sdk/reference/comet_llm/",
+      "sources": [
+        "competitive_research.json"
+      ],
+      "checked_at": "2026-11-28T09:35:31.302149+08:00",
+      "status": 200,
+      "bytes": 475,
+      "ok": true,
+      "note": "",
+      "attempts": 1
+    },
+    {
+      "url": "https://www.credo.ai/product",
+      "sources": [
+        "competitive_research.md",
+        "competitive_research.json"
+      ],
+      "checked_at": "2026-11-28T09:35:33.233641+08:00",
+      "status": 200,
+      "bytes": 146308,
+      "ok": true,
+      "note": "",
+      "attempts": 1
+    },
+    {
+      "url": "https://www.credo.ai/solutions/artifacts",
+      "sources": [
+        "competitive_research.md",
+        "competitive_research.json"
+      ],
+      "checked_at": "2026-11-28T09:35:34.567999+08:00",
+      "status": 200,
+      "bytes": 137003,
+      "ok": true,
+      "note": "",
+      "attempts": 1
+    },
+    {
+      "url": "https://www.datadoghq.com/blog/using-evaluation-frameworks-with-agent-observability/",
+      "sources": [
+        "competitive_research.json"
+      ],
+      "checked_at": "2026-11-28T09:35:35.551841+08:00",
+      "status": 200,
+      "bytes": 200000,
+      "ok": true,
+      "note": "",
+      "attempts": 1
+    },
+    {
+      "url": "https://www.fiddler.ai/blog/agentic-ai-governance-production",
+      "sources": [
+        "competitive_research.json"
+      ],
+      "checked_at": "2026-11-28T09:35:36.0826+08:00",
+      "status": 200,
+      "bytes": 161359,
+      "ok": true,
+      "note": "",
+      "attempts": 1
+    },
+    {
+      "url": "https://www.fiddler.ai/control-plane",
+      "sources": [
+        "competitive_research.json"
+      ],
+      "checked_at": "2026-11-28T09:35:37.388481+08:00",
+      "status": 200,
+      "bytes": 169539,
+      "ok": true,
+      "note": "",
+      "attempts": 1
+    },
+    {
+      "url": "https://www.ibm.com/cn-zh/new/announcements/from-governance-policies-to-governance-proof-with-enforcement-tracking-for-watsonx-orchestrate",
+      "sources": [
+        "competitive_research.md",
+        "competitive_research.json"
+      ],
+      "checked_at": "2026-11-28T09:35:38.594405+08:00",
+      "status": 200,
+      "bytes": 117400,
+      "ok": true,
+      "note": "",
+      "attempts": 1
+    },
+    {
+      "url": "https://www.ibm.com/new/announcements/new-in-ibm-watsonx-governance-govern-ai-agents-as-you-build-expand-accountability-and-streamline-compliance",
+      "sources": [
+        "competitive_research.md",
+        "competitive_research.json"
+      ],
+      "checked_at": "2026-11-28T09:35:40.577837+08:00",
+      "status": 200,
+      "bytes": 117975,
+      "ok": true,
+      "note": "",
+      "attempts": 1
+    },
+    {
+      "url": "https://www.mlflow.org/docs/latest/genai/eval-monitor/",
+      "sources": [
+        "competitive_research.md",
+        "competitive_research.json"
+      ],
+      "checked_at": "2026-11-28T09:35:41.970876+08:00",
+      "status": 200,
+      "bytes": 62165,
+      "ok": true,
+      "note": "",
+      "attempts": 1
+    },
+    {
+      "url": "https://www.mlflow.org/docs/latest/genai/eval-monitor/running-evaluation/traces/",
+      "sources": [
+        "competitive_research.json"
+      ],
+      "checked_at": "2026-11-28T09:35:43.51396+08:00",
+      "status": 200,
+      "bytes": 140503,
+      "ok": true,
+      "note": "",
+      "attempts": 1
+    },
+    {
+      "url": "https://www.patronus.ai/old-home-2",
+      "sources": [
+        "competitive_research.json"
+      ],
+      "checked_at": "2026-11-28T09:35:54.309062+08:00",
+      "status": 200,
+      "bytes": 102330,
+      "ok": true,
+      "note": "",
+      "attempts": 1
+    },
+    {
+      "url": "https://www.traceloop.com/docs/openllmetry",
+      "sources": [
+        "competitive_research.md",
+        "competitive_research.json"
+      ],
+      "checked_at": "2026-11-28T09:35:56.216963+08:00",
+      "status": 200,
+      "bytes": 200000,
+      "ok": true,
+      "note": "",
+      "attempts": 1
+    },
+    {
+      "url": "https://www.trulens.org/?lang=ja",
+      "sources": [
+        "competitive_research.json"
+      ],
+      "checked_at": "2026-11-28T09:35:57.926436+08:00",
+      "status": 200,
+      "bytes": 132043,
+      "ok": true,
+      "note": "",
+      "attempts": 1
+    },
+    {
+      "url": "https://www.trulens.org/component_guides/evaluation/feedback_implementations/template_reference/",
+      "sources": [
+        "competitive_research.json"
+      ],
+      "checked_at": "2026-11-28T09:35:59.406806+08:00",
+      "status": 200,
+      "bytes": 200000,
+      "ok": true,
+      "note": "",
+      "attempts": 1
+    }
+  ],
+  "probed_at": "2026-11-28",
+  "source_recheck": "full re-run on DESKTOP-IGJBTUB 2026-11-28; 66/66"
+}

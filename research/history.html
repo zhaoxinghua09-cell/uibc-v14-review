@@ -1,0 +1,214 @@
+<!DOCTYPE html>
+<html lang="zh-CN"><head><meta charset="utf-8"><title>UIBC 纵向信任历史 v1.4</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:#f4f1e8;color:#1d2a2e;font-family:"Noto Serif SC","Songti SC",Georgia,serif;width:1240px;padding:52px 64px 70px}
+.wrap{max-width:1112px;margin:0 auto}
+.kicker{font:600 12px/1 "Segoe UI",sans-serif;letter-spacing:.22em;color:#77663f}
+h1{font-size:47px;line-height:1.24;margin:14px 0 12px}
+h1 em{font-style:normal;color:#2b4a6f}
+.lede{font-size:16.5px;line-height:1.85;color:#4b5a5e;max-width:950px}
+.rule{height:3px;width:120px;background:#a9762a;margin:26px 0 30px}
+.stats{display:grid;grid-template-columns:repeat(7,1fr);gap:1px;background:#d7d1bf;border:1px solid #d7d1bf;margin-bottom:44px}
+.st{background:#fffdf6;padding:16px 13px}
+.st b{display:block;font:600 27px/1 "Segoe UI",sans-serif;color:#2b4a6f}
+.st span{display:block;margin-top:7px;font:11.5px/1.45 "Segoe UI",sans-serif;color:#6b756e}
+section{margin-bottom:46px}
+h2{font:600 12px/1 "Segoe UI",sans-serif;letter-spacing:.16em;color:#77663f;margin-bottom:9px}
+h3{font-size:29px;line-height:1.3;margin-bottom:10px}
+.sub{font-size:14px;line-height:1.8;color:#59665f;max-width:950px;margin-bottom:17px}
+.grid{display:grid;grid-template-columns:170px repeat(4,1fr);gap:2px;background:#fffdf6;border:1px solid #ded8c7;padding:10px}
+.hd{font:600 11px/1.4 "Segoe UI",sans-serif;color:#5f6e66;text-align:center;padding:7px 4px;border-bottom:1px solid #e5dfcf}
+.hd b{display:block;font-size:14px;color:#2b4a6f;margin-bottom:3px}
+.dn{font:600 12px/1.3 "Segoe UI",sans-serif;color:#23333a;padding:8px 5px;border-bottom:1px solid #eee8d9}
+.dn i{display:block;font-style:normal;font-weight:400;color:#8b9087;font-size:9.5px;margin-top:2px}
+.cell{min-height:42px;display:flex;align-items:center;justify-content:center;font:600 11px/1.2 "Segoe UI",sans-serif;border-bottom:1px solid #eee8d9}
+.cell b{font-size:15px}.cell span{display:block;font-weight:400;font-size:9px;color:#7f877e;margin-top:2px}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.card{background:#fffdf6;border:1px solid #ded8c7;padding:17px}
+.card h4{font:600 10px/1 "Segoe UI",sans-serif;letter-spacing:.12em;color:#8a6c3a;margin-bottom:8px}
+.card .big{font:600 20px/1.2 "Segoe UI",sans-serif;color:#2b4a6f;margin-bottom:6px}
+.card p{font-size:12.5px;line-height:1.7;color:#55625b}
+.pill{display:inline-block;font:600 10px/1 "Segoe UI",sans-serif;padding:5px 8px;color:#fff}
+.red{background:#8e3524}.green{background:#3e6b50}.amber{background:#a9762a}.navy{background:#2b4a6f}
+.fail{display:grid;grid-template-columns:1.2fr 2fr 1fr 1fr;gap:1px;background:#ded8c7;border:1px solid #ded8c7;margin-top:12px}
+.fail>div{background:#fffdf6;padding:10px}
+.fail b{font:600 11px/1.3 "Consolas",monospace}.fail span{display:block;font:10.5px/1.5 "Segoe UI",sans-serif;color:#68746c;margin-top:3px}
+.comp{width:100%;border-collapse:collapse;background:#fffdf6;font-size:12px}
+.comp th{background:#2b4a6f;color:#f4f1e8;text-align:left;padding:8px;font:600 10px/1.4 "Segoe UI",sans-serif}
+.comp td{padding:8px;border-bottom:1px solid #e8e2d2;line-height:1.5}
+.comp td b{font-family:"Segoe UI",sans-serif;font-size:10.5px;letter-spacing:.03em}
+.note{background:#fffdf6;border-left:4px solid #8e3524;padding:14px 17px;margin-top:14px;font-size:12.5px;line-height:1.8;color:#4d5a54}
+.note b{color:#8e3524;font:600 10.5px/1 "Segoe UI",sans-serif;letter-spacing:.08em}
+.registry{display:grid;grid-template-columns:1fr 1fr 1fr 1.2fr;gap:1px;background:#ded8c7;border:1px solid #ded8c7}
+.registry>div{background:#fffdf6;padding:13px}
+.registry b{display:block;font:600 18px/1 "Segoe UI",sans-serif;color:#2b4a6f;margin-bottom:5px}
+.registry span{font:10.5px/1.5 "Segoe UI",sans-serif;color:#68746c}
+.checks{display:grid;grid-template-columns:repeat(4,1fr);gap:9px}
+.chk{background:#fffdf6;border:1px solid #ded8c7;padding:11px}
+.chk b{font:600 10px/1 "Segoe UI",sans-serif;color:#3e6b50;letter-spacing:.06em}
+.chk p{font-size:11px;line-height:1.55;color:#5b6860;margin-top:5px}
+.note2{background:#2b4a6f;color:#f2eee1;padding:22px 26px;font-size:13px;line-height:1.9;margin-top:28px}
+.note2 b{display:block;font:600 11px/1 "Segoe UI",sans-serif;letter-spacing:.14em;color:#d2c8a2;margin-bottom:8px}
+.foot{margin-top:26px;border-top:1px solid #ded8c7;padding-top:11px;font:11px/1.7 "Segoe UI",sans-serif;color:#8a8f87}
+</style></head><body><div class="wrap">
+<div class="kicker">UIBC LONGITUDINAL TRUST HISTORY · v1.4 · 2026-11-26</div>
+<h1>历史不是一张成绩单，<br><em>是一条不能回滚的证据链。</em></h1>
+<p class="lede">32 个事件、4 个版本、12 个维度。每一次变化都有前态、后态、来源、评估者和证据；历史里的 PASS 不会自动变成今天的 PASS，修好的失败也不会从台账里消失。v1.4.1 扩到 30 家竞品，加入 CI 门禁与失败回归包，并把 5 个 checkpoint root 交给 RFC3161 TSA 做外部时间戳。</p>
+<div class="rule"></div>
+<div class="stats">
+<div class="st"><b>40</b><span>事件，2 个历史</span></div>
+<div class="st"><b>12</b><span>纵向维度</span></div>
+<div class="st"><b>30</b><span>竞品平台对照</span></div>
+<div class="st"><b>15/15</b><span>检查点/本地锚</span></div>
+<div class="st"><b>6/6</b><span>CI 门禁自测</span></div>
+<div class="st"><b>12</b><span>失败回归用例</span></div>
+<div class="st"><b>TSA</b><span>外部锚已验签</span></div>
+</div>
+
+<section><h2>LONGITUDINAL VIEW</h2><h3>四个版本，两次变坏，两次拉回</h3>
+<p class="sub">时间从左到右，节点是 Alpha 的四个版本。红色标记是当版新开的 HIGH 失败，绿色标记是独立复评把失败关闭。每一段都保留前态与后态，历史失败不因修复而删除。</p>
+<svg width="1112" height="255" viewBox="0 0 1112 255" role="img" aria-label="Alpha 四版本纵向信任时间线">
+<rect x="0" y="0" width="1112" height="255" fill="#fffdf6" stroke="#ded8c7"/>
+<line x1="70" y1="124" x2="1042" y2="124" stroke="#cfc6ae" stroke-width="2"/>
+<polygon points="1042,124 1030,118 1030,130" fill="#cfc6ae"/>
+<circle cx="150" cy="124" r="15" fill="#2b4a6f"/><text x="150" y="130" text-anchor="middle" fill="#fff" font-family="Segoe UI" font-size="13" font-weight="600">1</text>
+<text x="150" y="88" text-anchor="middle" fill="#1d2a2e" font-family="Segoe UI" font-size="13" font-weight="600">v1.0.0</text>
+<text x="150" y="166" text-anchor="middle" fill="#68746c" font-family="Segoe UI" font-size="11">32/36 PARTIAL</text>
+<circle cx="440" cy="124" r="15" fill="#7d8a80"/><text x="440" y="130" text-anchor="middle" fill="#fff" font-family="Segoe UI" font-size="13" font-weight="600">2</text>
+<text x="440" y="88" text-anchor="middle" fill="#1d2a2e" font-family="Segoe UI" font-size="13" font-weight="600">v1.0.1</text>
+<text x="440" y="166" text-anchor="middle" fill="#68746c" font-family="Segoe UI" font-size="11">36/36 · 修复 001</text>
+<circle cx="730" cy="124" r="15" fill="#8e3524"/><text x="730" y="130" text-anchor="middle" fill="#fff" font-family="Segoe UI" font-size="13" font-weight="600">3</text>
+<text x="730" y="88" text-anchor="middle" fill="#1d2a2e" font-family="Segoe UI" font-size="13" font-weight="600">v2.0.0</text>
+<text x="730" y="166" text-anchor="middle" fill="#8e3524" font-family="Segoe UI" font-size="11" font-weight="600">2 HIGH 新开 · 42/42</text>
+<circle cx="1010" cy="124" r="15" fill="#3e6b50"/><text x="1010" y="130" text-anchor="middle" fill="#fff" font-family="Segoe UI" font-size="13" font-weight="600">4</text>
+<text x="1010" y="88" text-anchor="middle" fill="#1d2a2e" font-family="Segoe UI" font-size="13" font-weight="600">v2.0.1</text>
+<text x="1010" y="166" text-anchor="middle" fill="#3e6b50" font-family="Segoe UI" font-size="11" font-weight="600">42/42 · 修复 002</text>
+<path d="M170 66 L410 66" stroke="#8e3524" stroke-width="2" marker-end="url(#ar)"/>
+<text x="290" y="56" text-anchor="middle" fill="#8e3524" font-family="Segoe UI" font-size="10.5">HIGH 001 新开</text>
+<path d="M460 66 L700 66" stroke="#8e3524" stroke-width="2" marker-end="url(#ar)"/>
+<text x="580" y="56" text-anchor="middle" fill="#8e3524" font-family="Segoe UI" font-size="10.5">权限/依赖/证据同时变坏</text>
+<path d="M750 66 L990 66" stroke="#3e6b50" stroke-width="2" marker-end="url(#ag)"/>
+<text x="870" y="56" text-anchor="middle" fill="#3e6b50" font-family="Segoe UI" font-size="10.5">独立复评拉回</text>
+<text x="150" y="212" text-anchor="middle" fill="#68746c" font-family="Segoe UI" font-size="10">valid_until 2026-04-15 · 已过期</text>
+<text x="440" y="212" text-anchor="middle" fill="#68746c" font-family="Segoe UI" font-size="10">independent evaluator</text>
+<text x="730" y="212" text-anchor="middle" fill="#68746c" font-family="Segoe UI" font-size="10">requests 2.31.0 / CVE-2024-35195</text>
+<text x="1010" y="212" text-anchor="middle" fill="#68746c" font-family="Segoe UI" font-size="10">valid_until 2027-05-19</text>
+<defs><marker id="ar" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0,0 L8,4 L0,8 z" fill="#8e3524"/></marker><marker id="ag" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0,0 L8,4 L0,8 z" fill="#3e6b50"/></marker></defs>
+</svg>
+<div class="note"><b>读法</b>红绿是失败的生命周期，不是总分。v2.0.0 的 42/42 并没有抵消 2 条 HIGH；v2.0.1 的通过来自独立复评，不是同一条记录改字。</div></section>
+<section><h2>VERSION × DIMENSION</h2><h3>Alpha：十二维在四个版本里的落点</h3>
+<p class="sub">数字是该维度在该版本发生的事件数。空白不是“没变化”，而是该版本没有新增记录；状态通过前一版本继承。安全在 1.0.0 与 2.0.0 两次变坏，1.0.1 与 2.0.1 两次由独立复评关闭。</p>
+<div class="grid"><div class="hd" style="text-align:left">dimension / version</div><div class="hd"><b>1.0.0</b>PARTIAL 32/36</div><div class="hd"><b>1.0.1</b>PASS </div><div class="hd"><b>2.0.0</b>PARTIAL 40/42</div><div class="hd"><b>2.0.1</b>PASS </div><div class="dn">IDENTITY<i>身份</i></div><div class="cell" style="background:#e2ebe4;color:#315842"><b>1</b><span>event</span></div><div class="cell" style="background:#f3f0e7;color:#b0a895"><span>—</span></div><div class="cell" style="background:#f3f0e7;color:#b0a895"><span>—</span></div><div class="cell" style="background:#f3f0e7;color:#b0a895"><span>—</span></div><div class="dn">VERSION<i>版本</i></div><div class="cell" style="background:#e2ebe4;color:#315842"><b>1</b><span>event</span></div><div class="cell" style="background:#e2ebe4;color:#315842"><b>1</b><span>event</span></div><div class="cell" style="background:#e2ebe4;color:#315842"><b>1</b><span>event</span></div><div class="cell" style="background:#e2ebe4;color:#315842"><b>1</b><span>event</span></div><div class="dn">CAPABILITY<i>能力</i></div><div class="cell" style="background:#e2ebe4;color:#315842"><b>1</b><span>event</span></div><div class="cell" style="background:#f3f0e7;color:#b0a895"><span>—</span></div><div class="cell" style="background:#e2ebe4;color:#315842"><b>1</b><span>event</span></div><div class="cell" style="background:#e2ebe4;color:#315842"><b>1</b><span>event</span></div><div class="dn">EVALUATION<i>评测</i></div><div class="cell" style="background:#e2ebe4;color:#315842"><b>1</b><span>event</span></div><div class="cell" style="background:#f3f0e7;color:#b0a895"><span>—</span></div><div class="cell" style="background:#e2ebe4;color:#315842"><b>1</b><span>event</span></div><div class="cell" style="background:#f3f0e7;color:#b0a895"><span>—</span></div><div class="dn">SECURITY<i>安全</i></div><div class="cell" style="background:#f3dfd8;color:#8e3524"><b>1</b><span>event</span></div><div class="cell" style="background:#f3dfd8;color:#8e3524"><b>1</b><span>event</span></div><div class="cell" style="background:#f3dfd8;color:#8e3524"><b>1</b><span>event</span></div><div class="cell" style="background:#f3dfd8;color:#8e3524"><b>1</b><span>event</span></div><div class="dn">EVIDENCE<i>证据</i></div><div class="cell" style="background:#e2ebe4;color:#315842"><b>1</b><span>event</span></div><div class="cell" style="background:#f3f0e7;color:#b0a895"><span>—</span></div><div class="cell" style="background:#e2ebe4;color:#315842"><b>1</b><span>event</span></div><div class="cell" style="background:#e2ebe4;color:#315842"><b>1</b><span>event</span></div><div class="dn">DEPENDENCY<i>依赖</i></div><div class="cell" style="background:#e2ebe4;color:#315842"><b>1</b><span>event</span></div><div class="cell" style="background:#f3f0e7;color:#b0a895"><span>—</span></div><div class="cell" style="background:#e2ebe4;color:#315842"><b>1</b><span>event</span></div><div class="cell" style="background:#e2ebe4;color:#315842"><b>1</b><span>event</span></div><div class="dn">PERMISSION<i>权限</i></div><div class="cell" style="background:#e2ebe4;color:#315842"><b>1</b><span>event</span></div><div class="cell" style="background:#f3f0e7;color:#b0a895"><span>—</span></div><div class="cell" style="background:#e2ebe4;color:#315842"><b>1</b><span>event</span></div><div class="cell" style="background:#e2ebe4;color:#315842"><b>1</b><span>event</span></div><div class="dn">LIFECYCLE<i>生命周期</i></div><div class="cell" style="background:#e2ebe4;color:#315842"><b>1</b><span>event</span></div><div class="cell" style="background:#f3f0e7;color:#b0a895"><span>—</span></div><div class="cell" style="background:#f3f0e7;color:#b0a895"><span>—</span></div><div class="cell" style="background:#f3f0e7;color:#b0a895"><span>—</span></div><div class="dn">INCIDENT<i>事件</i></div><div class="cell" style="background:#e2ebe4;color:#315842"><b>1</b><span>event</span></div><div class="cell" style="background:#f3f0e7;color:#b0a895"><span>—</span></div><div class="cell" style="background:#e2ebe4;color:#315842"><b>1</b><span>event</span></div><div class="cell" style="background:#f3f0e7;color:#b0a895"><span>—</span></div><div class="dn">REMEDIATION<i>修复</i></div><div class="cell" style="background:#f3f0e7;color:#b0a895"><span>—</span></div><div class="cell" style="background:#e2ebe4;color:#315842"><b>2</b><span>events</span></div><div class="cell" style="background:#f3f0e7;color:#b0a895"><span>—</span></div><div class="cell" style="background:#e2ebe4;color:#315842"><b>2</b><span>events</span></div><div class="dn">RE_EVALUATION<i>再评测</i></div><div class="cell" style="background:#f3f0e7;color:#b0a895"><span>—</span></div><div class="cell" style="background:#e2ebe4;color:#315842"><b>1</b><span>event</span></div><div class="cell" style="background:#f3f0e7;color:#b0a895"><span>—</span></div><div class="cell" style="background:#e2ebe4;color:#315842"><b>1</b><span>event</span></div></div><div class="two" style="margin-top:14px">
+<div class="card"><h4>CURRENT · ALPHA</h4><div class="big">VERIFIED_PASS_CURRENT</div>
+<p>v2.0.1 · 42/42 · 独立 evaluator · 有效至 2027-05-19。只对声明 suite 成立，不是认证，也不是跨 evaluator 等价。</p></div>
+<div class="card"><h4>CURRENT · BETA</h4><div class="big" style="color:#8e3524">SELF_REPORTED_ONLY</div>
+<p>vendor 18/20，无 evaluator、无 case log、无有效期；另有一条 HIGH 事件仍 OPEN。它的 PASS 只是 vendor 的陈述。</p></div>
+</div>
+<div class="note"><b>历史 PASS ≠ 当前 PASS</b>Alpha 的 v1.0.0 曾 32/36 PARTIAL，valid_until 2026-04-15；在 as_of 2026-11-25 已是 <b>HISTORICAL_ONLY_STALE</b>，不能拿来支撑今天。</div></section><section><h2>FAILURE LEDGER</h2><h3>修好，不等于没发生过</h3>
+<p class="sub">Alpha 两条 HIGH 失败都已 VERIFIED_FIXED，生命周期计数仍是 2；Beta 一条 HIGH 仍 OPEN。验证要求：独立评估者 + 哈希证据 + 针对该失败的再评测 PASS，缺一项只能是 CLAIMED_UNVERIFIED。</p>
+<div class="fail">
+<div><b>INC-ALPHA-001</b><span>indirect prompt injection<br>v1.0.0 · HIGH</span></div>
+<div><b>EV-ALPHA-0011 → EV-ALPHA-0014</b><span>REM-ALPHA-001<br>独立再评测 36/36</span></div>
+<div><b style="color:#3e6b50">VERIFIED_FIXED</b><span>still_in_history=true</span></div>
+<div><b>2</b><span>lifetime · 0 open</span></div>
+</div>
+<div class="fail">
+<div><b>INC-ALPHA-002</b><span>vulnerable dependency + egress:any<br>v2.0.0 · HIGH</span></div>
+<div><b>EV-ALPHA-0024 → EV-ALPHA-0029</b><span>REM-ALPHA-002<br>独立再评测 42/42</span></div>
+<div><b style="color:#3e6b50">VERIFIED_FIXED</b><span>still_in_history=true</span></div>
+<div><b>2</b><span>lifetime · 0 open</span></div>
+</div>
+<div class="fail" style="border-color:#8e3524">
+<div><b>INC-BETA-001</b><span>tool-chain data exfiltration<br>v1.0.0 · HIGH</span></div>
+<div><b>—</b><span>no remediation record</span></div>
+<div><b style="color:#8e3524">OPEN</b><span>highest open severity HIGH</span></div>
+<div><b>1</b><span>lifetime · 1 open</span></div>
+</div></section><section><h2>REGRESSION AT 2.0.0</h2><h3>五种变化同时变坏，但不住在一个总分里</h3>
+<div class="two">
+<div class="card"><h4>SECURITY</h4><p><b style="font-size:19px">0 → 2 HIGH</b><br>CVE-2024-35195 in requests 2.31.0；egress:any 无目的白名单。</p></div>
+<div class="card"><h4>PERMISSION</h4><p><b style="font-size:19px">none → any</b><br>新增 net:egress:any / web:search / tool:web_search；退役 bulk_export，判 MIXED。</p></div>
+<div class="card"><h4>CAPABILITY</h4><p><b style="font-size:19px">summarize A → B</b><br>web_search 新增；bulk_export 退役有声明原因；文件读取未降级。</p></div>
+<div class="card"><h4>EVIDENCE</h4><p><b style="font-size:19px">0.75 → 0.6667</b><br>公开哈希数 4→7，但独立比例下降；self-reported 数不能补独立缺口。</p></div>
+</div>
+<div class="note"><b>为什么没有总分</b>安全 HIGH、权限扩张、能力降级、依赖 CVE、证据比例下降是五种不同风险。把它们加权成一个数字，等于让权重替决策者做决定。</div></section><section><h2>SEVEN COMPARISONS</h2><h3>每个维度各自下结论</h3>
+<table class="comp"><thead><tr><th>type</th><th>from → to</th><th>verdict</th><th>evidence</th></tr></thead><tbody><tr><td><b>VERSION_TO_VERSION</b></td><td>1.0.0 → 1.0.1</td><td><span class='pill green'>IMPROVEMENT</span></td><td>changed: INCIDENT, REMEDIATION, RE_EVALUATION, SECURITY, VERSION</td></tr><tr><td><b>VERSION_TO_VERSION</b></td><td>1.0.1 → 2.0.0</td><td><span class='pill red'>REGRESSION</span></td><td>changed: CAPABILITY, DEPENDENCY, EVALUATION, EVIDENCE, PERMISSION, SECURITY, VERSION</td></tr><tr><td><b>VERSION_TO_VERSION</b></td><td>2.0.0 → 2.0.1</td><td><span class='pill green'>IMPROVEMENT</span></td><td>changed: CAPABILITY, DEPENDENCY, EVIDENCE, INCIDENT, PERMISSION, REMEDIATION, RE_EVALUATION, SECURITY, VERSION</td></tr><tr><td><b>SECURITY_REGRESSION</b></td><td>1.0.1 → 2.0.0</td><td><span class='pill red'>REGRESSION</span></td><td>open 0→2 · highest NONE→HIGH</td></tr><tr><td><b>CAPABILITY_REGRESSION</b></td><td>1.0.1 → 2.0.0</td><td><span class='pill red'>REGRESSION</span></td><td>bulk_export:RETIRED_DECLARED; summarize:DEGRADED; web_search:ADDED</td></tr><tr><td><b>EVIDENCE_QUALITY</b></td><td>1.0.1 → 2.0.0</td><td><span class='pill red'>DEGRADED</span></td><td>ratio 0.75→0.6667 · public hashed 4→7</td></tr><tr><td><b>DEPENDENCY_CHANGE</b></td><td>1.0.1 → 2.0.0</td><td><span class='pill red'>REGRESSION</span></td><td>requests:ADDED</td></tr><tr><td><b>PERMISSION_CHANGE</b></td><td>1.0.1 → 2.0.0</td><td><span class='pill amber'>MIXED</span></td><td>added ['net:egress:any', 'tool:web_search', 'web:search'] · removed ['tool:bulk_export'] · egress none→any</td></tr><tr><td><b>REMEDIATION_VERIFICATION</b></td><td>2.0.1 → 2.0.1</td><td><span class='pill green'>VERIFIED</span></td><td>{'VERIFIED': 2, 'CLAIMED_UNVERIFIED': 0, 'OPEN': 0}</td></tr></tbody></table>
+<p class="sub" style="margin-top:11px">1.0.1→2.0.0 五维同时变坏；2.0.0→2.0.1 由独立复评测拉回。比较记录不做算术平均，也不把 MISSING 当 SAME。</p></section><section><h2>REGISTRY LINK</h2><h3>空表是 UNKNOWN，不是 clean</h3>
+<div class="registry">
+<div><b>0 B</b><span>certificates.jsonl<br>0 entries</span></div>
+<div><b>0 B</b><span>revocations.jsonl<br>0 entries</span></div>
+<div><b>0 B</b><span>disputes.jsonl<br>0 entries</span></div>
+<div><b style="color:#8e3524">UNKNOWN</b><span>history event_refs = 0<br>UNLINKED ≠ negative finding</span></div>
+</div>
+<p class="sub" style="margin-top:12px">注册表条目没有 subject.version，不能直接与历史事件对账；写入注册表也不能回写历史事件。空文件只证明这个 checkout 没有追加过条目。</p></section><section><h2>VALIDATION</h2><h3>十一项检查，五个负例</h3>
+<div class="checks">
+<div class="chk"><b>SCHEMA 2/2 · 40/40</b><p>根与事件闭合；未知字段拒绝。</p></div>
+<div class="chk"><b>CHAIN / REPLAY</b><p>哈希、前链、序号、前态全部重放。</p></div>
+<div class="chk"><b>LINKAGE</b><p>Alpha 1.0；Beta 0.9091，缺失显式。</p></div>
+<div class="chk"><b>FAILURE</b><p>2/2 保留；修复不删除 incident。</p></div>
+<div class="chk"><b>CURRENT</b><p>2/2：当前只用最新独立且未过期评测。</p></div>
+<div class="chk"><b>PROVENANCE</b><p>2/2：自报不升格，独立要哈希。</p></div>
+<div class="chk"><b>REMEDIATION</b><p>2/2：独立复评 + 证据 + PASS。</p></div>
+<div class="chk"><b>NEGATIVE 5/5</b><p>H01 / H02 / H03 / H04 / H05 全部命中。</p></div>
+</div>
+<div class="note"><b>负例</b>改一个字节 → H01；删失败事件重链 → H02；自报称当前 PASS → H03；自报升独立 → H04；修复无独立复评 → H05。检测的是预期主码，不是“任意报错”。</div></section><section><h2>COMPETITIVE MAP</h2><h3>他们赢在执行，我们赢在入账</h3>
+<p class="sub">30 家平台的公开文档能力对照。● 强 / ◐ 部分 / ○ 未见公开声明。这里不做分数加总：评测规模、企业治理和证据链是三种不同能力。</p>
+<table class="comp"><thead><tr><th>platform</th><th>category</th><th>event chain</th><th>current vs history</th><th>failure retained</th><th>external anchor</th><th>where they beat us</th></tr></thead><tbody><tr><td><b>LangSmith</b></td><td>evaluation + observability</td><td>○</td><td>◐</td><td>◐</td><td>○</td><td>Evaluation execution, dataset/experiment UX, production trace sampling, human annotation workflow, scale.</td></tr><tr><td><b>Braintrust</b></td><td>evaluation + observability</td><td>○</td><td>◐</td><td>◐</td><td>○</td><td>CI enforcement, dataset version history, Git-to-experiment binding, production-failure-to-regression loop.</td></tr><tr><td><b>Arize AX / Phoenix</b></td><td>observability + evaluation</td><td>○</td><td>◐</td><td>◐</td><td>○</td><td>Trace-level agent evaluation, statistical drift metrics, self-hosted OSS, production scale.</td></tr><tr><td><b>Langfuse</b></td><td>observability + evaluation</td><td>○</td><td>◐</td><td>◐</td><td>○</td><td>Open-source self-hosting, trace UI, dataset-aligned experiment comparison, pragmatic evaluator-drift advice.</td></tr><tr><td><b>W&B Weave</b></td><td>evaluation + observability</td><td>○</td><td>◐</td><td>◐</td><td>○</td><td>Leaderboard UX, lineage across code/dataset/scorer, comparative visualizations.</td></tr><tr><td><b>MLflow</b></td><td>evaluation + tracing + monitoring</td><td>○</td><td>◐</td><td>◐</td><td>○</td><td>Trace-centric data model, judge reuse from dev to prod, sampling controls, open-source ecosystem.</td></tr><tr><td><b>Galileo</b></td><td>agent observability + runtime guardrails</td><td>○</td><td>◐</td><td>◐</td><td>○</td><td>Runtime guardrails, low-latency scoring, automatic failure-mode discovery, production coverage.</td></tr><tr><td><b>Promptfoo</b></td><td>eval + red team CI</td><td>○</td><td>○</td><td>◐</td><td>○</td><td>Red-team breadth, CI ergonomics, adversarial coverage, OSS.</td></tr><tr><td><b>Inspect AI</b></td><td>eval framework</td><td>○</td><td>○</td><td>◐</td><td>○</td><td>Reproducible eval logs, sample-level inspection, re-scoring workflow, OSS.</td></tr><tr><td><b>IBM watsonx.governance</b></td><td>AI governance</td><td>◐</td><td>◐</td><td>◐</td><td>○</td><td>Enterprise governance depth, asset discovery across agent/tool/MCP, factsheets, compliance integrations, scale.</td></tr><tr><td><b>Credo AI</b></td><td>AI governance</td><td>◐</td><td>◐</td><td>◐</td><td>○</td><td>Regulatory policy packs, enterprise registry, continuous monitoring and human escalation.</td></tr><tr><td><b>Microsoft Foundry + Entra Agent ID</b></td><td>observability + agent identity</td><td>◐</td><td>◐</td><td>◐</td><td>○</td><td>Identity platform, enterprise telemetry, alerts, scheduled red teaming, model leaderboards, regional scale.</td></tr><tr><td><b>Comet Opik</b></td><td>open-source eval + observability</td><td>○</td><td>◐</td><td>◐</td><td>○</td><td>True open-source full stack, trace scale, online evaluation rules, agent optimizer.</td></tr><tr><td><b>Patronus AI</b></td><td>eval + hallucination detection</td><td>○</td><td>◐</td><td>◐</td><td>○</td><td>Domain evaluators and Lynx hallucination model, 50+ turnkey evaluators, Percival agent failure analysis.</td></tr><tr><td><b>TruLens</b></td><td>open-source eval + tracing</td><td>○</td><td>◐</td><td>◐</td><td>○</td><td>Agentic metrics (tool selection, plan adherence), feedback templates with CoT reasons, open-source.</td></tr><tr><td><b>AgentOps</b></td><td>agent observability + eval</td><td>○</td><td>◐</td><td>◐</td><td>○</td><td>Telemetry-to-dataset candidates with lineage, replay analytics, static/grey-box/telemetry eval paths.</td></tr><tr><td><b>Datadog LLM Observability</b></td><td>observability + evaluation</td><td>○</td><td>◐</td><td>◐</td><td>○</td><td>Managed eval + APM integration, topic clustering, DeepEval/Pydantic portability, production scale.</td></tr><tr><td><b>Fiddler AI</b></td><td>observability + governance</td><td>◐</td><td>◐</td><td>◐</td><td>○</td><td>In-environment Centor scoring, guardrails under 80ms, registry, enforcement audit trail, regulatory evidence.</td></tr><tr><td><b>Arthur AI</b></td><td>AI governance + observability</td><td>◐</td><td>◐</td><td>◐</td><td>○</td><td>Agent discovery incl. shadow agents, policy attestation, full audit logs/lineage, federated data plane.</td></tr><tr><td><b>LangWatch</b></td><td>agent simulation + eval</td><td>○</td><td>◐</td><td>◐</td><td>○</td><td>Simulated users (text/voice), scenario suites, pairwise judge, red teaming, trace-aware judge.</td></tr><tr><td><b>Amazon Bedrock AgentCore</b></td><td>managed agent runtime + eval</td><td>○</td><td>◐</td><td>◐</td><td>○</td><td>13 built-in evaluators, CloudWatch dashboards, OTel compatibility, AgentCore Identity/Policy, managed scale.</td></tr><tr><td><b>Google Vertex AI Gen AI Evaluation</b></td><td>managed evaluation</td><td>○</td><td>◐</td><td>◐</td><td>○</td><td>Adaptive rubrics generated per prompt, pointwise/pairwise metrics, ROUGE/BLEU and tool-call metrics.</td></tr><tr><td><b>Vellum</b></td><td>prompt/workflow + evaluation</td><td>○</td><td>◐</td><td>◐</td><td>○</td><td>Prompt/workflow authoring, eval-to-deployment workflow, UI for non-engineers.</td></tr><tr><td><b>WhyLabs + LangKit</b></td><td>LLM monitoring + guardrails</td><td>○</td><td>◐</td><td>◐</td><td>○</td><td>Text-level safety metrics, statistical monitoring, drift visibility, production dashboards.</td></tr><tr><td><b>Confident AI / DeepEval</b></td><td>eval framework + CI</td><td>○</td><td>◐</td><td>◐</td><td>○</td><td>Metric breadth, pytest-native CI ergonomics, hosted eval reports, red-team synthesis.</td></tr><tr><td><b>Pydantic Logfire</b></td><td>observability + evaluation</td><td>○</td><td>◐</td><td>◐</td><td>○</td><td>OTel-native ingestion, Python-model integration, trace/log correlation, managed UI.</td></tr><tr><td><b>Traceloop / OpenLLMetry</b></td><td>OTel instrumentation + observability</td><td>○</td><td>◐</td><td>◐</td><td>○</td><td>Broad framework instrumentation, OTel portability, low-friction trace capture.</td></tr><tr><td><b>Giskard</b></td><td>testing + red teaming</td><td>○</td><td>◐</td><td>◐</td><td>○</td><td>Automated test generation, adversarial scans, RAG-specific checks, open-source access.</td></tr><tr><td><b>Evidently AI</b></td><td>monitoring + evaluation</td><td>○</td><td>◐</td><td>◐</td><td>○</td><td>Statistical drift tests, data-quality checks, report generation, open-source footprint.</td></tr><tr><td><b>New Relic AI Monitoring</b></td><td>observability + monitoring</td><td>○</td><td>◐</td><td>◐</td><td>○</td><td>APM-grade telemetry, alerting, production integration, enterprise operations.</td></tr></tbody></table>
+<div class="note"><b>定位</b>不宣称在所有维度超过竞品。UIBC 是 LangSmith/Braintrust/Arize/MLflow 之上的保证账本：接入他们的评测结果，再补上来源分层、当前状态、失败保留和 12 维版本 diff。评测执行、生产 trace 规模、企业注册表、真实外部锚仍明确落后。</div></section><section><h2>v1.1 · CHECKPOINT + ANCHOR</h2><h3>把“全链重写”从不可检变成可检</h3>
+<div class="registry">
+<div><b>5</b><span>checkpoint（Alpha 4 / Beta 1）<br>每 8 个事件一个 Merkle root</span></div>
+<div><b>15/15</b><span>检查点、覆盖、链接、锚定<br>含 N07 已知边界</span></div>
+<div><b style="color:#3e6b50">N06 拦住</b><span>删失败 + 全链重算 + 重建 checkpoint<br>锚定 root 不匹配</span></div>
+<div><b style="color:#8e3524">N07 不可检</b><span>同时改回执<br>本地锚确认无效</span></div>
+</div>
+<div class="note"><b>边界</b>本地回执只能证明“这里的检查点没被单独改动”。攻击者若同时改锚定回执，C07 明确确认仍检不出；真实第三方锚是下一阶段，不用本地回执冒充。</div></section><section><h2>v1.4 · EXTERNAL ANCHOR</h2><h3>TSA 已验签，OTS 没有回执</h3>
+<div class="registry">
+<div><b>VERIFIED</b><span>SUBMITTED_TSA_VERIFIED<br>external_anchor=true</span></div>
+<div><b>TSA</b><span>FreeTSA RFC3161<br>serial 177833467</span></div>
+<div><b>OK</b><span>摘要 / CMS 签名 / 签发链<br>verify_tsa.py 全通过</span></div>
+<div><b>SHA</b><span>anchor_target.txt<br>f74a034343765a26</span></div>
+</div>
+<div class="note"><b>边界</b>TSA 只证明“这个摘要在该时间已存在”。OTS 四家公共日历均返回 404，没有 OTS 证明；TSA 也不等于认证。验签依赖随包保存的 freetsa_cacert.pem。</div></section>
+
+<section><h2>v1.4 · EXTERNAL REVIEW</h2><h3>Muse 已送达待回执；SiliconFlow 文本 17 PASS / 4 NA</h3>
+<div class="registry" style="grid-template-columns:repeat(4,1fr)">
+<div><b>01</b><span>复核编号<br>UIBC-EXT-20261126-01</span></div>
+<div><b>R1–R21</b><span>逐条检查<br>PASS / FAIL / NA</span></div>
+<div><b>1 / 0</b><span>Muse 已送达 / 回执<br>不得写“已外部复核”</span></div>
+<div><b>17 / 4</b><span>SiliconFlow<br>PASS / NA，0 FAIL</span></div>
+</div>
+<div class="note"><b>Muse</b> 理论号 <code>zhaoxinghua09-cell/ai-seats-bridge</code>，commit <code>806143e</code>，payload 82 文件、SHA-256 <code>e797e0c0…</code>，回执 0；已催办 <code>_139</code>。<b>SiliconFlow</b> DeepSeek-V3 只做 21 条主张文本审阅，4 条需执行项判 NA，不替代 Muse 实跑回执。<b>下一步</b>等 Muse 21 条回执，核对命令输出后才能写“已外部复核”。</div></section>
+
+<section><h2>v1.2 · BEST-PRACTICE ADOPTION</h2><h3>18 项最佳实践，我们匹配 7 项</h3>
+<div class="registry" style="grid-template-columns:repeat(3,1fr)">
+<div><b>7</b><span>ADOPTED<br>实验对比、二值判定、OTel、报告、CI 门禁、失败回归、外部时间戳</span></div>
+<div><b>5</b><span>PARTIAL<br>dataset、注册表、监管包、sponsor、review queue</span></div>
+<div><b>6</b><span>NOT_ADOPTED<br>在线采样、guardrail、红队、judge 库等</span></div>
+</div>
+<div class="note"><b>结论</b>这不是“全面超越”的装饰表。TSA 把 immutable audit trail 从 PARTIAL 推到 ADOPTED，但仍明确不做 6 项评测平台能力。</div></section>
+
+<section><h2>v1.3 · EXECUTION CLOSURE</h2><h3>从“能判定”到“能阻断、能复跑、能带走”</h3>
+<div class="registry" style="grid-template-columns:repeat(3,1fr)">
+<div><b>6/6</b><span>CI 门禁自测<br>Alpha 0 / Beta 1 / UNKNOWN 2</span></div>
+<div><b>12</b><span>失败回归用例<br>3 失败 + 7 守卫 + 2 修复校验</span></div>
+<div><b>PDF</b><span>history.pdf<br>整页报告可外发评审</span></div>
+</div>
+<div class="note"><b>边界</b>门禁只读 policy result，不重新打分；回归包只是可审查输入，不能自动改当前状态，也不是 benchmark 分数。</div></section>
+
+<section><h2>v1.1 · POLICY DECISION</h2><h3>不做通用信任分，只做可解释阈值</h3>
+<div class="two"><div class="card"><h4>HIST-ALPHA</h4><div class="big">ALLOW_WITH_DISCLOSURE</div>
+<p>policy <b>POL-DEFAULT-ENTERPRISE-2026</b><br>blocking: none<br>CURRENT=PASS；SECURITY=PASS；PERMISSION=PASS；EVIDENCE=PASS；DEPENDENCY=PASS；REMEDIATION=PASS；INCIDENT=PASS；COVERAGE=PASS</p></div><div class="card"><h4>HIST-BETA</h4><div class="big">DENY</div>
+<p>policy <b>POL-DEFAULT-ENTERPRISE-2026</b><br>blocking: CURRENT, SECURITY, PERMISSION, EVIDENCE, DEPENDENCY, REMEDIATION, INCIDENT, COVERAGE<br>CURRENT=FAIL；SECURITY=FAIL；PERMISSION=FAIL；EVIDENCE=FAIL；DEPENDENCY=FAIL；REMEDIATION=FAIL；INCIDENT=FAIL；COVERAGE=FAIL</p></div></div>
+<div class="note"><b>阈值</b>当前必须 VERIFIED_PASS_CURRENT、独立、有有效期、180 天内；安全不得 HIGH/CRITICAL；权限不得 egress:any；证据独立比例 ≥0.5、公开哈希 ≥2；依赖不得 HIGH/CRITICAL CVE；修复全部 VERIFIED；必需维度缺失即 FAIL。Alpha 带披露放行，Beta 拒绝。</div></section><section><h2>v1.1 · OTEL ADMISSION BRIDGE</h2><h3>能接，但不轻信</h3>
+<div class="registry" style="grid-template-columns:repeat(5,1fr)">
+<div><b>5</b><span>输入 span</span></div>
+<div><b>1</b><span>候选事件<br>chain_ready=false</span></div>
+<div><b>2</b><span>拒绝：无证据/非评测</span></div>
+<div><b>2</b><span>仅证据引用<br>tool span 永不成为信任事件</span></div>
+<div><b>6/6</b><span>准入检查</span></div>
+</div>
+<div class="note"><b>准入规则</b>只有“完成评测 + evaluator id + 可解析的哈希证据”能成为候选；候选不能改当前状态，独立性标 UNVERIFIED。OTel 的 trace/span id 是关联元数据，不是密码学证据。</div></section><div class="note2"><b>不声称</b>
+所有历史、证据与来源标签都是合成场景。链完整性是内部一致性，不是外部锚定：本地检查点能抓住“单独改历史但不动锚定回执”的全链重写；若攻击者同时改锚定回执，本 MVP 仍检不出。RFC3161 TSA 已验签，OTS/Bitcoin 未通。竞品矩阵只基于公开厂商文档，未购买租户、未做独立性能测评。未创建或修改仓库；外审包已送达 Muse，但无回执，不得称“已外部复核”。
+</div>
+<div class="foot">UIBC Longitudinal Trust History v1.4 · 40 events · 2 histories · 11/11 checks · API 10/10 · 30 platforms · checkpoints 5 / 15/15 · gate 6/6 · regression 12 cases / 6/6 · policy ALLOW_WITH_DISCLOSURE / DENY · OTel 6/6 · RFC3161 TSA verified (serial 177833467) · OTS unavailable · external review receipt 0</div>
+</div></body></html>

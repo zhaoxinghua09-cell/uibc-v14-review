@@ -1,0 +1,74 @@
+{
+  "schema": "uibc-competitive-validation/2",
+  "checks_total": 9,
+  "checks_passed": 9,
+  "platforms": 30,
+  "criteria": 13,
+  "checks": [
+    {
+      "id": "K01",
+      "name": "30 platform rows",
+      "passed": true,
+      "detail": 30
+    },
+    {
+      "id": "K02",
+      "name": "every platform covers all criteria",
+      "passed": true,
+      "detail": []
+    },
+    {
+      "id": "K03",
+      "name": "every platform has a public https source",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "id": "K04",
+      "name": "claim labels are only STRONG/PARTIAL/ABSENT",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "id": "K05",
+      "name": "positioning states where we lag",
+      "passed": true,
+      "detail": {
+        "lead": 6,
+        "lag": 5
+      }
+    },
+    {
+      "id": "K06",
+      "name": "standards are separated from platforms",
+      "passed": true,
+      "detail": 3
+    },
+    {
+      "id": "K07",
+      "name": "method discloses no independent benchmark",
+      "passed": true,
+      "detail": "Public vendor documentation and product pages only. No paid tenant, no private demo, no independent benchmark was run. Capability labels are therefore vendor-published claims, not verified performance."
+    },
+    {
+      "id": "K08",
+      "name": "best-practice adoption has all three statuses",
+      "passed": true,
+      "detail": {
+        "ADOPTED": 7,
+        "PARTIAL": 5,
+        "NOT_ADOPTED": 6
+      }
+    },
+    {
+      "id": "K09",
+      "name": "best-practice counts match items",
+      "passed": true,
+      "detail": {
+        "ADOPTED": 7,
+        "PARTIAL": 5,
+        "NOT_ADOPTED": 6
+      }
+    }
+  ]
+}
