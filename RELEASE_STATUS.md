@@ -6,7 +6,7 @@
 - Artifact: UIBC Longitudinal Trust History v1.4
 - Packet snapshot (`packet/`): 82 files, original ZIP SHA-256 `e797e0c0c872b3544440d317432300c712d228a19f9f7e492b78a581798d4690`
 - Packet identity: `UIBC-EXT-20261126-01`
-- Research snapshot (`research/`): 30 platforms + 3 standards, 18 practices, 66 live citations, self-contained `history.html`, 1240×2295 review board
+- Research snapshot (`research/`): 30 platforms + 3 standards, 18 practices, 66 live citations, self-contained `history.html` 36,062 B and preview 1240×8001; separate review board 1240×2292
 
 ## Gate table
 
@@ -17,7 +17,7 @@
 | E1 — external AI full run | **FAIL** | One external model reviewed a 21-claim text summary: 17 PASS / 4 NA / 0 FAIL; receipt self-labelled `TEXT_ONLY_BRIEF` and `cannot_substitute_muse=true` | No external AI has executed the six commands and returned raw output |
 | E2 — independent outsider fresh clone | **FAIL (independence)** | Muse returned a six-command receipt: `overall_pass=true`, packet 82/82, all exits 0, commit `73d2d6d`, zip `e797…`. But the receipt declares `affiliation="advisor to Steven Zhao (owner)"` and `independent_of_author=false`; it says “Reviewer is the owner's advisor, not a third party” | A strictly non-collaborator fresh-clone receipt; `collaborator=false` is not met |
 | E3 — citation links reachable | **PASS** | 66/66 URLs in the 30-platform markdown + JSON corpus returned 2xx with non-empty bodies on 2026-11-28; `research/links_probe_20261128.json` records the rerun | Network-dependent; a later probe may differ |
-| E4 — visual self-contained | **PASS** | `research/history.html`: `svg=1`, external loadable `=0`, 35,897 bytes; PDF 6 pages; `research/preview.png` is the full-page render | None at the visual layer |
+| E4 — visual self-contained | **PASS** | `research/history.html`: `svg=1`, external loadable `=0`, 36,062 bytes; PDF 6 pages; `research/preview.png` is the 1240×8001 full-page render | None at the visual layer |
 | E5 — GitHub external reality | **FAIL for this artifact; wider program incomplete** | This repo is public and cloneable, but the author controls it and no non-collaborator has returned a clone receipt; the wider program read 254 repositories, structural 254/254, executable 61/61, about 36 qualified | A strictly unknown third-party runner remains an empty seat |
 | E6 — external execution scope | **PASS (wording)** | The text review is labelled text-only; the Muse receipt is labelled six-command-only and owner-affiliated; no “validated / certified / endorsed by” claim is made | External independence itself is still absent |
 | X — expert sign-off | **REFUSE** | No expert signature exists | Six-step `signed_at` by the expert, in person |
