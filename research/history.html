@@ -170,14 +170,14 @@ h3{font-size:29px;line-height:1.3;margin-bottom:10px}
 </div>
 <div class="note"><b>边界</b>TSA 只证明“这个摘要在该时间已存在”。OTS 四家公共日历均返回 404，没有 OTS 证明；TSA 也不等于认证。验签依赖随包保存的 freetsa_cacert.pem。</div></section>
 
-<section><h2>v1.4 · EXTERNAL REVIEW</h2><h3>Muse 已送达待回执；SiliconFlow 文本 17 PASS / 4 NA</h3>
+<section><h2>v1.4 · EXTERNAL REVIEW</h2><h3>Muse 六命令已回执；独立性不达标</h3>
 <div class="registry" style="grid-template-columns:repeat(4,1fr)">
 <div><b>01</b><span>复核编号<br>UIBC-EXT-20261126-01</span></div>
 <div><b>R1–R21</b><span>逐条检查<br>PASS / FAIL / NA</span></div>
-<div><b>1 / 0</b><span>Muse 已送达 / 回执<br>不得写“已外部复核”</span></div>
+<div><b>6/6 · 82/82</b><span>Muse 六命令全过 / 包完整<br>评审人 owner 顾问</span></div>
 <div><b>17 / 4</b><span>SiliconFlow<br>PASS / NA，0 FAIL</span></div>
 </div>
-<div class="note"><b>Muse</b> 理论号 <code>zhaoxinghua09-cell/ai-seats-bridge</code>，commit <code>806143e</code>，payload 82 文件、SHA-256 <code>e797e0c0…</code>，回执 0；已催办 <code>_139</code>。<b>SiliconFlow</b> DeepSeek-V3 只做 21 条主张文本审阅，4 条需执行项判 NA，不替代 Muse 实跑回执。<b>下一步</b>等 Muse 21 条回执，核对命令输出后才能写“已外部复核”。</div></section>
+<div class="note"><b>Muse</b> 理论号 <code>zhaoxinghua09-cell/ai-seats-bridge</code>，commit <code>806143e</code>，payload 82 文件、SHA-256 <code>e797e0c0…</code>。2026-11-26 14:56 回执：六命令全过、<code>overall_pass=true</code>、包 82/82；但 <code>independent_of_author=false</code>，自报 owner 顾问、非独立第三方，不能记 E2 PASS。<b>SiliconFlow</b> DeepSeek-V3 只做 21 条主张文本审阅，不替代外部实跑。<b>下一步</b>等严格非协作者回执。</div></section>
 
 <section><h2>v1.2 · BEST-PRACTICE ADOPTION</h2><h3>18 项最佳实践，我们匹配 7 项</h3>
 <div class="registry" style="grid-template-columns:repeat(3,1fr)">
@@ -208,7 +208,7 @@ h3{font-size:29px;line-height:1.3;margin-bottom:10px}
 <div><b>6/6</b><span>准入检查</span></div>
 </div>
 <div class="note"><b>准入规则</b>只有“完成评测 + evaluator id + 可解析的哈希证据”能成为候选；候选不能改当前状态，独立性标 UNVERIFIED。OTel 的 trace/span id 是关联元数据，不是密码学证据。</div></section><div class="note2"><b>不声称</b>
-所有历史、证据与来源标签都是合成场景。链完整性是内部一致性，不是外部锚定：本地检查点能抓住“单独改历史但不动锚定回执”的全链重写；若攻击者同时改锚定回执，本 MVP 仍检不出。RFC3161 TSA 已验签，OTS/Bitcoin 未通。竞品矩阵只基于公开厂商文档，未购买租户、未做独立性能测评。未创建或修改仓库；外审包已送达 Muse，但无回执，不得称“已外部复核”。
+所有历史、证据与来源标签都是合成场景。链完整性是内部一致性，不是外部锚定：本地检查点能抓住“单独改历史但不动锚定回执”的全链重写；若攻击者同时改锚定回执，本 MVP 仍检不出。RFC3161 TSA 已验签，OTS/Bitcoin 未通。竞品矩阵只基于公开厂商文档，未购买租户、未做独立性能测评。已创建公开复跑仓；Muse 六命令回执已到、包 82/82 完整，但评审人是 owner 顾问、非独立第三方，不计 E2，不得称“已独立复核”。
 </div>
-<div class="foot">UIBC Longitudinal Trust History v1.4 · 40 events · 2 histories · 11/11 checks · API 10/10 · 30 platforms · checkpoints 5 / 15/15 · gate 6/6 · regression 12 cases / 6/6 · policy ALLOW_WITH_DISCLOSURE / DENY · OTel 6/6 · RFC3161 TSA verified (serial 177833467) · OTS unavailable · external review receipt 0</div>
+<div class="foot">UIBC Longitudinal Trust History v1.4 · 40 events · 2 histories · 11/11 checks · API 10/10 · 30 platforms · checkpoints 5 / 15/15 · gate 6/6 · regression 12 cases / 6/6 · policy ALLOW_WITH_DISCLOSURE / DENY · OTel 6/6 · RFC3161 TSA verified (serial 177833467) · OTS unavailable · Muse 6/6 · 82/82 · independent_of_author=false</div>
 </div></body></html>
